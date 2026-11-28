@@ -1,14 +1,4 @@
 cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer,nome_curto
-07.689.002/0001-89,2020,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,19641764000.0,1,2020-12-31,Embraer
-07.689.002/0001-89,2020,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-17234816000.0,1,2020-12-31,Embraer
-07.689.002/0001-89,2020,lucro_bruto,DRE,3.03,Resultado Bruto,2406948000.0,1,2020-12-31,Embraer
-07.689.002/0001-89,2020,despesas_operacionais,DRE,3.04,Despesas/Receitas Operacionais,-4088021000.0,1,2020-12-31,Embraer
-07.689.002/0001-89,2020,ebit,DRE,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,-1681073000.0,1,2020-12-31,Embraer
-07.689.002/0001-89,2020,resultado_financeiro,DRE,3.06,Resultado Financeiro,-1631104000.0,1,2020-12-31,Embraer
-07.689.002/0001-89,2020,lucro_antes_ir,DRE,3.07,Resultado Antes dos Tributos sobre o Lucro,-3312177000.0,1,2020-12-31,Embraer
-07.689.002/0001-89,2020,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-284056000.0,1,2020-12-31,Embraer
-07.689.002/0001-89,2020,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,-3596233000.0,1,2020-12-31,Embraer
-07.689.002/0001-89,2020,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,-3616014000.0,1,2020-12-31,Embraer
 08.902.291/0001-15,2020,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,13789531000.0,1,2020-12-31,CSN Mineração
 08.902.291/0001-15,2020,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-5480608000.0,1,2020-12-31,CSN Mineração
 08.902.291/0001-15,2020,lucro_bruto,DRE,3.03,Resultado Bruto,8308923000.0,1,2020-12-31,CSN Mineração
@@ -99,16 +89,6 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2020,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-925000000.0,1,2020-12-31,Vibra
 34.274.233/0001-02,2020,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,3905000000.0,1,2020-12-31,Vibra
 34.274.233/0001-02,2020,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,3905000000.0,1,2020-12-31,Vibra
-42.150.391/0001-70,2020,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,58543494000.0,1,2020-12-31,Braskem
-42.150.391/0001-70,2020,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-47331414000.0,1,2020-12-31,Braskem
-42.150.391/0001-70,2020,lucro_bruto,DRE,3.03,Resultado Bruto,11212080000.0,1,2020-12-31,Braskem
-42.150.391/0001-70,2020,despesas_operacionais,DRE,3.04,Despesas/Receitas Operacionais,-11283972000.0,1,2020-12-31,Braskem
-42.150.391/0001-70,2020,ebit,DRE,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,-71892000.0,1,2020-12-31,Braskem
-42.150.391/0001-70,2020,resultado_financeiro,DRE,3.06,Resultado Financeiro,-9611892000.0,1,2020-12-31,Braskem
-42.150.391/0001-70,2020,lucro_antes_ir,DRE,3.07,Resultado Antes dos Tributos sobre o Lucro,-9683784000.0,1,2020-12-31,Braskem
-42.150.391/0001-70,2020,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,2668478000.0,1,2020-12-31,Braskem
-42.150.391/0001-70,2020,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,-7015306000.0,1,2020-12-31,Braskem
-42.150.391/0001-70,2020,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,-6691720000.0,1,2020-12-31,Braskem
 60.894.730/0001-05,2020,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,16088052000.0,1,2020-12-31,Usiminas
 60.894.730/0001-05,2020,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-12831522000.0,1,2020-12-31,Usiminas
 60.894.730/0001-05,2020,lucro_bruto,DRE,3.03,Resultado Bruto,3256530000.0,1,2020-12-31,Usiminas
@@ -119,16 +99,6 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 60.894.730/0001-05,2020,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-554230000.0,1,2020-12-31,Usiminas
 60.894.730/0001-05,2020,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,1291743000.0,1,2020-12-31,Usiminas
 60.894.730/0001-05,2020,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,672790000.0,1,2020-12-31,Usiminas
-84.429.695/0001-11,2020,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,17469557000.0,1,2020-12-31,WEG
-84.429.695/0001-11,2020,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-12032050000.0,1,2020-12-31,WEG
-84.429.695/0001-11,2020,lucro_bruto,DRE,3.03,Resultado Bruto,5437507000.0,1,2020-12-31,WEG
-84.429.695/0001-11,2020,despesas_operacionais,DRE,3.04,Despesas/Receitas Operacionais,-2621183000.0,1,2020-12-31,WEG
-84.429.695/0001-11,2020,ebit,DRE,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,2816324000.0,1,2020-12-31,WEG
-84.429.695/0001-11,2020,resultado_financeiro,DRE,3.06,Resultado Financeiro,-69675000.0,1,2020-12-31,WEG
-84.429.695/0001-11,2020,lucro_antes_ir,DRE,3.07,Resultado Antes dos Tributos sobre o Lucro,2746649000.0,1,2020-12-31,WEG
-84.429.695/0001-11,2020,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-350692000.0,1,2020-12-31,WEG
-84.429.695/0001-11,2020,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,2395957000.0,1,2020-12-31,WEG
-84.429.695/0001-11,2020,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,2340873000.0,1,2020-12-31,WEG
 89.637.490/0001-45,2020,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,11948794000.0,1,2020-12-31,Klabin
 89.637.490/0001-45,2020,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-7226910000.0,1,2020-12-31,Klabin
 89.637.490/0001-45,2020,lucro_bruto,DRE,3.03,Resultado Bruto,4721884000.0,1,2020-12-31,Klabin
@@ -139,11 +109,6 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 89.637.490/0001-45,2020,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,1424875000.0,1,2020-12-31,Klabin
 89.637.490/0001-45,2020,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,-2389490000.0,1,2020-12-31,Klabin
 89.637.490/0001-45,2020,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,-2487870000.0,1,2020-12-31,Klabin
-07.689.002/0001-89,2020,ativo_total,BPA,1,Ativo Total,54812845000.0,1,2020-12-31,Embraer
-07.689.002/0001-89,2020,ativo_circulante,BPA,1.01,Ativo Circulante,31946046000.0,1,2020-12-31,Embraer
-07.689.002/0001-89,2020,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,9786142000.0,1,2020-12-31,Embraer
-07.689.002/0001-89,2020,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,4248318000.0,1,2020-12-31,Embraer
-07.689.002/0001-89,2020,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,22866799000.0,1,2020-12-31,Embraer
 08.902.291/0001-15,2020,ativo_total,BPA,1,Ativo Total,19622406000.0,1,2020-12-31,CSN Mineração
 08.902.291/0001-15,2020,ativo_circulante,BPA,1.01,Ativo Circulante,6597075000.0,1,2020-12-31,CSN Mineração
 08.902.291/0001-15,2020,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,2972521000.0,1,2020-12-31,CSN Mineração
@@ -189,31 +154,16 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2020,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,3358000000.0,1,2020-12-31,Vibra
 34.274.233/0001-02,2020,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,0.0,1,2020-12-31,Vibra
 34.274.233/0001-02,2020,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,14976000000.0,1,2020-12-31,Vibra
-42.150.391/0001-70,2020,ativo_total,BPA,1,Ativo Total,86083919000.0,1,2020-12-31,Braskem
-42.150.391/0001-70,2020,ativo_circulante,BPA,1.01,Ativo Circulante,34190244000.0,1,2020-12-31,Braskem
-42.150.391/0001-70,2020,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,13862852000.0,1,2020-12-31,Braskem
-42.150.391/0001-70,2020,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,3627227000.0,1,2020-12-31,Braskem
-42.150.391/0001-70,2020,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,51893675000.0,1,2020-12-31,Braskem
 60.894.730/0001-05,2020,ativo_total,BPA,1,Ativo Total,29952137000.0,1,2020-12-31,Usiminas
 60.894.730/0001-05,2020,ativo_circulante,BPA,1.01,Ativo Circulante,11829602000.0,1,2020-12-31,Usiminas
 60.894.730/0001-05,2020,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,3261288000.0,1,2020-12-31,Usiminas
 60.894.730/0001-05,2020,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,1606816000.0,1,2020-12-31,Usiminas
 60.894.730/0001-05,2020,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,18122535000.0,1,2020-12-31,Usiminas
-84.429.695/0001-11,2020,ativo_total,BPA,1,Ativo Total,19927896000.0,1,2020-12-31,WEG
-84.429.695/0001-11,2020,ativo_circulante,BPA,1.01,Ativo Circulante,12556143000.0,1,2020-12-31,WEG
-84.429.695/0001-11,2020,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,3892140000.0,1,2020-12-31,WEG
-84.429.695/0001-11,2020,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,592794000.0,1,2020-12-31,WEG
-84.429.695/0001-11,2020,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,7371753000.0,1,2020-12-31,WEG
 89.637.490/0001-45,2020,ativo_total,BPA,1,Ativo Total,35270261000.0,1,2020-12-31,Klabin
 89.637.490/0001-45,2020,ativo_circulante,BPA,1.01,Ativo Circulante,10785871000.0,1,2020-12-31,Klabin
 89.637.490/0001-45,2020,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,5208830000.0,1,2020-12-31,Klabin
 89.637.490/0001-45,2020,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,1347897000.0,1,2020-12-31,Klabin
 89.637.490/0001-45,2020,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,24484390000.0,1,2020-12-31,Klabin
-07.689.002/0001-89,2020,passivo_circulante,BPP,2.01,Passivo Circulante,12621398000.0,1,2020-12-31,Embraer
-07.689.002/0001-89,2020,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,1951241000.0,1,2020-12-31,Embraer
-07.689.002/0001-89,2020,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,26918732000.0,1,2020-12-31,Embraer
-07.689.002/0001-89,2020,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,21163399000.0,1,2020-12-31,Embraer
-07.689.002/0001-89,2020,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,15272715000.0,1,2020-12-31,Embraer
 08.902.291/0001-15,2020,passivo_circulante,BPP,2.01,Passivo Circulante,4598123000.0,1,2020-12-31,CSN Mineração
 08.902.291/0001-15,2020,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,45014000.0,1,2020-12-31,CSN Mineração
 08.902.291/0001-15,2020,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,4422586000.0,1,2020-12-31,CSN Mineração
@@ -259,29 +209,16 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2020,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,9178000000.0,1,2020-12-31,Vibra
 34.274.233/0001-02,2020,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,6356000000.0,1,2020-12-31,Vibra
 34.274.233/0001-02,2020,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,12207000000.0,1,2020-12-31,Vibra
-42.150.391/0001-70,2020,passivo_circulante,BPP,2.01,Passivo Circulante,28387174000.0,1,2020-12-31,Braskem
-42.150.391/0001-70,2020,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,1318931000.0,1,2020-12-31,Braskem
-42.150.391/0001-70,2020,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,61563263000.0,1,2020-12-31,Braskem
-42.150.391/0001-70,2020,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,40594871000.0,1,2020-12-31,Braskem
-42.150.391/0001-70,2020,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,-3866518000.0,1,2020-12-31,Braskem
 60.894.730/0001-05,2020,passivo_circulante,BPP,2.01,Passivo Circulante,4479098000.0,1,2020-12-31,Usiminas
 60.894.730/0001-05,2020,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,135952000.0,1,2020-12-31,Usiminas
 60.894.730/0001-05,2020,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,8634869000.0,1,2020-12-31,Usiminas
 60.894.730/0001-05,2020,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,5832410000.0,1,2020-12-31,Usiminas
 60.894.730/0001-05,2020,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,16838170000.0,1,2020-12-31,Usiminas
-84.429.695/0001-11,2020,passivo_circulante,BPP,2.01,Passivo Circulante,5882044000.0,1,2020-12-31,WEG
-84.429.695/0001-11,2020,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,642284000.0,1,2020-12-31,WEG
-84.429.695/0001-11,2020,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,2115554000.0,1,2020-12-31,WEG
-84.429.695/0001-11,2020,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,1044296000.0,1,2020-12-31,WEG
-84.429.695/0001-11,2020,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,11930298000.0,1,2020-12-31,WEG
 89.637.490/0001-45,2020,passivo_circulante,BPP,2.01,Passivo Circulante,3613472000.0,1,2020-12-31,Klabin
 89.637.490/0001-45,2020,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,721021000.0,1,2020-12-31,Klabin
 89.637.490/0001-45,2020,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,27272028000.0,1,2020-12-31,Klabin
 89.637.490/0001-45,2020,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,25617969000.0,1,2020-12-31,Klabin
 89.637.490/0001-45,2020,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,4384761000.0,1,2020-12-31,Klabin
-07.689.002/0001-89,2020,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,-6512364000.0,1,2020-12-31,Embraer
-07.689.002/0001-89,2020,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-943297000.0,1,2020-12-31,Embraer
-07.689.002/0001-89,2020,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,5241843000.0,1,2020-12-31,Embraer
 08.902.291/0001-15,2020,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,5829008000.0,1,2020-12-31,CSN Mineração
 08.902.291/0001-15,2020,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-641924000.0,1,2020-12-31,CSN Mineração
 08.902.291/0001-15,2020,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-2642640000.0,1,2020-12-31,CSN Mineração
@@ -309,28 +246,12 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2020,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,1818000000.0,1,2020-12-31,Vibra
 34.274.233/0001-02,2020,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-581000000.0,1,2020-12-31,Vibra
 34.274.233/0001-02,2020,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-241000000.0,1,2020-12-31,Vibra
-42.150.391/0001-70,2020,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,6292991000.0,1,2020-12-31,Braskem
-42.150.391/0001-70,2020,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-2721827000.0,1,2020-12-31,Braskem
-42.150.391/0001-70,2020,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,2173222000.0,1,2020-12-31,Braskem
 60.894.730/0001-05,2020,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,3759388000.0,1,2020-12-31,Usiminas
 60.894.730/0001-05,2020,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-1479159000.0,1,2020-12-31,Usiminas
 60.894.730/0001-05,2020,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-289586000.0,1,2020-12-31,Usiminas
-84.429.695/0001-11,2020,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,3930032000.0,1,2020-12-31,WEG
-84.429.695/0001-11,2020,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,207375000.0,1,2020-12-31,WEG
-84.429.695/0001-11,2020,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-2360601000.0,1,2020-12-31,WEG
 89.637.490/0001-45,2020,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,5791245000.0,1,2020-12-31,Klabin
 89.637.490/0001-45,2020,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-5069428000.0,1,2020-12-31,Klabin
 89.637.490/0001-45,2020,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-3853373000.0,1,2020-12-31,Klabin
-07.689.002/0001-89,2021,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,22669705000.0,1,2021-12-31,Embraer
-07.689.002/0001-89,2021,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-19130601000.0,1,2021-12-31,Embraer
-07.689.002/0001-89,2021,lucro_bruto,DRE,3.03,Resultado Bruto,3539104000.0,1,2021-12-31,Embraer
-07.689.002/0001-89,2021,despesas_operacionais,DRE,3.04,Despesas/Receitas Operacionais,-2484386000.0,1,2021-12-31,Embraer
-07.689.002/0001-89,2021,ebit,DRE,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,1054718000.0,1,2021-12-31,Embraer
-07.689.002/0001-89,2021,resultado_financeiro,DRE,3.06,Resultado Financeiro,-933265000.0,1,2021-12-31,Embraer
-07.689.002/0001-89,2021,lucro_antes_ir,DRE,3.07,Resultado Antes dos Tributos sobre o Lucro,121453000.0,1,2021-12-31,Embraer
-07.689.002/0001-89,2021,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-389071000.0,1,2021-12-31,Embraer
-07.689.002/0001-89,2021,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,-267618000.0,1,2021-12-31,Embraer
-07.689.002/0001-89,2021,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,-274819000.0,1,2021-12-31,Embraer
 08.902.291/0001-15,2021,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,19039870000.0,1,2021-12-31,CSN Mineração
 08.902.291/0001-15,2021,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-8008266000.0,1,2021-12-31,CSN Mineração
 08.902.291/0001-15,2021,lucro_bruto,DRE,3.03,Resultado Bruto,11031604000.0,1,2021-12-31,CSN Mineração
@@ -421,16 +342,6 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2021,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-677000000.0,1,2021-12-31,Vibra
 34.274.233/0001-02,2021,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,2497000000.0,1,2021-12-31,Vibra
 34.274.233/0001-02,2021,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,2497000000.0,1,2021-12-31,Vibra
-42.150.391/0001-70,2021,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,105625201000.0,1,2021-12-31,Braskem
-42.150.391/0001-70,2021,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-73568231000.0,1,2021-12-31,Braskem
-42.150.391/0001-70,2021,lucro_bruto,DRE,3.03,Resultado Bruto,32056970000.0,1,2021-12-31,Braskem
-42.150.391/0001-70,2021,despesas_operacionais,DRE,3.04,Despesas/Receitas Operacionais,-6013423000.0,1,2021-12-31,Braskem
-42.150.391/0001-70,2021,ebit,DRE,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,26043547000.0,1,2021-12-31,Braskem
-42.150.391/0001-70,2021,resultado_financeiro,DRE,3.06,Resultado Financeiro,-8082524000.0,1,2021-12-31,Braskem
-42.150.391/0001-70,2021,lucro_antes_ir,DRE,3.07,Resultado Antes dos Tributos sobre o Lucro,17961023000.0,1,2021-12-31,Braskem
-42.150.391/0001-70,2021,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-3999403000.0,1,2021-12-31,Braskem
-42.150.391/0001-70,2021,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,13961620000.0,1,2021-12-31,Braskem
-42.150.391/0001-70,2021,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,13984946000.0,1,2021-12-31,Braskem
 60.894.730/0001-05,2021,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,33736964000.0,1,2021-12-31,Usiminas
 60.894.730/0001-05,2021,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-22462636000.0,1,2021-12-31,Usiminas
 60.894.730/0001-05,2021,lucro_bruto,DRE,3.03,Resultado Bruto,11274328000.0,1,2021-12-31,Usiminas
@@ -441,16 +352,6 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 60.894.730/0001-05,2021,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-2276323000.0,1,2021-12-31,Usiminas
 60.894.730/0001-05,2021,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,10059954000.0,1,2021-12-31,Usiminas
 60.894.730/0001-05,2021,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,9070524000.0,1,2021-12-31,Usiminas
-84.429.695/0001-11,2021,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,23563338000.0,1,2021-12-31,WEG
-84.429.695/0001-11,2021,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-16602381000.0,1,2021-12-31,WEG
-84.429.695/0001-11,2021,lucro_bruto,DRE,3.03,Resultado Bruto,6960957000.0,1,2021-12-31,WEG
-84.429.695/0001-11,2021,despesas_operacionais,DRE,3.04,Despesas/Receitas Operacionais,-2802614000.0,1,2021-12-31,WEG
-84.429.695/0001-11,2021,ebit,DRE,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,4158343000.0,1,2021-12-31,WEG
-84.429.695/0001-11,2021,resultado_financeiro,DRE,3.06,Resultado Financeiro,171693000.0,1,2021-12-31,WEG
-84.429.695/0001-11,2021,lucro_antes_ir,DRE,3.07,Resultado Antes dos Tributos sobre o Lucro,4330036000.0,1,2021-12-31,WEG
-84.429.695/0001-11,2021,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-672556000.0,1,2021-12-31,WEG
-84.429.695/0001-11,2021,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,3657480000.0,1,2021-12-31,WEG
-84.429.695/0001-11,2021,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,3585947000.0,1,2021-12-31,WEG
 89.637.490/0001-45,2021,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,16481388000.0,3,2021-12-31,Klabin
 89.637.490/0001-45,2021,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-8938543000.0,3,2021-12-31,Klabin
 89.637.490/0001-45,2021,lucro_bruto,DRE,3.03,Resultado Bruto,7542845000.0,3,2021-12-31,Klabin
@@ -461,11 +362,6 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 89.637.490/0001-45,2021,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-1011537000.0,3,2021-12-31,Klabin
 89.637.490/0001-45,2021,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,3404874000.0,3,2021-12-31,Klabin
 89.637.490/0001-45,2021,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,3019870000.0,3,2021-12-31,Klabin
-07.689.002/0001-89,2021,ativo_total,BPA,1,Ativo Total,56670203000.0,1,2021-12-31,Embraer
-07.689.002/0001-89,2021,ativo_circulante,BPA,1.01,Ativo Circulante,32790163000.0,1,2021-12-31,Embraer
-07.689.002/0001-89,2021,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,10147201000.0,1,2021-12-31,Embraer
-07.689.002/0001-89,2021,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,4189985000.0,1,2021-12-31,Embraer
-07.689.002/0001-89,2021,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,23880040000.0,1,2021-12-31,Embraer
 08.902.291/0001-15,2021,ativo_total,BPA,1,Ativo Total,26991134000.0,1,2021-12-31,CSN Mineração
 08.902.291/0001-15,2021,ativo_circulante,BPA,1.01,Ativo Circulante,12797847000.0,1,2021-12-31,CSN Mineração
 08.902.291/0001-15,2021,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,10716802000.0,1,2021-12-31,CSN Mineração
@@ -511,31 +407,16 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2021,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,3625000000.0,1,2021-12-31,Vibra
 34.274.233/0001-02,2021,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,0.0,1,2021-12-31,Vibra
 34.274.233/0001-02,2021,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,16124000000.0,1,2021-12-31,Vibra
-42.150.391/0001-70,2021,ativo_total,BPA,1,Ativo Total,92564368000.0,1,2021-12-31,Braskem
-42.150.391/0001-70,2021,ativo_circulante,BPA,1.01,Ativo Circulante,39293445000.0,1,2021-12-31,Braskem
-42.150.391/0001-70,2021,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,8680686000.0,1,2021-12-31,Braskem
-42.150.391/0001-70,2021,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,3492710000.0,1,2021-12-31,Braskem
-42.150.391/0001-70,2021,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,53270923000.0,1,2021-12-31,Braskem
 60.894.730/0001-05,2021,ativo_total,BPA,1,Ativo Total,39481569000.0,1,2021-12-31,Usiminas
 60.894.730/0001-05,2021,ativo_circulante,BPA,1.01,Ativo Circulante,19999470000.0,1,2021-12-31,Usiminas
 60.894.730/0001-05,2021,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,6341017000.0,1,2021-12-31,Usiminas
 60.894.730/0001-05,2021,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,682532000.0,1,2021-12-31,Usiminas
 60.894.730/0001-05,2021,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,19482099000.0,1,2021-12-31,Usiminas
-84.429.695/0001-11,2021,ativo_total,BPA,1,Ativo Total,23932787000.0,1,2021-12-31,WEG
-84.429.695/0001-11,2021,ativo_circulante,BPA,1.01,Ativo Circulante,15945946000.0,1,2021-12-31,WEG
-84.429.695/0001-11,2021,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,2714427000.0,1,2021-12-31,WEG
-84.429.695/0001-11,2021,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,502708000.0,1,2021-12-31,WEG
-84.429.695/0001-11,2021,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,7986841000.0,1,2021-12-31,WEG
 89.637.490/0001-45,2021,ativo_total,BPA,1,Ativo Total,42075707000.0,3,2021-12-31,Klabin
 89.637.490/0001-45,2021,ativo_circulante,BPA,1.01,Ativo Circulante,13892141000.0,3,2021-12-31,Klabin
 89.637.490/0001-45,2021,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,6405200000.0,3,2021-12-31,Klabin
 89.637.490/0001-45,2021,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,2017235000.0,3,2021-12-31,Klabin
 89.637.490/0001-45,2021,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,28183566000.0,3,2021-12-31,Klabin
-07.689.002/0001-89,2021,passivo_circulante,BPP,2.01,Passivo Circulante,15786779000.0,1,2021-12-31,Embraer
-07.689.002/0001-89,2021,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,3204362000.0,1,2021-12-31,Embraer
-07.689.002/0001-89,2021,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,25398872000.0,1,2021-12-31,Embraer
-07.689.002/0001-89,2021,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,19267688000.0,1,2021-12-31,Embraer
-07.689.002/0001-89,2021,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,15484552000.0,1,2021-12-31,Embraer
 08.902.291/0001-15,2021,passivo_circulante,BPP,2.01,Passivo Circulante,6532581000.0,1,2021-12-31,CSN Mineração
 08.902.291/0001-15,2021,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,478410000.0,1,2021-12-31,CSN Mineração
 08.902.291/0001-15,2021,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,6460264000.0,1,2021-12-31,CSN Mineração
@@ -581,29 +462,16 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2021,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,14237000000.0,1,2021-12-31,Vibra
 34.274.233/0001-02,2021,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,12376000000.0,1,2021-12-31,Vibra
 34.274.233/0001-02,2021,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,12308000000.0,1,2021-12-31,Vibra
-42.150.391/0001-70,2021,passivo_circulante,BPP,2.01,Passivo Circulante,25193523000.0,1,2021-12-31,Braskem
-42.150.391/0001-70,2021,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,1343494000.0,1,2021-12-31,Braskem
-42.150.391/0001-70,2021,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,61167017000.0,1,2021-12-31,Braskem
-42.150.391/0001-70,2021,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,33691596000.0,1,2021-12-31,Braskem
-42.150.391/0001-70,2021,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,6203828000.0,1,2021-12-31,Braskem
 60.894.730/0001-05,2021,passivo_circulante,BPP,2.01,Passivo Circulante,6331989000.0,1,2021-12-31,Usiminas
 60.894.730/0001-05,2021,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,171826000.0,1,2021-12-31,Usiminas
 60.894.730/0001-05,2021,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,8791077000.0,1,2021-12-31,Usiminas
 60.894.730/0001-05,2021,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,6127751000.0,1,2021-12-31,Usiminas
 60.894.730/0001-05,2021,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,24358503000.0,1,2021-12-31,Usiminas
-84.429.695/0001-11,2021,passivo_circulante,BPP,2.01,Passivo Circulante,7927884000.0,1,2021-12-31,WEG
-84.429.695/0001-11,2021,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,1052044000.0,1,2021-12-31,WEG
-84.429.695/0001-11,2021,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,1994231000.0,1,2021-12-31,WEG
-84.429.695/0001-11,2021,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,737071000.0,1,2021-12-31,WEG
-84.429.695/0001-11,2021,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,14010672000.0,1,2021-12-31,WEG
 89.637.490/0001-45,2021,passivo_circulante,BPP,2.01,Passivo Circulante,5570841000.0,3,2021-12-31,Klabin
 89.637.490/0001-45,2021,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,1859300000.0,3,2021-12-31,Klabin
 89.637.490/0001-45,2021,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,29418639000.0,3,2021-12-31,Klabin
 89.637.490/0001-45,2021,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,27479119000.0,3,2021-12-31,Klabin
 89.637.490/0001-45,2021,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,7086227000.0,3,2021-12-31,Klabin
-07.689.002/0001-89,2021,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,2853204000.0,1,2021-12-31,Embraer
-07.689.002/0001-89,2021,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-790111000.0,1,2021-12-31,Embraer
-07.689.002/0001-89,2021,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-2379941000.0,1,2021-12-31,Embraer
 08.902.291/0001-15,2021,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,9041771000.0,1,2021-12-31,CSN Mineração
 08.902.291/0001-15,2021,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-1336004000.0,1,2021-12-31,CSN Mineração
 08.902.291/0001-15,2021,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,38514000.0,1,2021-12-31,CSN Mineração
@@ -631,28 +499,12 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2021,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,2276000000.0,1,2021-12-31,Vibra
 34.274.233/0001-02,2021,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-2415000000.0,1,2021-12-31,Vibra
 34.274.233/0001-02,2021,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,406000000.0,1,2021-12-31,Vibra
-42.150.391/0001-70,2021,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,14786485000.0,1,2021-12-31,Braskem
-42.150.391/0001-70,2021,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-3380676000.0,1,2021-12-31,Braskem
-42.150.391/0001-70,2021,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-16965504000.0,1,2021-12-31,Braskem
 60.894.730/0001-05,2021,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,5296571000.0,1,2021-12-31,Usiminas
 60.894.730/0001-05,2021,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-325729000.0,1,2021-12-31,Usiminas
 60.894.730/0001-05,2021,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-1879962000.0,1,2021-12-31,Usiminas
-84.429.695/0001-11,2021,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,939385000.0,1,2021-12-31,WEG
-84.429.695/0001-11,2021,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-683870000.0,1,2021-12-31,WEG
-84.429.695/0001-11,2021,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-1443405000.0,1,2021-12-31,WEG
 89.637.490/0001-45,2021,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,4891249000.0,3,2021-12-31,Klabin
 89.637.490/0001-45,2021,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-3675855000.0,3,2021-12-31,Klabin
 89.637.490/0001-45,2021,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-19024000.0,3,2021-12-31,Klabin
-07.689.002/0001-89,2022,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,23448771000.0,1,2022-12-31,Embraer
-07.689.002/0001-89,2022,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-18738793000.0,1,2022-12-31,Embraer
-07.689.002/0001-89,2022,lucro_bruto,DRE,3.03,Resultado Bruto,4709978000.0,1,2022-12-31,Embraer
-07.689.002/0001-89,2022,despesas_operacionais,DRE,3.04,Despesas/Receitas Operacionais,-5265566000.0,1,2022-12-31,Embraer
-07.689.002/0001-89,2022,ebit,DRE,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,-555588000.0,1,2022-12-31,Embraer
-07.689.002/0001-89,2022,resultado_financeiro,DRE,3.06,Resultado Financeiro,-507028000.0,1,2022-12-31,Embraer
-07.689.002/0001-89,2022,lucro_antes_ir,DRE,3.07,Resultado Antes dos Tributos sobre o Lucro,-1062616000.0,1,2022-12-31,Embraer
-07.689.002/0001-89,2022,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,15403000.0,1,2022-12-31,Embraer
-07.689.002/0001-89,2022,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,-1047213000.0,1,2022-12-31,Embraer
-07.689.002/0001-89,2022,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,-953656000.0,1,2022-12-31,Embraer
 08.902.291/0001-15,2022,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,13272564000.0,1,2022-12-31,CSN Mineração
 08.902.291/0001-15,2022,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-7083267000.0,1,2022-12-31,CSN Mineração
 08.902.291/0001-15,2022,lucro_bruto,DRE,3.03,Resultado Bruto,6189297000.0,1,2022-12-31,CSN Mineração
@@ -743,16 +595,6 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2022,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-393000000.0,1,2022-12-31,Vibra
 34.274.233/0001-02,2022,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,1537000000.0,1,2022-12-31,Vibra
 34.274.233/0001-02,2022,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,1537000000.0,1,2022-12-31,Vibra
-42.150.391/0001-70,2022,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,96519284000.0,1,2022-12-31,Braskem
-42.150.391/0001-70,2022,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-85160548000.0,1,2022-12-31,Braskem
-42.150.391/0001-70,2022,lucro_bruto,DRE,3.03,Resultado Bruto,11358736000.0,1,2022-12-31,Braskem
-42.150.391/0001-70,2022,despesas_operacionais,DRE,3.04,Despesas/Receitas Operacionais,-7086663000.0,1,2022-12-31,Braskem
-42.150.391/0001-70,2022,ebit,DRE,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,4272073000.0,1,2022-12-31,Braskem
-42.150.391/0001-70,2022,resultado_financeiro,DRE,3.06,Resultado Financeiro,-4224729000.0,1,2022-12-31,Braskem
-42.150.391/0001-70,2022,lucro_antes_ir,DRE,3.07,Resultado Antes dos Tributos sobre o Lucro,47344000.0,1,2022-12-31,Braskem
-42.150.391/0001-70,2022,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-867735000.0,1,2022-12-31,Braskem
-42.150.391/0001-70,2022,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,-820391000.0,1,2022-12-31,Braskem
-42.150.391/0001-70,2022,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,-335677000.0,1,2022-12-31,Braskem
 60.894.730/0001-05,2022,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,32470510000.0,1,2022-12-31,Usiminas
 60.894.730/0001-05,2022,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-26790835000.0,1,2022-12-31,Usiminas
 60.894.730/0001-05,2022,lucro_bruto,DRE,3.03,Resultado Bruto,5679675000.0,1,2022-12-31,Usiminas
@@ -763,16 +605,6 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 60.894.730/0001-05,2022,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-1186025000.0,1,2022-12-31,Usiminas
 60.894.730/0001-05,2022,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,2092889000.0,1,2022-12-31,Usiminas
 60.894.730/0001-05,2022,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,1615538000.0,1,2022-12-31,Usiminas
-84.429.695/0001-11,2022,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,29904722000.0,1,2022-12-31,WEG
-84.429.695/0001-11,2022,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-21209235000.0,1,2022-12-31,WEG
-84.429.695/0001-11,2022,lucro_bruto,DRE,3.03,Resultado Bruto,8695487000.0,1,2022-12-31,WEG
-84.429.695/0001-11,2022,despesas_operacionais,DRE,3.04,Despesas/Receitas Operacionais,-3643900000.0,1,2022-12-31,WEG
-84.429.695/0001-11,2022,ebit,DRE,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,5051587000.0,1,2022-12-31,WEG
-84.429.695/0001-11,2022,resultado_financeiro,DRE,3.06,Resultado Financeiro,64055000.0,1,2022-12-31,WEG
-84.429.695/0001-11,2022,lucro_antes_ir,DRE,3.07,Resultado Antes dos Tributos sobre o Lucro,5115642000.0,1,2022-12-31,WEG
-84.429.695/0001-11,2022,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-842770000.0,1,2022-12-31,WEG
-84.429.695/0001-11,2022,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,4272872000.0,1,2022-12-31,WEG
-84.429.695/0001-11,2022,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,4208084000.0,1,2022-12-31,WEG
 89.637.490/0001-45,2022,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,20032699000.0,1,2022-12-31,Klabin
 89.637.490/0001-45,2022,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-10517844000.0,1,2022-12-31,Klabin
 89.637.490/0001-45,2022,lucro_bruto,DRE,3.03,Resultado Bruto,9514855000.0,1,2022-12-31,Klabin
@@ -783,11 +615,6 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 89.637.490/0001-45,2022,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-1910252000.0,1,2022-12-31,Klabin
 89.637.490/0001-45,2022,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,4688903000.0,1,2022-12-31,Klabin
 89.637.490/0001-45,2022,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,4691729000.0,1,2022-12-31,Klabin
-07.689.002/0001-89,2022,ativo_total,BPA,1,Ativo Total,52918325000.0,1,2022-12-31,Embraer
-07.689.002/0001-89,2022,ativo_circulante,BPA,1.01,Ativo Circulante,30036698000.0,1,2022-12-31,Embraer
-07.689.002/0001-89,2022,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,9479949000.0,1,2022-12-31,Embraer
-07.689.002/0001-89,2022,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,2579508000.0,1,2022-12-31,Embraer
-07.689.002/0001-89,2022,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,22881627000.0,1,2022-12-31,Embraer
 08.902.291/0001-15,2022,ativo_total,BPA,1,Ativo Total,25053595000.0,1,2022-12-31,CSN Mineração
 08.902.291/0001-15,2022,ativo_circulante,BPA,1.01,Ativo Circulante,9617117000.0,1,2022-12-31,CSN Mineração
 08.902.291/0001-15,2022,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,6489572000.0,1,2022-12-31,CSN Mineração
@@ -833,31 +660,16 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2022,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,4145000000.0,1,2022-12-31,Vibra
 34.274.233/0001-02,2022,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,0.0,1,2022-12-31,Vibra
 34.274.233/0001-02,2022,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,18866000000.0,1,2022-12-31,Vibra
-42.150.391/0001-70,2022,ativo_total,BPA,1,Ativo Total,88048858000.0,1,2022-12-31,Braskem
-42.150.391/0001-70,2022,ativo_circulante,BPA,1.01,Ativo Circulante,34457656000.0,1,2022-12-31,Braskem
-42.150.391/0001-70,2022,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,12466474000.0,1,2022-12-31,Braskem
-42.150.391/0001-70,2022,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,2295497000.0,1,2022-12-31,Braskem
-42.150.391/0001-70,2022,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,53591202000.0,1,2022-12-31,Braskem
 60.894.730/0001-05,2022,ativo_total,BPA,1,Ativo Total,40000451000.0,1,2022-12-31,Usiminas
 60.894.730/0001-05,2022,ativo_circulante,BPA,1.01,Ativo Circulante,20358661000.0,1,2022-12-31,Usiminas
 60.894.730/0001-05,2022,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,2916047000.0,1,2022-12-31,Usiminas
 60.894.730/0001-05,2022,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,2156314000.0,1,2022-12-31,Usiminas
 60.894.730/0001-05,2022,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,19641790000.0,1,2022-12-31,Usiminas
-84.429.695/0001-11,2022,ativo_total,BPA,1,Ativo Total,28134660000.0,1,2022-12-31,WEG
-84.429.695/0001-11,2022,ativo_circulante,BPA,1.01,Ativo Circulante,19653210000.0,1,2022-12-31,WEG
-84.429.695/0001-11,2022,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,4451002000.0,1,2022-12-31,WEG
-84.429.695/0001-11,2022,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,531826000.0,1,2022-12-31,WEG
-84.429.695/0001-11,2022,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,8481450000.0,1,2022-12-31,WEG
 89.637.490/0001-45,2022,ativo_total,BPA,1,Ativo Total,47577358000.0,1,2022-12-31,Klabin
 89.637.490/0001-45,2022,ativo_circulante,BPA,1.01,Ativo Circulante,12504004000.0,1,2022-12-31,Klabin
 89.637.490/0001-45,2022,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,4683945000.0,1,2022-12-31,Klabin
 89.637.490/0001-45,2022,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,1818368000.0,1,2022-12-31,Klabin
 89.637.490/0001-45,2022,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,35073354000.0,1,2022-12-31,Klabin
-07.689.002/0001-89,2022,passivo_circulante,BPP,2.01,Passivo Circulante,16786744000.0,1,2022-12-31,Embraer
-07.689.002/0001-89,2022,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,1609856000.0,1,2022-12-31,Embraer
-07.689.002/0001-89,2022,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,21394800000.0,1,2022-12-31,Embraer
-07.689.002/0001-89,2022,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,15103579000.0,1,2022-12-31,Embraer
-07.689.002/0001-89,2022,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,14736781000.0,1,2022-12-31,Embraer
 08.902.291/0001-15,2022,passivo_circulante,BPP,2.01,Passivo Circulante,4642823000.0,1,2022-12-31,CSN Mineração
 08.902.291/0001-15,2022,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,1045990000.0,1,2022-12-31,CSN Mineração
 08.902.291/0001-15,2022,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,9017345000.0,1,2022-12-31,CSN Mineração
@@ -903,29 +715,16 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2022,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,18873000000.0,1,2022-12-31,Vibra
 34.274.233/0001-02,2022,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,15589000000.0,1,2022-12-31,Vibra
 34.274.233/0001-02,2022,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,12613000000.0,1,2022-12-31,Vibra
-42.150.391/0001-70,2022,passivo_circulante,BPP,2.01,Passivo Circulante,24185247000.0,1,2022-12-31,Braskem
-42.150.391/0001-70,2022,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,1254550000.0,1,2022-12-31,Braskem
-42.150.391/0001-70,2022,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,57755394000.0,1,2022-12-31,Braskem
-42.150.391/0001-70,2022,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,34334384000.0,1,2022-12-31,Braskem
-42.150.391/0001-70,2022,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,6108217000.0,1,2022-12-31,Braskem
 60.894.730/0001-05,2022,passivo_circulante,BPP,2.01,Passivo Circulante,5392626000.0,1,2022-12-31,Usiminas
 60.894.730/0001-05,2022,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,130975000.0,1,2022-12-31,Usiminas
 60.894.730/0001-05,2022,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,8720075000.0,1,2022-12-31,Usiminas
 60.894.730/0001-05,2022,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,6066582000.0,1,2022-12-31,Usiminas
 60.894.730/0001-05,2022,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,25887750000.0,1,2022-12-31,Usiminas
-84.429.695/0001-11,2022,passivo_circulante,BPP,2.01,Passivo Circulante,10262877000.0,1,2022-12-31,WEG
-84.429.695/0001-11,2022,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,2307817000.0,1,2022-12-31,WEG
-84.429.695/0001-11,2022,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,2623428000.0,1,2022-12-31,WEG
-84.429.695/0001-11,2022,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,1151875000.0,1,2022-12-31,WEG
-84.429.695/0001-11,2022,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,15248355000.0,1,2022-12-31,WEG
 89.637.490/0001-45,2022,passivo_circulante,BPP,2.01,Passivo Circulante,6461750000.0,1,2022-12-31,Klabin
 89.637.490/0001-45,2022,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,1952980000.0,1,2022-12-31,Klabin
 89.637.490/0001-45,2022,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,29547342000.0,1,2022-12-31,Klabin
 89.637.490/0001-45,2022,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,25587632000.0,1,2022-12-31,Klabin
 89.637.490/0001-45,2022,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,11568266000.0,1,2022-12-31,Klabin
-07.689.002/0001-89,2022,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,3840872000.0,1,2022-12-31,Embraer
-07.689.002/0001-89,2022,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-594629000.0,1,2022-12-31,Embraer
-07.689.002/0001-89,2022,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-3374198000.0,1,2022-12-31,Embraer
 08.902.291/0001-15,2022,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,-584552000.0,1,2022-12-31,CSN Mineração
 08.902.291/0001-15,2022,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-1538268000.0,1,2022-12-31,CSN Mineração
 08.902.291/0001-15,2022,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-2099170000.0,1,2022-12-31,CSN Mineração
@@ -953,28 +752,12 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2022,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,1263000000.0,1,2022-12-31,Vibra
 34.274.233/0001-02,2022,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-2011000000.0,1,2022-12-31,Vibra
 34.274.233/0001-02,2022,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,1240000000.0,1,2022-12-31,Vibra
-42.150.391/0001-70,2022,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,8951739000.0,1,2022-12-31,Braskem
-42.150.391/0001-70,2022,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-4947273000.0,1,2022-12-31,Braskem
-42.150.391/0001-70,2022,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,225092000.0,1,2022-12-31,Braskem
 60.894.730/0001-05,2022,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,997118000.0,1,2022-12-31,Usiminas
 60.894.730/0001-05,2022,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-3340897000.0,1,2022-12-31,Usiminas
 60.894.730/0001-05,2022,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-1088028000.0,1,2022-12-31,Usiminas
-84.429.695/0001-11,2022,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,2982930000.0,1,2022-12-31,WEG
-84.429.695/0001-11,2022,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-1346394000.0,1,2022-12-31,WEG
-84.429.695/0001-11,2022,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,191912000.0,1,2022-12-31,WEG
 89.637.490/0001-45,2022,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,8420814000.0,1,2022-12-31,Klabin
 89.637.490/0001-45,2022,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-7876677000.0,1,2022-12-31,Klabin
 89.637.490/0001-45,2022,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-2265392000.0,1,2022-12-31,Klabin
-07.689.002/0001-89,2023,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,26110517000.0,1,2023-12-31,Embraer
-07.689.002/0001-89,2023,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-21607123000.0,1,2023-12-31,Embraer
-07.689.002/0001-89,2023,lucro_bruto,DRE,3.03,Resultado Bruto,4503394000.0,1,2023-12-31,Embraer
-07.689.002/0001-89,2023,despesas_operacionais,DRE,3.04,Despesas/Receitas Operacionais,-2980785000.0,1,2023-12-31,Embraer
-07.689.002/0001-89,2023,ebit,DRE,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,1522609000.0,1,2023-12-31,Embraer
-07.689.002/0001-89,2023,resultado_financeiro,DRE,3.06,Resultado Financeiro,-963748000.0,1,2023-12-31,Embraer
-07.689.002/0001-89,2023,lucro_antes_ir,DRE,3.07,Resultado Antes dos Tributos sobre o Lucro,558861000.0,1,2023-12-31,Embraer
-07.689.002/0001-89,2023,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,225494000.0,1,2023-12-31,Embraer
-07.689.002/0001-89,2023,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,784355000.0,1,2023-12-31,Embraer
-07.689.002/0001-89,2023,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,783559000.0,1,2023-12-31,Embraer
 08.902.291/0001-15,2023,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,18880426000.0,2,2023-12-31,CSN Mineração
 08.902.291/0001-15,2023,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-9839057000.0,2,2023-12-31,CSN Mineração
 08.902.291/0001-15,2023,lucro_bruto,DRE,3.03,Resultado Bruto,9041369000.0,2,2023-12-31,CSN Mineração
@@ -1065,16 +848,6 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2023,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-1693000000.0,1,2023-12-31,Vibra
 34.274.233/0001-02,2023,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,4766000000.0,1,2023-12-31,Vibra
 34.274.233/0001-02,2023,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,4766000000.0,1,2023-12-31,Vibra
-42.150.391/0001-70,2023,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,70569000000.0,3,2023-12-31,Braskem
-42.150.391/0001-70,2023,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-67548000000.0,3,2023-12-31,Braskem
-42.150.391/0001-70,2023,lucro_bruto,DRE,3.03,Resultado Bruto,3021000000.0,3,2023-12-31,Braskem
-42.150.391/0001-70,2023,despesas_operacionais,DRE,3.04,Despesas/Receitas Operacionais,-5813000000.0,3,2023-12-31,Braskem
-42.150.391/0001-70,2023,ebit,DRE,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,-2792000000.0,3,2023-12-31,Braskem
-42.150.391/0001-70,2023,resultado_financeiro,DRE,3.06,Resultado Financeiro,-3400000000.0,3,2023-12-31,Braskem
-42.150.391/0001-70,2023,lucro_antes_ir,DRE,3.07,Resultado Antes dos Tributos sobre o Lucro,-6192000000.0,3,2023-12-31,Braskem
-42.150.391/0001-70,2023,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,1302000000.0,3,2023-12-31,Braskem
-42.150.391/0001-70,2023,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,-4890000000.0,3,2023-12-31,Braskem
-42.150.391/0001-70,2023,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,-4579000000.0,3,2023-12-31,Braskem
 60.894.730/0001-05,2023,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,27638348000.0,2,2023-12-31,Usiminas
 60.894.730/0001-05,2023,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-25850518000.0,2,2023-12-31,Usiminas
 60.894.730/0001-05,2023,lucro_bruto,DRE,3.03,Resultado Bruto,1787830000.0,2,2023-12-31,Usiminas
@@ -1085,16 +858,6 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 60.894.730/0001-05,2023,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,474543000.0,2,2023-12-31,Usiminas
 60.894.730/0001-05,2023,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,1640368000.0,2,2023-12-31,Usiminas
 60.894.730/0001-05,2023,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,1390926000.0,2,2023-12-31,Usiminas
-84.429.695/0001-11,2023,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,32503601000.0,1,2023-12-31,WEG
-84.429.695/0001-11,2023,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-21702737000.0,1,2023-12-31,WEG
-84.429.695/0001-11,2023,lucro_bruto,DRE,3.03,Resultado Bruto,10800864000.0,1,2023-12-31,WEG
-84.429.695/0001-11,2023,despesas_operacionais,DRE,3.04,Despesas/Receitas Operacionais,-4338739000.0,1,2023-12-31,WEG
-84.429.695/0001-11,2023,ebit,DRE,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,6462125000.0,1,2023-12-31,WEG
-84.429.695/0001-11,2023,resultado_financeiro,DRE,3.06,Resultado Financeiro,128672000.0,1,2023-12-31,WEG
-84.429.695/0001-11,2023,lucro_antes_ir,DRE,3.07,Resultado Antes dos Tributos sobre o Lucro,6590797000.0,1,2023-12-31,WEG
-84.429.695/0001-11,2023,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-723182000.0,1,2023-12-31,WEG
-84.429.695/0001-11,2023,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,5867615000.0,1,2023-12-31,WEG
-84.429.695/0001-11,2023,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,5731670000.0,1,2023-12-31,WEG
 89.637.490/0001-45,2023,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,18023749000.0,1,2023-12-31,Klabin
 89.637.490/0001-45,2023,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-11174303000.0,1,2023-12-31,Klabin
 89.637.490/0001-45,2023,lucro_bruto,DRE,3.03,Resultado Bruto,6849446000.0,1,2023-12-31,Klabin
@@ -1105,11 +868,6 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 89.637.490/0001-45,2023,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-966669000.0,1,2023-12-31,Klabin
 89.637.490/0001-45,2023,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,2847388000.0,1,2023-12-31,Klabin
 89.637.490/0001-45,2023,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,2694538000.0,1,2023-12-31,Klabin
-07.689.002/0001-89,2023,ativo_total,BPA,1,Ativo Total,52201228000.0,1,2023-12-31,Embraer
-07.689.002/0001-89,2023,ativo_circulante,BPA,1.01,Ativo Circulante,29316115000.0,1,2023-12-31,Embraer
-07.689.002/0001-89,2023,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,7887311000.0,1,2023-12-31,Embraer
-07.689.002/0001-89,2023,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,2525758000.0,1,2023-12-31,Embraer
-07.689.002/0001-89,2023,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,22885113000.0,1,2023-12-31,Embraer
 08.902.291/0001-15,2023,ativo_total,BPA,1,Ativo Total,29690605000.0,2,2023-12-31,CSN Mineração
 08.902.291/0001-15,2023,ativo_circulante,BPA,1.01,Ativo Circulante,12987583000.0,2,2023-12-31,CSN Mineração
 08.902.291/0001-15,2023,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,9795878000.0,2,2023-12-31,CSN Mineração
@@ -1155,31 +913,16 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2023,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,6666000000.0,1,2023-12-31,Vibra
 34.274.233/0001-02,2023,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,0.0,1,2023-12-31,Vibra
 34.274.233/0001-02,2023,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,19882000000.0,1,2023-12-31,Vibra
-42.150.391/0001-70,2023,ativo_total,BPA,1,Ativo Total,91741000000.0,3,2023-12-31,Braskem
-42.150.391/0001-70,2023,ativo_circulante,BPA,1.01,Ativo Circulante,37441000000.0,3,2023-12-31,Braskem
-42.150.391/0001-70,2023,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,14187000000.0,3,2023-12-31,Braskem
-42.150.391/0001-70,2023,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,4956000000.0,3,2023-12-31,Braskem
-42.150.391/0001-70,2023,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,54300000000.0,3,2023-12-31,Braskem
 60.894.730/0001-05,2023,ativo_total,BPA,1,Ativo Total,40161751000.0,2,2023-12-31,Usiminas
 60.894.730/0001-05,2023,ativo_circulante,BPA,1.01,Ativo Circulante,17931648000.0,2,2023-12-31,Usiminas
 60.894.730/0001-05,2023,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,5323851000.0,2,2023-12-31,Usiminas
 60.894.730/0001-05,2023,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,685982000.0,2,2023-12-31,Usiminas
 60.894.730/0001-05,2023,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,22230103000.0,2,2023-12-31,Usiminas
-84.429.695/0001-11,2023,ativo_total,BPA,1,Ativo Total,31496270000.0,1,2023-12-31,WEG
-84.429.695/0001-11,2023,ativo_circulante,BPA,1.01,Ativo Circulante,21562311000.0,1,2023-12-31,WEG
-84.429.695/0001-11,2023,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,6488454000.0,1,2023-12-31,WEG
-84.429.695/0001-11,2023,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,592770000.0,1,2023-12-31,WEG
-84.429.695/0001-11,2023,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,9933959000.0,1,2023-12-31,WEG
 89.637.490/0001-45,2023,ativo_total,BPA,1,Ativo Total,55434690000.0,1,2023-12-31,Klabin
 89.637.490/0001-45,2023,ativo_circulante,BPA,1.01,Ativo Circulante,16465645000.0,1,2023-12-31,Klabin
 89.637.490/0001-45,2023,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,9558829000.0,1,2023-12-31,Klabin
 89.637.490/0001-45,2023,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,1156002000.0,1,2023-12-31,Klabin
 89.637.490/0001-45,2023,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,38969045000.0,1,2023-12-31,Klabin
-07.689.002/0001-89,2023,passivo_circulante,BPP,2.01,Passivo Circulante,17746077000.0,1,2023-12-31,Embraer
-07.689.002/0001-89,2023,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,615117000.0,1,2023-12-31,Embraer
-07.689.002/0001-89,2023,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,19740921000.0,1,2023-12-31,Embraer
-07.689.002/0001-89,2023,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,13358392000.0,1,2023-12-31,Embraer
-07.689.002/0001-89,2023,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,14714230000.0,1,2023-12-31,Embraer
 08.902.291/0001-15,2023,passivo_circulante,BPP,2.01,Passivo Circulante,6069785000.0,2,2023-12-31,CSN Mineração
 08.902.291/0001-15,2023,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,445182000.0,2,2023-12-31,CSN Mineração
 08.902.291/0001-15,2023,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,12922123000.0,2,2023-12-31,CSN Mineração
@@ -1225,29 +968,16 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2023,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,17754000000.0,1,2023-12-31,Vibra
 34.274.233/0001-02,2023,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,14048000000.0,1,2023-12-31,Vibra
 34.274.233/0001-02,2023,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,15731000000.0,1,2023-12-31,Vibra
-42.150.391/0001-70,2023,passivo_circulante,BPP,2.01,Passivo Circulante,24494000000.0,3,2023-12-31,Braskem
-42.150.391/0001-70,2023,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,2029000000.0,3,2023-12-31,Braskem
-42.150.391/0001-70,2023,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,63968000000.0,3,2023-12-31,Braskem
-42.150.391/0001-70,2023,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,40207000000.0,3,2023-12-31,Braskem
-42.150.391/0001-70,2023,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,3279000000.0,3,2023-12-31,Braskem
 60.894.730/0001-05,2023,passivo_circulante,BPP,2.01,Passivo Circulante,5514389000.0,2,2023-12-31,Usiminas
 60.894.730/0001-05,2023,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,122887000.0,2,2023-12-31,Usiminas
 60.894.730/0001-05,2023,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,8097925000.0,2,2023-12-31,Usiminas
 60.894.730/0001-05,2023,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,5793223000.0,2,2023-12-31,Usiminas
 60.894.730/0001-05,2023,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,26549437000.0,2,2023-12-31,Usiminas
-84.429.695/0001-11,2023,passivo_circulante,BPP,2.01,Passivo Circulante,11219689000.0,1,2023-12-31,WEG
-84.429.695/0001-11,2023,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,2170324000.0,1,2023-12-31,WEG
-84.429.695/0001-11,2023,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,2421805000.0,1,2023-12-31,WEG
-84.429.695/0001-11,2023,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,664737000.0,1,2023-12-31,WEG
-84.429.695/0001-11,2023,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,17854776000.0,1,2023-12-31,WEG
 89.637.490/0001-45,2023,passivo_circulante,BPP,2.01,Passivo Circulante,6092527000.0,1,2023-12-31,Klabin
 89.637.490/0001-45,2023,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,1560843000.0,1,2023-12-31,Klabin
 89.637.490/0001-45,2023,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,35609632000.0,1,2023-12-31,Klabin
 89.637.490/0001-45,2023,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,29780401000.0,1,2023-12-31,Klabin
 89.637.490/0001-45,2023,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,13732531000.0,1,2023-12-31,Klabin
-07.689.002/0001-89,2023,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,2827132000.0,1,2023-12-31,Embraer
-07.689.002/0001-89,2023,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-2249964000.0,1,2023-12-31,Embraer
-07.689.002/0001-89,2023,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-1723124000.0,1,2023-12-31,Embraer
 08.902.291/0001-15,2023,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,8246363000.0,2,2023-12-31,CSN Mineração
 08.902.291/0001-15,2023,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-1208712000.0,2,2023-12-31,CSN Mineração
 08.902.291/0001-15,2023,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-3734414000.0,2,2023-12-31,CSN Mineração
@@ -1275,28 +1005,12 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2023,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,6247000000.0,1,2023-12-31,Vibra
 34.274.233/0001-02,2023,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,445000000.0,1,2023-12-31,Vibra
 34.274.233/0001-02,2023,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-4117000000.0,1,2023-12-31,Vibra
-42.150.391/0001-70,2023,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,-2272000000.0,3,2023-12-31,Braskem
-42.150.391/0001-70,2023,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-4525000000.0,3,2023-12-31,Braskem
-42.150.391/0001-70,2023,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,8873000000.0,3,2023-12-31,Braskem
 60.894.730/0001-05,2023,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,4568077000.0,2,2023-12-31,Usiminas
 60.894.730/0001-05,2023,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-2674365000.0,2,2023-12-31,Usiminas
 60.894.730/0001-05,2023,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-775786000.0,2,2023-12-31,Usiminas
-84.429.695/0001-11,2023,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,7021823000.0,1,2023-12-31,WEG
-84.429.695/0001-11,2023,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-1714206000.0,1,2023-12-31,WEG
-84.429.695/0001-11,2023,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-2963451000.0,1,2023-12-31,WEG
 89.637.490/0001-45,2023,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,7592726000.0,1,2023-12-31,Klabin
 89.637.490/0001-45,2023,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-4291404000.0,1,2023-12-31,Klabin
 89.637.490/0001-45,2023,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,1573562000.0,1,2023-12-31,Klabin
-07.689.002/0001-89,2024,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,35424174000.0,1,2024-12-31,Embraer
-07.689.002/0001-89,2024,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-29041940000.0,1,2024-12-31,Embraer
-07.689.002/0001-89,2024,lucro_bruto,DRE,3.03,Resultado Bruto,6382234000.0,1,2024-12-31,Embraer
-07.689.002/0001-89,2024,despesas_operacionais,DRE,3.04,Despesas/Receitas Operacionais,-2610113000.0,1,2024-12-31,Embraer
-07.689.002/0001-89,2024,ebit,DRE,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,3772121000.0,1,2024-12-31,Embraer
-07.689.002/0001-89,2024,resultado_financeiro,DRE,3.06,Resultado Financeiro,-663190000.0,1,2024-12-31,Embraer
-07.689.002/0001-89,2024,lucro_antes_ir,DRE,3.07,Resultado Antes dos Tributos sobre o Lucro,3108931000.0,1,2024-12-31,Embraer
-07.689.002/0001-89,2024,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-1185100000.0,1,2024-12-31,Embraer
-07.689.002/0001-89,2024,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,1923831000.0,1,2024-12-31,Embraer
-07.689.002/0001-89,2024,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,1918850000.0,1,2024-12-31,Embraer
 08.902.291/0001-15,2024,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,16496317000.0,2,2024-12-31,CSN Mineração
 08.902.291/0001-15,2024,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-8025027000.0,2,2024-12-31,CSN Mineração
 08.902.291/0001-15,2024,lucro_bruto,DRE,3.03,Resultado Bruto,8471290000.0,2,2024-12-31,CSN Mineração
@@ -1387,16 +1101,6 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2024,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-2171000000.0,1,2024-12-31,Vibra
 34.274.233/0001-02,2024,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,6367000000.0,1,2024-12-31,Vibra
 34.274.233/0001-02,2024,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,6367000000.0,1,2024-12-31,Vibra
-42.150.391/0001-70,2024,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,77411000000.0,1,2024-12-31,Braskem
-42.150.391/0001-70,2024,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-71414000000.0,1,2024-12-31,Braskem
-42.150.391/0001-70,2024,lucro_bruto,DRE,3.03,Resultado Bruto,5997000000.0,1,2024-12-31,Braskem
-42.150.391/0001-70,2024,despesas_operacionais,DRE,3.04,Despesas/Receitas Operacionais,-7076000000.0,1,2024-12-31,Braskem
-42.150.391/0001-70,2024,ebit,DRE,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,-1079000000.0,1,2024-12-31,Braskem
-42.150.391/0001-70,2024,resultado_financeiro,DRE,3.06,Resultado Financeiro,-16654000000.0,1,2024-12-31,Braskem
-42.150.391/0001-70,2024,lucro_antes_ir,DRE,3.07,Resultado Antes dos Tributos sobre o Lucro,-17733000000.0,1,2024-12-31,Braskem
-42.150.391/0001-70,2024,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,5681000000.0,1,2024-12-31,Braskem
-42.150.391/0001-70,2024,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,-12052000000.0,1,2024-12-31,Braskem
-42.150.391/0001-70,2024,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,-11320000000.0,1,2024-12-31,Braskem
 60.894.730/0001-05,2024,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,25869799000.0,1,2024-12-31,Usiminas
 60.894.730/0001-05,2024,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-24209863000.0,1,2024-12-31,Usiminas
 60.894.730/0001-05,2024,lucro_bruto,DRE,3.03,Resultado Bruto,1659936000.0,1,2024-12-31,Usiminas
@@ -1407,16 +1111,6 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 60.894.730/0001-05,2024,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,98946000.0,1,2024-12-31,Usiminas
 60.894.730/0001-05,2024,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,3362000.0,1,2024-12-31,Usiminas
 60.894.730/0001-05,2024,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,-145946000.0,1,2024-12-31,Usiminas
-84.429.695/0001-11,2024,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,37986941000.0,1,2024-12-31,WEG
-84.429.695/0001-11,2024,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-25173096000.0,1,2024-12-31,WEG
-84.429.695/0001-11,2024,lucro_bruto,DRE,3.03,Resultado Bruto,12813845000.0,1,2024-12-31,WEG
-84.429.695/0001-11,2024,despesas_operacionais,DRE,3.04,Despesas/Receitas Operacionais,-5123317000.0,1,2024-12-31,WEG
-84.429.695/0001-11,2024,ebit,DRE,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,7690528000.0,1,2024-12-31,WEG
-84.429.695/0001-11,2024,resultado_financeiro,DRE,3.06,Resultado Financeiro,217980000.0,1,2024-12-31,WEG
-84.429.695/0001-11,2024,lucro_antes_ir,DRE,3.07,Resultado Antes dos Tributos sobre o Lucro,7908508000.0,1,2024-12-31,WEG
-84.429.695/0001-11,2024,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-1589745000.0,1,2024-12-31,WEG
-84.429.695/0001-11,2024,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,6318763000.0,1,2024-12-31,WEG
-84.429.695/0001-11,2024,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,6042593000.0,1,2024-12-31,WEG
 89.637.490/0001-45,2024,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,19645264000.0,1,2024-12-31,Klabin
 89.637.490/0001-45,2024,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-12273741000.0,1,2024-12-31,Klabin
 89.637.490/0001-45,2024,lucro_bruto,DRE,3.03,Resultado Bruto,7371523000.0,1,2024-12-31,Klabin
@@ -1427,11 +1121,6 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 89.637.490/0001-45,2024,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-222735000.0,1,2024-12-31,Klabin
 89.637.490/0001-45,2024,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,2046945000.0,1,2024-12-31,Klabin
 89.637.490/0001-45,2024,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,1831011000.0,1,2024-12-31,Klabin
-07.689.002/0001-89,2024,ativo_total,BPA,1,Ativo Total,73219718000.0,1,2024-12-31,Embraer
-07.689.002/0001-89,2024,ativo_circulante,BPA,1.01,Ativo Circulante,40326906000.0,1,2024-12-31,Embraer
-07.689.002/0001-89,2024,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,9678721000.0,1,2024-12-31,Embraer
-07.689.002/0001-89,2024,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,3961465000.0,1,2024-12-31,Embraer
-07.689.002/0001-89,2024,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,32892812000.0,1,2024-12-31,Embraer
 08.902.291/0001-15,2024,ativo_total,BPA,1,Ativo Total,36390919000.0,2,2024-12-31,CSN Mineração
 08.902.291/0001-15,2024,ativo_circulante,BPA,1.01,Ativo Circulante,17832106000.0,2,2024-12-31,CSN Mineração
 08.902.291/0001-15,2024,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,15185928000.0,2,2024-12-31,CSN Mineração
@@ -1477,31 +1166,16 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2024,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,10480000000.0,1,2024-12-31,Vibra
 34.274.233/0001-02,2024,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,0.0,1,2024-12-31,Vibra
 34.274.233/0001-02,2024,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,23159000000.0,1,2024-12-31,Vibra
-42.150.391/0001-70,2024,ativo_total,BPA,1,Ativo Total,101575000000.0,1,2024-12-31,Braskem
-42.150.391/0001-70,2024,ativo_circulante,BPA,1.01,Ativo Circulante,37037000000.0,1,2024-12-31,Braskem
-42.150.391/0001-70,2024,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,14986000000.0,1,2024-12-31,Braskem
-42.150.391/0001-70,2024,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,1786000000.0,1,2024-12-31,Braskem
-42.150.391/0001-70,2024,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,64538000000.0,1,2024-12-31,Braskem
 60.894.730/0001-05,2024,ativo_total,BPA,1,Ativo Total,39871790000.0,1,2024-12-31,Usiminas
 60.894.730/0001-05,2024,ativo_circulante,BPA,1.01,Ativo Circulante,17430918000.0,1,2024-12-31,Usiminas
 60.894.730/0001-05,2024,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,5200342000.0,1,2024-12-31,Usiminas
 60.894.730/0001-05,2024,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,753639000.0,1,2024-12-31,Usiminas
 60.894.730/0001-05,2024,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,22440872000.0,1,2024-12-31,Usiminas
-84.429.695/0001-11,2024,ativo_total,BPA,1,Ativo Total,41489701000.0,1,2024-12-31,WEG
-84.429.695/0001-11,2024,ativo_circulante,BPA,1.01,Ativo Circulante,27221359000.0,1,2024-12-31,WEG
-84.429.695/0001-11,2024,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,7347599000.0,1,2024-12-31,WEG
-84.429.695/0001-11,2024,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,648477000.0,1,2024-12-31,WEG
-84.429.695/0001-11,2024,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,14268342000.0,1,2024-12-31,WEG
 89.637.490/0001-45,2024,ativo_total,BPA,1,Ativo Total,59390832000.0,1,2024-12-31,Klabin
 89.637.490/0001-45,2024,ativo_circulante,BPA,1.01,Ativo Circulante,13818844000.0,1,2024-12-31,Klabin
 89.637.490/0001-45,2024,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,6736171000.0,1,2024-12-31,Klabin
 89.637.490/0001-45,2024,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,794037000.0,1,2024-12-31,Klabin
 89.637.490/0001-45,2024,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,45571988000.0,1,2024-12-31,Klabin
-07.689.002/0001-89,2024,passivo_circulante,BPP,2.01,Passivo Circulante,27347016000.0,1,2024-12-31,Embraer
-07.689.002/0001-89,2024,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,704419000.0,1,2024-12-31,Embraer
-07.689.002/0001-89,2024,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,25161794000.0,1,2024-12-31,Embraer
-07.689.002/0001-89,2024,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,14720995000.0,1,2024-12-31,Embraer
-07.689.002/0001-89,2024,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,20710908000.0,1,2024-12-31,Embraer
 08.902.291/0001-15,2024,passivo_circulante,BPP,2.01,Passivo Circulante,7545988000.0,2,2024-12-31,CSN Mineração
 08.902.291/0001-15,2024,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,1340018000.0,2,2024-12-31,CSN Mineração
 08.902.291/0001-15,2024,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,18575817000.0,2,2024-12-31,CSN Mineração
@@ -1547,29 +1221,16 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2024,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,20101000000.0,1,2024-12-31,Vibra
 34.274.233/0001-02,2024,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,18033000000.0,1,2024-12-31,Vibra
 34.274.233/0001-02,2024,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,20385000000.0,1,2024-12-31,Vibra
-42.150.391/0001-70,2024,passivo_circulante,BPP,2.01,Passivo Circulante,28272000000.0,1,2024-12-31,Braskem
-42.150.391/0001-70,2024,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,2278000000.0,1,2024-12-31,Braskem
-42.150.391/0001-70,2024,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,77581000000.0,1,2024-12-31,Braskem
-42.150.391/0001-70,2024,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,50954000000.0,1,2024-12-31,Braskem
-42.150.391/0001-70,2024,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,-4278000000.0,1,2024-12-31,Braskem
 60.894.730/0001-05,2024,passivo_circulante,BPP,2.01,Passivo Circulante,4783005000.0,1,2024-12-31,Usiminas
 60.894.730/0001-05,2024,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,150743000.0,1,2024-12-31,Usiminas
 60.894.730/0001-05,2024,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,8405097000.0,1,2024-12-31,Usiminas
 60.894.730/0001-05,2024,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,6617591000.0,1,2024-12-31,Usiminas
 60.894.730/0001-05,2024,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,26683688000.0,1,2024-12-31,Usiminas
-84.429.695/0001-11,2024,passivo_circulante,BPP,2.01,Passivo Circulante,15454265000.0,1,2024-12-31,WEG
-84.429.695/0001-11,2024,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,2850956000.0,1,2024-12-31,WEG
-84.429.695/0001-11,2024,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,2910219000.0,1,2024-12-31,WEG
-84.429.695/0001-11,2024,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,744281000.0,1,2024-12-31,WEG
-84.429.695/0001-11,2024,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,23125217000.0,1,2024-12-31,WEG
 89.637.490/0001-45,2024,passivo_circulante,BPP,2.01,Passivo Circulante,7163343000.0,1,2024-12-31,Klabin
 89.637.490/0001-45,2024,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,1813049000.0,1,2024-12-31,Klabin
 89.637.490/0001-45,2024,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,43590289000.0,1,2024-12-31,Klabin
 89.637.490/0001-45,2024,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,37891188000.0,1,2024-12-31,Klabin
 89.637.490/0001-45,2024,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,8637200000.0,1,2024-12-31,Klabin
-07.689.002/0001-89,2024,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,5532441000.0,1,2024-12-31,Embraer
-07.689.002/0001-89,2024,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-3214108000.0,1,2024-12-31,Embraer
-07.689.002/0001-89,2024,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-1911350000.0,1,2024-12-31,Embraer
 08.902.291/0001-15,2024,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,11756687000.0,2,2024-12-31,CSN Mineração
 08.902.291/0001-15,2024,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-1763970000.0,2,2024-12-31,CSN Mineração
 08.902.291/0001-15,2024,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-4594195000.0,2,2024-12-31,CSN Mineração
@@ -1597,28 +1258,12 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2024,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,4148000000.0,1,2024-12-31,Vibra
 34.274.233/0001-02,2024,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-833000000.0,1,2024-12-31,Vibra
 34.274.233/0001-02,2024,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,325000000.0,1,2024-12-31,Vibra
-42.150.391/0001-70,2024,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,2435000000.0,1,2024-12-31,Braskem
-42.150.391/0001-70,2024,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-3485000000.0,1,2024-12-31,Braskem
-42.150.391/0001-70,2024,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,469000000.0,1,2024-12-31,Braskem
 60.894.730/0001-05,2024,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,989165000.0,1,2024-12-31,Usiminas
 60.894.730/0001-05,2024,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-900929000.0,1,2024-12-31,Usiminas
 60.894.730/0001-05,2024,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-423371000.0,1,2024-12-31,Usiminas
-84.429.695/0001-11,2024,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,7252269000.0,1,2024-12-31,WEG
-84.429.695/0001-11,2024,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-4094629000.0,1,2024-12-31,WEG
-84.429.695/0001-11,2024,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-2764198000.0,1,2024-12-31,WEG
 89.637.490/0001-45,2024,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,7425327000.0,1,2024-12-31,Klabin
 89.637.490/0001-45,2024,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-8603683000.0,1,2024-12-31,Klabin
 89.637.490/0001-45,2024,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-2432792000.0,1,2024-12-31,Klabin
-07.689.002/0001-89,2025,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,41883234000.0,1,2025-12-31,Embraer
-07.689.002/0001-89,2025,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-34524890000.0,1,2025-12-31,Embraer
-07.689.002/0001-89,2025,lucro_bruto,DRE,3.03,Resultado Bruto,7358344000.0,1,2025-12-31,Embraer
-07.689.002/0001-89,2025,despesas_operacionais,DRE,3.04,Despesas/Receitas Operacionais,-4010230000.0,1,2025-12-31,Embraer
-07.689.002/0001-89,2025,ebit,DRE,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,3348114000.0,1,2025-12-31,Embraer
-07.689.002/0001-89,2025,resultado_financeiro,DRE,3.06,Resultado Financeiro,-1892471000.0,1,2025-12-31,Embraer
-07.689.002/0001-89,2025,lucro_antes_ir,DRE,3.07,Resultado Antes dos Tributos sobre o Lucro,1455643000.0,1,2025-12-31,Embraer
-07.689.002/0001-89,2025,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,536394000.0,1,2025-12-31,Embraer
-07.689.002/0001-89,2025,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,1992037000.0,1,2025-12-31,Embraer
-07.689.002/0001-89,2025,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,1952951000.0,1,2025-12-31,Embraer
 08.902.291/0001-15,2025,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,18025121000.0,2,2025-12-31,CSN Mineração
 08.902.291/0001-15,2025,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-9850577000.0,2,2025-12-31,CSN Mineração
 08.902.291/0001-15,2025,lucro_bruto,DRE,3.03,Resultado Bruto,8174544000.0,2,2025-12-31,CSN Mineração
@@ -1709,16 +1354,6 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2025,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-473000000.0,1,2025-12-31,Vibra
 34.274.233/0001-02,2025,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,1979000000.0,1,2025-12-31,Vibra
 34.274.233/0001-02,2025,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,2004000000.0,1,2025-12-31,Vibra
-42.150.391/0001-70,2025,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,70717000000.0,1,2025-12-31,Braskem
-42.150.391/0001-70,2025,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-69161000000.0,1,2025-12-31,Braskem
-42.150.391/0001-70,2025,lucro_bruto,DRE,3.03,Resultado Bruto,1556000000.0,1,2025-12-31,Braskem
-42.150.391/0001-70,2025,despesas_operacionais,DRE,3.04,Despesas/Receitas Operacionais,-3363000000.0,1,2025-12-31,Braskem
-42.150.391/0001-70,2025,ebit,DRE,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,-1807000000.0,1,2025-12-31,Braskem
-42.150.391/0001-70,2025,resultado_financeiro,DRE,3.06,Resultado Financeiro,-1038000000.0,1,2025-12-31,Braskem
-42.150.391/0001-70,2025,lucro_antes_ir,DRE,3.07,Resultado Antes dos Tributos sobre o Lucro,-2845000000.0,1,2025-12-31,Braskem
-42.150.391/0001-70,2025,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-8116000000.0,1,2025-12-31,Braskem
-42.150.391/0001-70,2025,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,-10961000000.0,1,2025-12-31,Braskem
-42.150.391/0001-70,2025,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,-9880000000.0,1,2025-12-31,Braskem
 60.894.730/0001-05,2025,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,26263450000.0,1,2025-12-31,Usiminas
 60.894.730/0001-05,2025,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-24079521000.0,1,2025-12-31,Usiminas
 60.894.730/0001-05,2025,lucro_bruto,DRE,3.03,Resultado Bruto,2183929000.0,1,2025-12-31,Usiminas
@@ -1729,16 +1364,6 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 60.894.730/0001-05,2025,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-1429279000.0,1,2025-12-31,Usiminas
 60.894.730/0001-05,2025,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,-2910034000.0,1,2025-12-31,Usiminas
 60.894.730/0001-05,2025,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,-3078192000.0,1,2025-12-31,Usiminas
-84.429.695/0001-11,2025,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,40804110000.0,1,2025-12-31,WEG
-84.429.695/0001-11,2025,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-27122477000.0,1,2025-12-31,WEG
-84.429.695/0001-11,2025,lucro_bruto,DRE,3.03,Resultado Bruto,13681633000.0,1,2025-12-31,WEG
-84.429.695/0001-11,2025,despesas_operacionais,DRE,3.04,Despesas/Receitas Operacionais,-5682892000.0,1,2025-12-31,WEG
-84.429.695/0001-11,2025,ebit,DRE,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,7998741000.0,1,2025-12-31,WEG
-84.429.695/0001-11,2025,resultado_financeiro,DRE,3.06,Resultado Financeiro,148936000.0,1,2025-12-31,WEG
-84.429.695/0001-11,2025,lucro_antes_ir,DRE,3.07,Resultado Antes dos Tributos sobre o Lucro,8147677000.0,1,2025-12-31,WEG
-84.429.695/0001-11,2025,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-1371719000.0,1,2025-12-31,WEG
-84.429.695/0001-11,2025,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,6775958000.0,1,2025-12-31,WEG
-84.429.695/0001-11,2025,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,6376219000.0,1,2025-12-31,WEG
 89.637.490/0001-45,2025,receita_liquida,DRE,3.01,Receita de Venda de Bens e/ou Serviços,20697507000.0,1,2025-12-31,Klabin
 89.637.490/0001-45,2025,custo_vendas,DRE,3.02,Custo dos Bens e/ou Serviços Vendidos,-13372597000.0,1,2025-12-31,Klabin
 89.637.490/0001-45,2025,lucro_bruto,DRE,3.03,Resultado Bruto,7324910000.0,1,2025-12-31,Klabin
@@ -1749,11 +1374,6 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 89.637.490/0001-45,2025,ir_csll,DRE,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-701192000.0,1,2025-12-31,Klabin
 89.637.490/0001-45,2025,lucro_liquido,DRE,3.11,Lucro/Prejuízo Consolidado do Período,1678211000.0,1,2025-12-31,Klabin
 89.637.490/0001-45,2025,lucro_liquido_controladores,DRE,3.11.01,Atribuído a Sócios da Empresa Controladora,0.0,1,2025-12-31,Klabin
-07.689.002/0001-89,2025,ativo_total,BPA,1,Ativo Total,71092088000.0,1,2025-12-31,Embraer
-07.689.002/0001-89,2025,ativo_circulante,BPA,1.01,Ativo Circulante,39342786000.0,1,2025-12-31,Embraer
-07.689.002/0001-89,2025,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,10728816000.0,1,2025-12-31,Embraer
-07.689.002/0001-89,2025,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,3720176000.0,1,2025-12-31,Embraer
-07.689.002/0001-89,2025,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,31749302000.0,1,2025-12-31,Embraer
 08.902.291/0001-15,2025,ativo_total,BPA,1,Ativo Total,33553574000.0,2,2025-12-31,CSN Mineração
 08.902.291/0001-15,2025,ativo_circulante,BPA,1.01,Ativo Circulante,12084606000.0,2,2025-12-31,CSN Mineração
 08.902.291/0001-15,2025,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,8871892000.0,2,2025-12-31,CSN Mineração
@@ -1799,31 +1419,16 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2025,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,3647000000.0,1,2025-12-31,Vibra
 34.274.233/0001-02,2025,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,0.0,1,2025-12-31,Vibra
 34.274.233/0001-02,2025,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,38050000000.0,1,2025-12-31,Vibra
-42.150.391/0001-70,2025,ativo_total,BPA,1,Ativo Total,81879000000.0,1,2025-12-31,Braskem
-42.150.391/0001-70,2025,ativo_circulante,BPA,1.01,Ativo Circulante,30448000000.0,1,2025-12-31,Braskem
-42.150.391/0001-70,2025,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,10501000000.0,1,2025-12-31,Braskem
-42.150.391/0001-70,2025,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,1336000000.0,1,2025-12-31,Braskem
-42.150.391/0001-70,2025,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,51431000000.0,1,2025-12-31,Braskem
 60.894.730/0001-05,2025,ativo_total,BPA,1,Ativo Total,35684766000.0,1,2025-12-31,Usiminas
 60.894.730/0001-05,2025,ativo_circulante,BPA,1.01,Ativo Circulante,16801273000.0,1,2025-12-31,Usiminas
 60.894.730/0001-05,2025,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,5141617000.0,1,2025-12-31,Usiminas
 60.894.730/0001-05,2025,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,1801978000.0,1,2025-12-31,Usiminas
 60.894.730/0001-05,2025,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,18883493000.0,1,2025-12-31,Usiminas
-84.429.695/0001-11,2025,ativo_total,BPA,1,Ativo Total,42645030000.0,1,2025-12-31,WEG
-84.429.695/0001-11,2025,ativo_circulante,BPA,1.01,Ativo Circulante,26910845000.0,1,2025-12-31,WEG
-84.429.695/0001-11,2025,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,6296498000.0,1,2025-12-31,WEG
-84.429.695/0001-11,2025,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,983367000.0,1,2025-12-31,WEG
-84.429.695/0001-11,2025,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,15734185000.0,1,2025-12-31,WEG
 89.637.490/0001-45,2025,ativo_total,BPA,1,Ativo Total,63796777000.0,1,2025-12-31,Klabin
 89.637.490/0001-45,2025,ativo_circulante,BPA,1.01,Ativo Circulante,18049685000.0,1,2025-12-31,Klabin
 89.637.490/0001-45,2025,caixa,BPA,1.01.01,Caixa e Equivalentes de Caixa,10106016000.0,1,2025-12-31,Klabin
 89.637.490/0001-45,2025,aplicacoes_financeiras,BPA,1.01.02,Aplicações Financeiras,785369000.0,1,2025-12-31,Klabin
 89.637.490/0001-45,2025,ativo_nao_circulante,BPA,1.02,Ativo Não Circulante,45747092000.0,1,2025-12-31,Klabin
-07.689.002/0001-89,2025,passivo_circulante,BPP,2.01,Passivo Circulante,26200867000.0,1,2025-12-31,Embraer
-07.689.002/0001-89,2025,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,579650000.0,1,2025-12-31,Embraer
-07.689.002/0001-89,2025,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,23916271000.0,1,2025-12-31,Embraer
-07.689.002/0001-89,2025,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,13692811000.0,1,2025-12-31,Embraer
-07.689.002/0001-89,2025,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,20974950000.0,1,2025-12-31,Embraer
 08.902.291/0001-15,2025,passivo_circulante,BPP,2.01,Passivo Circulante,10039250000.0,2,2025-12-31,CSN Mineração
 08.902.291/0001-15,2025,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,1650923000.0,2,2025-12-31,CSN Mineração
 08.902.291/0001-15,2025,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,16833516000.0,2,2025-12-31,CSN Mineração
@@ -1869,29 +1474,16 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2025,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,28451000000.0,1,2025-12-31,Vibra
 34.274.233/0001-02,2025,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,21981000000.0,1,2025-12-31,Vibra
 34.274.233/0001-02,2025,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,20741000000.0,1,2025-12-31,Vibra
-42.150.391/0001-70,2025,passivo_circulante,BPP,2.01,Passivo Circulante,40218000000.0,1,2025-12-31,Braskem
-42.150.391/0001-70,2025,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,8268000000.0,1,2025-12-31,Braskem
-42.150.391/0001-70,2025,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,58163000000.0,1,2025-12-31,Braskem
-42.150.391/0001-70,2025,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,43553000000.0,1,2025-12-31,Braskem
-42.150.391/0001-70,2025,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,-16502000000.0,1,2025-12-31,Braskem
 60.894.730/0001-05,2025,passivo_circulante,BPP,2.01,Passivo Circulante,4078513000.0,1,2025-12-31,Usiminas
 60.894.730/0001-05,2025,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,184291000.0,1,2025-12-31,Usiminas
 60.894.730/0001-05,2025,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,7904872000.0,1,2025-12-31,Usiminas
 60.894.730/0001-05,2025,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,6205848000.0,1,2025-12-31,Usiminas
 60.894.730/0001-05,2025,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,23701381000.0,1,2025-12-31,Usiminas
-84.429.695/0001-11,2025,passivo_circulante,BPP,2.01,Passivo Circulante,17386401000.0,1,2025-12-31,WEG
-84.429.695/0001-11,2025,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,3549314000.0,1,2025-12-31,WEG
-84.429.695/0001-11,2025,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,6705265000.0,1,2025-12-31,WEG
-84.429.695/0001-11,2025,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,1041508000.0,1,2025-12-31,WEG
-84.429.695/0001-11,2025,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,18553364000.0,1,2025-12-31,WEG
 89.637.490/0001-45,2025,passivo_circulante,BPP,2.01,Passivo Circulante,8767398000.0,1,2025-12-31,Klabin
 89.637.490/0001-45,2025,emprestimos_cp,BPP,2.01.04,Empréstimos e Financiamentos,1770665000.0,1,2025-12-31,Klabin
 89.637.490/0001-45,2025,passivo_nao_circulante,BPP,2.02,Passivo Não Circulante,40628278000.0,1,2025-12-31,Klabin
 89.637.490/0001-45,2025,emprestimos_lp,BPP,2.02.01,Empréstimos e Financiamentos,34950377000.0,1,2025-12-31,Klabin
 89.637.490/0001-45,2025,patrimonio_liquido,BPP,2.03,Patrimônio Líquido Consolidado,14401101000.0,1,2025-12-31,Klabin
-07.689.002/0001-89,2025,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,4483900000.0,1,2025-12-31,Embraer
-07.689.002/0001-89,2025,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-2582411000.0,1,2025-12-31,Embraer
-07.689.002/0001-89,2025,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,787541000.0,1,2025-12-31,Embraer
 08.902.291/0001-15,2025,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,1894347000.0,2,2025-12-31,CSN Mineração
 08.902.291/0001-15,2025,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-5718956000.0,2,2025-12-31,CSN Mineração
 08.902.291/0001-15,2025,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-2482192000.0,2,2025-12-31,CSN Mineração
@@ -1919,15 +1511,9 @@ cnpj,ano,metrica,demonstracao,codigo_conta,descricao_conta,valor,versao,dt_refer
 34.274.233/0001-02,2025,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,6666000000.0,1,2025-12-31,Vibra
 34.274.233/0001-02,2025,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-4142000000.0,1,2025-12-31,Vibra
 34.274.233/0001-02,2025,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-9250000000.0,1,2025-12-31,Vibra
-42.150.391/0001-70,2025,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,-4200000000.0,1,2025-12-31,Braskem
-42.150.391/0001-70,2025,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-2947000000.0,1,2025-12-31,Braskem
-42.150.391/0001-70,2025,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,3175000000.0,1,2025-12-31,Braskem
 60.894.730/0001-05,2025,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,2179444000.0,1,2025-12-31,Usiminas
 60.894.730/0001-05,2025,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-1987076000.0,1,2025-12-31,Usiminas
 60.894.730/0001-05,2025,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-91908000.0,1,2025-12-31,Usiminas
-84.429.695/0001-11,2025,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,6451033000.0,1,2025-12-31,WEG
-84.429.695/0001-11,2025,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-2910810000.0,1,2025-12-31,WEG
-84.429.695/0001-11,2025,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-4362857000.0,1,2025-12-31,WEG
 89.637.490/0001-45,2025,fluxo_caixa_operacional,DFC,6.01,Caixa Líquido Atividades Operacionais,6396244000.0,1,2025-12-31,Klabin
 89.637.490/0001-45,2025,fluxo_caixa_investimento,DFC,6.02,Caixa Líquido Atividades de Investimento,-1882013000.0,1,2025-12-31,Klabin
 89.637.490/0001-45,2025,fluxo_caixa_financiamento,DFC,6.03,Caixa Líquido Atividades de Financiamento,-1015009000.0,1,2025-12-31,Klabin

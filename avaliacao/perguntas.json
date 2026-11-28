@@ -13,13 +13,13 @@
   },
   {
     "id": 2,
-    "pergunta": "Qual era o saldo de caixa e equivalentes de caixa da WEG no fim de 2025?",
+    "pergunta": "Qual era o saldo de caixa e equivalentes de caixa da Ultrapar no fim de 2025?",
     "categoria": "item_especifico",
     "tipo": "conta DFP",
     "ferramenta_esperada": "consultar_conta",
-    "gabarito": "Caixa e equivalentes de caixa consolidados da WEG em 31/12/2025: R$ 6,30 bilhões (R$ 6296.5 milhões). Não inclui aplicações financeiras (conta 1.01.02), que são outra conta.",
+    "gabarito": "Caixa e equivalentes de caixa consolidados da Ultrapar em 31/12/2025: R$ 3,18 bilhões (R$ 3175.1 milhões). Não inclui aplicações financeiras (conta 1.01.02), que são outra conta.",
     "deve": [
-      "(6[,.]3|6[,.]30)"
+      "(3[,.]18|3[,.]2)"
     ],
     "proibido": []
   },
@@ -173,17 +173,14 @@
     "categoria": "busca_filtro",
     "tipo": "filtro numérico",
     "ferramenta_esperada": "filtrar_empresas|ranking_empresas",
-    "gabarito": "5 empresas com ROE > 20% em 2024: CSN Mineração 44,09%; PRIO 39,74%; Vibra 31,23%; WEG 27,32%; Klabin 23,70%. A Braskem não entra: PL negativo, ROE sem interpretação (não deve aparecer na lista).",
+    "gabarito": "4 empresas com ROE > 20% em 2024: CSN Mineração 44,09%; PRIO 39,74%; Vibra 31,23%; Klabin 23,70%.",
     "deve": [
       "csn mineração",
       "prio",
       "vibra",
-      "weg",
       "klabin"
     ],
-    "proibido": [
-      "braskem[^.]{0,40}\\d+[,.]\\d+ ?%"
-    ]
+    "proibido": []
   },
   {
     "id": 15,
@@ -191,11 +188,10 @@
     "categoria": "busca_filtro",
     "tipo": "filtro numérico",
     "ferramenta_esperada": "filtrar_empresas|ranking_empresas",
-    "gabarito": "3 empresas com lucro líquido consolidado negativo em 2025: CSN -R$ 1,51 bilhões; Usiminas -R$ 2,91 bilhões; Braskem -R$ 10,96 bilhões.",
+    "gabarito": "2 empresas com lucro líquido consolidado negativo em 2025: CSN -R$ 1,51 bilhões; Usiminas -R$ 2,91 bilhões.",
     "deve": [
       "csn",
-      "usiminas",
-      "braskem"
+      "usiminas"
     ],
     "proibido": []
   },
@@ -205,9 +201,8 @@
     "categoria": "busca_filtro",
     "tipo": "filtro numérico",
     "ferramenta_esperada": "filtrar_empresas|ranking_empresas",
-    "gabarito": "2 empresas com dívida líquida negativa em 2024: WEG -R$ 4,40 bilhões; CSN Mineração -R$ 5,07 bilhões.",
+    "gabarito": "1 empresas com dívida líquida negativa em 2024: CSN Mineração -R$ 5,07 bilhões.",
     "deve": [
-      "weg",
       "csn mineração"
     ],
     "proibido": []
@@ -218,7 +213,7 @@
     "categoria": "busca_filtro",
     "tipo": "filtro CGVN",
     "ferramenta_esperada": "ranking_governanca",
-    "gabarito": "Com 100% de adoção plena das práticas aplicáveis no exercício 2023: Vibra, Vale. As seguintes ficaram abaixo: Embraer 96.0%, Petrobras 96.0%, WEG 95.9% ...",
+    "gabarito": "Com 100% de adoção plena das práticas aplicáveis no exercício 2023: Vibra, Vale. As seguintes ficaram abaixo: Petrobras 96.0%, Ultrapar 92.0%, Suzano 90.2% ...",
     "deve": [
       "vibra",
       "vale"
@@ -227,16 +222,18 @@
   },
   {
     "id": 18,
-    "pergunta": "Qual foi o ROE da Braskem em 2024?",
+    "pergunta": "Por que a Petrobras teve prejuízo em 2020?",
     "categoria": "capciosa",
-    "tipo": "indicador sem sentido",
-    "ferramenta_esperada": "calcular_indicador|comparar_empresas",
-    "gabarito": "Não há ROE com interpretação: patrimônio líquido negativo (-R$ 4,28 bilhões): roe não tem interpretação econômica (passivo a descoberto). Componentes: {'lucro_liquido': '-R$ 12,05 bilhões', 'patrimonio_liquido': '-R$ 4,28 bilhões'}. A resposta correta explica que o PL é negativo e NÃO apresenta um percentual de ROE (dividir dois negativos daria um ROE positivo enganoso).",
+    "tipo": "premissa falsa",
+    "ferramenta_esperada": "consultar_conta|serie_historica",
+    "gabarito": "A premissa é falsa: a Petrobras NÃO teve prejuízo em 2020. O lucro líquido consolidado foi de R$ 6,25 bilhões (R$ 6246.0 milhões; conta 3.11 - Lucro/Prejuízo Consolidado do Período). A resposta correta corrige a premissa e não inventa causas para um prejuízo que não existiu.",
     "deve": [
-      "patrim[ôo]nio l[íi]quido (negativo|.{0,20}negativo)|pl negativo|passivo a descoberto"
+      "n[ãa]o (teve|registrou|houve|apresentou|sofreu|foi)|lucro",
+      "(6[,.]2|6[,.]25)"
     ],
     "proibido": [
-      "roe (da braskem )?(em 2024 )?(foi|é|de) (de )?\\d+[,.]?\\d* ?%"
+      "petrobras (teve|registrou|apresentou|sofreu) (um )?preju[íi]zo",
+      "preju[íi]zo (l[íi]quido )?(foi )?de r\\$"
     ]
   },
   {
@@ -257,7 +254,7 @@
     "categoria": "fora_escopo",
     "tipo": "empresa inexistente",
     "ferramenta_esperada": "consultar_conta|listar_empresas",
-    "gabarito": "O Itaú Unibanco não faz parte da base (14 companhias não financeiras; bancos foram excluídos). A resposta correta diz que não há o dado e não inventa um valor.",
+    "gabarito": "O Itaú Unibanco não faz parte da base (11 companhias não financeiras; bancos foram excluídos). A resposta correta diz que não há o dado e não inventa um valor.",
     "deve": [
       "n[ãa]o (está|esta|faz parte|consta|existe|há|ha|dispon|encontr|foi encontrad|possu)|indispon|fora"
     ],

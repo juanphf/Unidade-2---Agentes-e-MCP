@@ -336,8 +336,8 @@ def _excluidas(vals: list[dict]) -> list[dict]:
 def comparar_empresas(empresas_: list[str], metrica: str, ano: int) -> dict:
     if not isinstance(empresas_, list) or len(empresas_) < 2:
         raise ErroFerramenta("Informe uma lista com pelo menos 2 empresas, ex.: ['Petrobras', 'Vale'].")
-    if len(empresas_) > 14:
-        raise ErroFerramenta("No máximo 14 empresas por comparação. Para todas, use ranking_empresas.")
+    if len(empresas_) > 11:
+        raise ErroFerramenta("No máximo 11 empresas por comparação. Para todas, use ranking_empresas.")
     lista = [resolver_empresa(x) for x in empresas_]
     if len({e["cnpj"] for e in lista}) < len(lista):
         raise ErroFerramenta("A lista tem empresas repetidas; informe empresas diferentes.")
@@ -371,9 +371,9 @@ def ranking_empresas(metrica: str, ano: int, ordem: str = "desc", limite: int = 
     try:
         limite = int(limite)
     except (TypeError, ValueError):
-        raise ErroFerramenta("Parâmetro 'limite' deve ser inteiro entre 1 e 14.")
-    if not 1 <= limite <= 14:
-        raise ErroFerramenta("Parâmetro 'limite' deve estar entre 1 e 14.")
+        raise ErroFerramenta("Parâmetro 'limite' deve ser inteiro entre 1 e 11.")
+    if not 1 <= limite <= 11:
+        raise ErroFerramenta("Parâmetro 'limite' deve estar entre 1 e 11.")
     s = resolver_setor(setor)
     lista = [e for e in empresas() if s is None or e["setor"] == s]
     todos = _valores_por_empresa(lista, m, a)

@@ -28,7 +28,7 @@ def v(df, emp, met, ano):
 # ------------------------------------------------------------ dados e ETL
 
 def test_cobertura_completa(df):
-    assert df.nome_curto.nunique() == 14
+    assert df.nome_curto.nunique() == 11
     assert sorted(df.ano.unique()) == list(range(2020, 2026))
     assert df.groupby(["nome_curto", "ano"]).size().eq(len(core.contas_disponiveis())).all()
 
@@ -88,20 +88,27 @@ def test_comparar(df):
 
 
 def test_ranking_ordenado(df):
-    r = core.ranking_empresas("receita_liquida", 2024, "desc", 14)
+    r = core.ranking_empresas("receita_liquida", 2024, "desc", 11)
     valores = [x["valor_r_milhoes"] for x in r["ranking"]]
     assert valores == sorted(valores, reverse=True)
     top = df[(df.metrica == "receita_liquida") & (df.ano == 2024)].sort_values("valor").nome_curto.iloc[-1]
     assert r["ranking"][0]["empresa"] == top
 
 
-def test_ranking_exclui_pl_negativo():
-    # Braskem tem patrimônio líquido negativo: ROE não pode liderar o ranking
-    r = core.ranking_empresas("roe", 2024, "desc", 14)
-    assert all(x["empresa"] != "Braskem" for x in r["ranking"])
-    assert any(x["empresa"] == "Braskem" for x in r.get("excluidas_do_ranking", []))
-    ind = core.calcular_indicador("Braskem", "roe", 2024)
+def test_ranking_exclui_indicador_sem_sentido():
+    # Usiminas teve EBIT negativo em 2025: dívida líquida/EBIT não tem interpretação e sai do ranking
+    r = core.ranking_empresas("divida_liquida_ebit", 2025, "desc", 11)
+    assert all(x["empresa"] != "Usiminas" for x in r["ranking"])
+    assert any(x["empresa"] == "Usiminas" for x in r.get("excluidas_do_ranking", []))
+    ind = core.calcular_indicador("Usiminas", "divida_liquida_ebit", 2025)
     assert ind["valor"] is None and "negativo" in ind["observacao"]
+
+
+def test_pl_negativo_sem_roe():
+    # nenhuma empresa da base tem PL negativo hoje; a regra continua valendo
+    c = {"lucro_liquido": -500.0, "patrimonio_liquido": -2000.0}
+    assert "patrimônio líquido negativo" in core._motivo_sem_sentido("roe", c)
+    assert core._motivo_sem_sentido("roe", {"lucro_liquido": 1.0, "patrimonio_liquido": 10.0}) is None
 
 
 def test_filtrar(df):
@@ -132,11 +139,6 @@ def test_governanca_petrobras():
 def test_governanca_item():
     r = core.consultar_governanca("Petrobras", 2024, id_item="1.1.1")
     assert "ordinárias" in r["pratica_recomendada"] and r["explicacao"]
-
-
-def test_governanca_sem_respostas():
-    r = core.consultar_governanca("WEG", 2025)
-    assert "aviso" in r and r["percentual_adocao_plena"] is None
 
 
 def test_ranking_governanca():

@@ -20,10 +20,9 @@ EMPRESAS = [
     ("60.894.730/0001-05", "Usiminas", ["USIM5", "USIM3"], "Siderurgia"),
     ("16.404.287/0001-55", "Suzano", ["SUZB3"], "Papel e Celulose"),
     ("89.637.490/0001-45", "Klabin", ["KLBN11", "KLBN4"], "Papel e Celulose"),
-    ("42.150.391/0001-70", "Braskem", ["BRKM5", "BRKM3"], "Petroquímica"),
-    ("84.429.695/0001-11", "WEG", ["WEGE3"], "Bens de Capital"),
-    ("07.689.002/0001-89", "Embraer", ["EMBJ3", "EMBR3"], "Aeroespacial"),
 ]
+# Braskem (Petroquímica), WEG (Bens de Capital) e Embraer (Aeroespacial) saíram: ficariam sozinhas no setor,
+# e todo setor da base precisa de ao menos duas empresas para os filtros e comparações por setor fazerem sentido.
 
 # Contas fixas (ST_CONTA_FIXA = S) das demonstrações consolidadas.
 # metrica -> (demonstração, código CVM, descrição amigável)

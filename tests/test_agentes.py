@@ -134,6 +134,6 @@ def test_perguntas_trajetoria_e_checagem():
     assert trajetoria_ok(p1, ["listar_empresas", "consultar_conta"]) and not trajetoria_ok(p1, ["serie_historica"])
     assert checagem(p1, "A receita líquida da Vale em 2023 foi de R$ 208,07 bilhões.") == []
     assert checagem(p1, "A receita foi R$ 190 bilhões.")
-    braskem = next(p for p in P if "Braskem" in p["pergunta"])
-    assert checagem(braskem, "O ROE não é aplicável: o patrimônio líquido é negativo.") == []
-    assert checagem(braskem, "O ROE da Braskem em 2024 foi de 281,5%.")
+    premissa = next(p for p in P if p["tipo"] == "premissa falsa")
+    assert checagem(premissa, "A Petrobras não teve prejuízo em 2020: o lucro líquido foi de R$ 6,25 bilhões.") == []
+    assert checagem(premissa, "A Petrobras teve prejuízo em 2020 por causa da pandemia.")

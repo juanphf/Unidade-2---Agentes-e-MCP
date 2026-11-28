@@ -144,7 +144,7 @@ r = await SISTEMAS["agente_unico"].answer("Qual foi a margem líquida da Suzano 
 mostrar(r)
 ''')
 code(r'''
-r = await SISTEMAS["gerador_verificador"].answer("Qual foi o ROE da Braskem em 2024?")
+r = await SISTEMAS["gerador_verificador"].answer("Por que a Petrobras teve prejuízo em 2020?")
 mostrar(r)
 ''')
 code(r'''

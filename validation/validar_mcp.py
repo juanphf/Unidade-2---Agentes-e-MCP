@@ -30,7 +30,7 @@ CASOS = [
     ("listar_empresas", {"setor": "Mineração"}, False),
     ("consultar_conta", {"empresa": "Petrobras", "metrica": "lucro_liquido", "ano": 2024}, False),
     ("calcular_indicador", {"empresa": "Vale", "indicador": "divida_liquida_ebit", "ano": 2024}, False),
-    ("calcular_indicador", {"empresa": "Braskem", "indicador": "roe", "ano": 2024}, False),
+    ("calcular_indicador", {"empresa": "Usiminas", "indicador": "divida_liquida_ebit", "ano": 2025}, False),
     ("comparar_empresas", {"empresas": ["Petrobras", "Vale"], "metrica": "margem_liquida", "ano": 2024}, False),
     ("ranking_empresas", {"metrica": "receita_liquida", "ano": 2025, "limite": 3}, False),
     ("filtrar_empresas", {"metrica": "roe", "ano": 2024, "operador": ">", "valor": 20}, False),

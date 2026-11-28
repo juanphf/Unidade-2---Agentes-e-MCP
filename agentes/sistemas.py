@@ -141,7 +141,7 @@ class Rota(BaseModel):
     tarefa: str = Field(description="the instruction for the specialist, with company names, metric and year; empty for 'answer'")
 
 
-SUPERVISOR = """You coordinate two specialists for a financial assistant about 14 Brazilian listed companies (fiscal years 2020-2025).
+SUPERVISOR = """You coordinate two specialists for a financial assistant about 11 Brazilian listed companies (fiscal years 2020-2025).
 - financeiro: financial statements (DFP): accounts such as revenue, net income, EBIT, assets, equity, debt, cash flow;
   indicators such as margins, ROE, ROA, liquidity, net debt; comparisons, rankings, filters and time series.
 - governanca: the Brazilian Corporate Governance Code report (CGVN): which practices each company adopts (Sim, Não, Parcialmente),

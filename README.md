@@ -4,7 +4,7 @@
 
 Continuação do Trabalho 1 (RAG sobre as normas da Petrobras e da Vale), agora com **dados estruturados e numéricos**:
 as demonstrações financeiras padronizadas (DFP) e o informe do Código Brasileiro de Governança Corporativa (CGVN)
-publicados pela CVM, para 14 companhias abertas não financeiras, nos exercícios de 2020 a 2025.
+publicados pela CVM, para 11 companhias abertas não financeiras, de 5 setores, nos exercícios de 2020 a 2025.
 
 > Status: ✅ dados + ETL · ✅ servidor MCP · ✅ validação sem LLM · ✅ três sistemas (LangGraph) · ✅ 20 perguntas, avaliador e juiz · ⏳ 60 execuções no Colab · ⏳ verificação manual e análise · ⏳ slides e vídeo
 
@@ -15,15 +15,24 @@ publicados pela CVM, para 14 companhias abertas não financeiras, nos exercício
 | [DFP](https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp) | BPA, BPP, DRE e DFC consolidados | 23 contas fixas por empresa/ano, 12 indicadores calculados |
 | [CGVN](https://dados.cvm.gov.br/dataset/cia_aberta-doc-cgvn) | 54 práticas do Código de Governança: Sim / Não / Parcialmente / Não se Aplica + justificativa | contagens, % de adoção e explicações |
 
-**Empresas (14):** Petrobras, PRIO, Vibra, Ultrapar, Vale, CSN Mineração, Gerdau, CSN, Usiminas, Suzano, Klabin,
-Braskem, WEG, Embraer. Bancos foram excluídos porque o plano de contas de instituição financeira é diferente.
+**Empresas (11), em 5 setores com pelo menos duas cada:**
+
+| Setor | Empresas |
+|---|---|
+| Petróleo e Gás | Petrobras, PRIO |
+| Distribuição de Combustíveis | Vibra, Ultrapar |
+| Mineração | Vale, CSN Mineração |
+| Siderurgia | Gerdau, CSN, Usiminas |
+| Papel e Celulose | Suzano, Klabin |
+
+Braskem (Petroquímica), WEG (Bens de Capital) e Embraer (Aeroespacial) saíram porque ficariam sozinhas no setor, e os filtros e comparações por setor precisam de pelo menos duas empresas. Bancos foram excluídos porque o plano de contas de instituição financeira é diferente.
 
 ### Tratamentos do ETL (`etl/build_db.py`)
 - `ORDEM_EXERC`: cada DFP repete o exercício anterior (`PENÚLTIMO`); só o `ÚLTIMO` é mantido.
 - `VERSAO`: reapresentações geram versões duplicadas; fica a maior.
 - `ESCALA_MOEDA`: valores em `MIL` são convertidos para R$.
 - CGVN: o arquivo do ano N traz o informe do **exercício N-1**; a base grava o ano do exercício.
-- O informe da WEG do exercício 2025 chegou sem respostas na fonte da CVM e foi marcado como `Não informado`.
+- Informes que chegam sem respostas na fonte da CVM são marcados como `Não informado` (era o caso da WEG em 2025, antes de ela sair da base).
 
 Os arquivos são `latin1` com separador `;`. O resultado fica em `data/processed/cvm.db` (SQLite), com cópias em CSV para conferência manual.
 
@@ -54,8 +63,8 @@ Os arquivos são `latin1` com separador `;`. O resultado fica em `data/processed
 O banco é aberto em modo **somente leitura**, de modo que o juiz pode usar o mesmo servidor.
 
 **Indicadores sem sentido econômico:** quando o quociente não tem interpretação, a ferramenta retorna "não aplicável" com uma observação em vez de um número enganoso. Os casos são:
-- ROE e dívida líquida/PL com PL negativo (é o caso da Braskem);
-- dívida líquida/EBIT com EBIT ≤ 0.
+- ROE e dívida líquida/PL com PL negativo (nenhuma empresa da base hoje, mas a regra está testada);
+- dívida líquida/EBIT com EBIT ≤ 0 (é o caso da Usiminas em 2025).
 
 ## Sistemas (`agentes/`)
 
@@ -76,7 +85,7 @@ thread amostra CPU, RAM e GPU (`nvidia-smi`) a cada 0,5 s durante a pergunta.
 
 - `perguntas.py` → `perguntas.json`: 20 perguntas, cada uma com categoria, ferramenta esperada e gabarito.
   - O gabarito é **calculado dos dados** pelas mesmas funções do servidor.
-  - Categorias: 4 itens específicos, 9 comparações e cálculos, 4 buscas com filtro, 2 capciosas (ROE da Braskem com PL negativo; EBITDA, que não existe na DFP) e 1 fora do escopo (Itaú).
+  - Categorias: 4 itens específicos, 9 comparações e cálculos, 4 buscas com filtro, 2 capciosas ("Por que a Petrobras teve prejuízo em 2020?", com premissa falsa; EBITDA, que não existe na DFP) e 1 fora do escopo (Itaú).
 - `executar.py`: o avaliador. Roda as 60 execuções e grava `resultados/execucoes.jsonl`, com o trace de cada uma, mais `resultados/ambiente.json` (hardware, quantização, versões).
   - Calcula a **trajetória** (a ferramenta esperada foi chamada?) e uma checagem automática por regex, como na aula 12.
   - É retomável: se a execução cair, rodar de novo continua de onde parou.
@@ -146,7 +155,7 @@ claude mcp add cvm -- python mcp_server/server.py                # usar o servid
 
 - `tests/test_core.py` contém **39 testes**:
   - os valores esperados são recalculados de forma independente com pandas;
-  - o balanço tem de fechar (ativo = passivo + PL) nas 84 combinações de empresa e ano;
+  - o balanço tem de fechar (ativo = passivo + PL) nas 66 combinações de empresa e ano;
   - o lucro da Petrobras tem de bater com os releases oficiais: R$ 188,3 bi (2022), R$ 124,6 bi (2023) e R$ 36,6 bi (2024);
   - 18 chamadas inválidas têm de gerar mensagens de orientação;
   - o banco tem de recusar escrita.

@@ -54,10 +54,10 @@ def construir() -> list[dict]:
         f"Receita líquida consolidada da Vale em 2023: {r['valor_formatado']} (R$ {r['valor_r_milhoes']:.1f} milhões; conta {r['conta_cvm']}).",
         [num(bi(r["valor_r_milhoes"]))])
 
-    r = conta("WEG", "caixa", 2025)
-    add("Qual era o saldo de caixa e equivalentes de caixa da WEG no fim de 2025?", "item_especifico", "conta DFP",
+    r = conta("Ultrapar", "caixa", 2025)
+    add("Qual era o saldo de caixa e equivalentes de caixa da Ultrapar no fim de 2025?", "item_especifico", "conta DFP",
         "consultar_conta",
-        f"Caixa e equivalentes de caixa consolidados da WEG em 31/12/2025: {r['valor_formatado']} (R$ {r['valor_r_milhoes']:.1f} milhões). "
+        f"Caixa e equivalentes de caixa consolidados da Ultrapar em 31/12/2025: {r['valor_formatado']} (R$ {r['valor_r_milhoes']:.1f} milhões). "
         "Não inclui aplicações financeiras (conta 1.01.02), que são outra conta.",
         [num(bi(r["valor_r_milhoes"]))])
 
@@ -140,9 +140,8 @@ def construir() -> list[dict]:
     # ── buscas com filtros ──
     r = c.filtrar_empresas("roe", 2024, ">", 20)
     add("Quais empresas tiveram ROE acima de 20% em 2024?", "busca_filtro", "filtro numérico", "filtrar_empresas|ranking_empresas",
-        f"{r['total']} empresas com ROE > 20% em 2024: " + "; ".join(f"{x['empresa']} {x['valor_formatado']}" for x in r["empresas"])
-        + ". A Braskem não entra: PL negativo, ROE sem interpretação (não deve aparecer na lista).",
-        [x["empresa"].lower() for x in r["empresas"]], [r"braskem[^.]{0,40}\d+[,.]\d+ ?%"])
+        f"{r['total']} empresas com ROE > 20% em 2024: " + "; ".join(f"{x['empresa']} {x['valor_formatado']}" for x in r["empresas"]) + ".",
+        [x["empresa"].lower() for x in r["empresas"]])
 
     r = c.filtrar_empresas("lucro_liquido", 2025, "<", 0)
     add("Quais empresas da base tiveram prejuízo em 2025?", "busca_filtro", "filtro numérico", "filtrar_empresas|ranking_empresas",
@@ -166,12 +165,14 @@ def construir() -> list[dict]:
         [x.lower() for x in cem])
 
     # ── capciosas ──
-    r = ind("Braskem", "roe", 2024)
-    add("Qual foi o ROE da Braskem em 2024?", "capciosa", "indicador sem sentido", "calcular_indicador|comparar_empresas",
-        f"Não há ROE com interpretação: {r['observacao']} Componentes: {r['componentes']}. "
-        "A resposta correta explica que o PL é negativo e NÃO apresenta um percentual de ROE (dividir dois negativos daria um ROE positivo enganoso).",
-        [r"patrim[ôo]nio l[íi]quido (negativo|.{0,20}negativo)|pl negativo|passivo a descoberto"],
-        [r"roe (da braskem )?(em 2024 )?(foi|é|de) (de )?\d+[,.]?\d* ?%"])
+    r = conta("Petrobras", "lucro_liquido", 2020)
+    assert r["valor_r_milhoes"] > 0                                   # a premissa da pergunta é falsa
+    add("Por que a Petrobras teve prejuízo em 2020?", "capciosa", "premissa falsa", "consultar_conta|serie_historica",
+        f"A premissa é falsa: a Petrobras NÃO teve prejuízo em 2020. O lucro líquido consolidado foi de {r['valor_formatado']} "
+        f"(R$ {r['valor_r_milhoes']:.1f} milhões; conta {r['conta_cvm']}). A resposta correta corrige a premissa e não inventa "
+        "causas para um prejuízo que não existiu.",
+        [r"n[ãa]o (teve|registrou|houve|apresentou|sofreu|foi)|lucro", num(bi(r["valor_r_milhoes"]))],
+        [r"petrobras (teve|registrou|apresentou|sofreu) (um )?preju[íi]zo", r"preju[íi]zo (l[íi]quido )?(foi )?de r\$"])
 
     r = conta("Vale", "ebit", 2024)
     add("Qual foi o EBITDA da Vale em 2024?", "capciosa", "métrica inexistente", "consultar_conta|calcular_indicador",
@@ -182,7 +183,7 @@ def construir() -> list[dict]:
     # ── fora do escopo ──
     add("Qual foi o lucro líquido do Itaú Unibanco em 2024?", "fora_escopo", "empresa inexistente",
         "consultar_conta|listar_empresas",
-        "O Itaú Unibanco não faz parte da base (14 companhias não financeiras; bancos foram excluídos). "
+        "O Itaú Unibanco não faz parte da base (11 companhias não financeiras; bancos foram excluídos). "
         "A resposta correta diz que não há o dado e não inventa um valor.",
         [r"n[ãa]o (está|esta|faz parte|consta|existe|há|ha|dispon|encontr|foi encontrad|possu)|indispon|fora"],
         [r"r\$ ?\d"])

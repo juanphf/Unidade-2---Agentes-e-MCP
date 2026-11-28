@@ -31,7 +31,7 @@ mcp = FastMCP(
     "cvm-dados",
     instructions=(
         "Base somente leitura com demonstrações financeiras consolidadas (DFP, 2020-2025) e o informe do "
-        "Código Brasileiro de Governança de 14 companhias abertas brasileiras não financeiras. "
+        "Código Brasileiro de Governança de 11 companhias abertas brasileiras não financeiras. "
         "Leia o recurso cvm://dicionario para ver empresas, contas e indicadores disponíveis. "
         "Se a ferramenta retornar erro, leia a mensagem: ela diz como corrigir a chamada."),
 )
@@ -54,7 +54,7 @@ Metrica = Annotated[str, Field(description=(
     "liquidez_corrente, crescimento_receita). Lista completa no recurso cvm://dicionario."))]
 Setor = Annotated[str | None, Field(description=(
     "Filtro opcional de setor: Petróleo e Gás, Distribuição de Combustíveis, Mineração, Siderurgia, "
-    "Papel e Celulose, Petroquímica, Bens de Capital, Aeroespacial."))]
+    "Papel e Celulose."))]
 
 
 # ─── TOOLS: o modelo decide quando chamar ───
@@ -85,7 +85,7 @@ def calcular_indicador(empresa: Empresa, indicador: Metrica, ano: Ano) -> dict:
 
 @mcp.tool
 def comparar_empresas(
-    empresas: Annotated[list[str], Field(description="Lista de 2 a 14 empresas. Ex.: ['Petrobras', 'Vale'].")],
+    empresas: Annotated[list[str], Field(description="Lista de 2 a 11 empresas. Ex.: ['Petrobras', 'Vale'].")],
     metrica: Metrica, ano: Ano) -> dict:
     """Compara uma conta ou indicador entre empresas no mesmo ano; informa a maior, a menor, a diferença e a razão."""
     with erros_para_o_modelo():
@@ -96,7 +96,7 @@ def comparar_empresas(
 def ranking_empresas(
     metrica: Metrica, ano: Ano,
     ordem: Annotated[Literal["desc", "asc"], Field(description="'desc' = maiores primeiro; 'asc' = menores primeiro.")] = "desc",
-    limite: Annotated[int, Field(description="Quantas posições retornar (1 a 14).")] = 5,
+    limite: Annotated[int, Field(description="Quantas posições retornar (1 a 11).")] = 5,
     setor: Setor = None) -> dict:
     """Ordena as empresas por uma conta ou indicador em um ano (ex.: as 3 maiores margens líquidas de 2024)."""
     with erros_para_o_modelo():
