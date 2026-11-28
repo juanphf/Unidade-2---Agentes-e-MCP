@@ -6,7 +6,7 @@ Continuação do Trabalho 1 (RAG sobre as normas da Petrobras e da Vale), agora 
 as demonstrações financeiras padronizadas (DFP) e o informe do Código Brasileiro de Governança Corporativa (CGVN)
 publicados pela CVM, para 14 companhias abertas não financeiras, nos exercícios de 2020 a 2025.
 
-> Status: ✅ dados + ETL · ✅ servidor MCP · ✅ validação sem LLM · ⏳ agentes (LangGraph) · ⏳ perguntas e juiz · ⏳ análise
+> Status: ✅ dados + ETL · ✅ servidor MCP · ✅ validação sem LLM · ✅ três sistemas (LangGraph) · ✅ 20 perguntas, avaliador e juiz · ⏳ 60 execuções no Colab · ⏳ verificação manual e análise · ⏳ slides e vídeo
 
 ## Dados
 
@@ -57,6 +57,43 @@ O banco é aberto em modo **somente leitura**, de modo que o juiz pode usar o me
 - ROE e dívida líquida/PL com PL negativo (é o caso da Braskem);
 - dívida líquida/EBIT com EBIT ≤ 0.
 
+## Sistemas (`agentes/`)
+
+Os três usam o `qwen3:8b` no Ollama (`ChatOllama(temperature=0, num_ctx=8192)`, como na aula 12), o mesmo servidor MCP e
+a mesma interface: `await sistema.answer(pergunta)` devolve a resposta, as ferramentas chamadas, as chamadas ao modelo e às
+ferramentas, os tokens de entrada e de saída (somados entre todos os agentes), a latência e o uso de CPU, RAM e GPU.
+
+| Sistema | Padrão (aula 12) | Justificativa no problema |
+|---|---|---|
+| `agente_unico` | modelo ⇄ ferramentas (Parte 1) | linha de base com as 9 ferramentas |
+| `gerador_verificador` | gerador + verificador (Parte 2) | a resposta é um número com unidade e ano. O erro típico de um modelo de 8B é trocar unidade, empresa ou ano, ou dar um valor quando a ferramenta disse "não aplicável". O verificador (com raciocínio ligado) confere a resposta contra os resultados das ferramentas. Ele só aceita objeção cujos números aparecem nesses resultados, ou que aponta um número da resposta que o **código** não encontrou em nenhum resultado. |
+| `supervisor` | supervisor + especialistas (Parte 3) | o domínio tem duas fontes com vocabulário próprio: a DFP (especialista financeiro, 7 ferramentas) e o CGVN (especialista em governança, 3 ferramentas). O supervisor decompõe perguntas e passa tarefas autocontidas; um redator escreve a resposta final. |
+
+Medição (`agentes/comum.py`): um callback do LangChain conta chamadas e soma tokens dentro de todos os subgrafos, e uma
+thread amostra CPU, RAM e GPU (`nvidia-smi`) a cada 0,5 s durante a pergunta.
+
+## Avaliação (`avaliacao/`)
+
+- `perguntas.py` → `perguntas.json`: 20 perguntas, cada uma com categoria, ferramenta esperada e gabarito.
+  - O gabarito é **calculado dos dados** pelas mesmas funções do servidor.
+  - Categorias: 4 itens específicos, 9 comparações e cálculos, 4 buscas com filtro, 2 capciosas (ROE da Braskem com PL negativo; EBITDA, que não existe na DFP) e 1 fora do escopo (Itaú).
+- `executar.py`: o avaliador. Roda as 60 execuções e grava `resultados/execucoes.jsonl`, com o trace de cada uma, mais `resultados/ambiente.json` (hardware, quantização, versões).
+  - Calcula a **trajetória** (a ferramenta esperada foi chamada?) e uma checagem automática por regex, como na aula 12.
+  - É retomável: se a execução cair, rodar de novo continua de onde parou.
+- `juiz.py`: modelo de fronteira (Gemini por padrão, ou Claude) com acesso **somente leitura** ao mesmo servidor MCP.
+  - Recebe pergunta, gabarito e resposta, pode consultar o servidor e registra veredito, justificativa e consultas em `resultados/vereditos.jsonl`.
+- `analise.py`: gera em `resultados/`:
+  - `resultados.csv`, uma linha por execução com todas as métricas;
+  - a tabela comparativa (acerto, trajetória, latência média, mediana e p95, tokens, chamadas, CPU, RAM, GPU);
+  - acerto por categoria, erros por pergunta e o gráfico acerto × custo;
+  - a concordância do juiz com a checagem automática e com a **verificação manual** (`verificacao_manual.csv`, coluna `manual` preenchida pelo grupo).
+
+### No Colab (recomendado: T4 GPU)
+
+Abra `notebooks/T2_colab.ipynb`, troque `REPO_URL` na primeira célula e rode de cima a baixo. A célula de preparação é a
+da aula 12: clona o repositório, instala as bibliotecas, o `servidor_libs/`, o Ollama e o `qwen3:8b`. Para o juiz, coloque
+`GOOGLE_API_KEY` (ou `ANTHROPIC_API_KEY`) nos Secrets do Colab. Se o repositório for privado, coloque também um `GITHUB_TOKEN`.
+
 ## Como executar
 
 O projeto segue o stack das aulas 11 e 12:
@@ -79,9 +116,18 @@ python etl/build_db.py          # gera data/processed/cvm.db
 **Validação sem LLM**, nas mesmas formas das aulas 11 e 12:
 
 ```powershell
-python -m pytest                                              # 39 testes das funções das ferramentas
+python -m pytest                                              # 48 testes: ferramentas (39) e os três grafos com um modelo falso (9)
 $env:PYTHONPATH="servidor_libs"; python validation/validar_mcp.py; $env:PYTHONPATH=""   # Client do FastMCP (aula 11, Parte 4)
 python validation/validar_adaptador_langgraph.py              # LangGraph + ToolNode falando com o servidor (aula 12)
+```
+
+**Experimento** (precisa do Ollama com o `qwen3:8b`; no Colab, use o notebook):
+
+```powershell
+python avaliacao/perguntas.py        # (re)gera perguntas.json a partir dos dados
+python avaliacao/executar.py         # 60 execuções → resultados/execucoes.jsonl
+$env:GOOGLE_API_KEY="..."; python avaliacao/juiz.py   # vereditos → resultados/vereditos.jsonl
+python avaliacao/analise.py          # tabela, gráfico, erros por pergunta, concordância
 ```
 
 **Inspeção manual**, equivalente às Partes 2 da aula 11:
@@ -115,17 +161,15 @@ mcp_server/     core.py (lógica pura, sem MCP), server.py (FastMCP 4.1.4)
 mcp.json        configuração padrão do servidor (fastmcp CLI, Claude Code, Inspector)
 servidor_libs/  bibliotecas do servidor (não versionada; criada pelo pip --target)
 data/processed/ cvm.db, contas.csv, governanca.csv
-tests/          test_core.py
+agentes/        comum.py (modelo, servidor, medição, answer), sistemas.py (os três grafos)
+avaliacao/      perguntas.py/.json, executar.py (avaliador), juiz.py, analise.py
+notebooks/      T2_colab.ipynb (gerado por gerar_notebook.py)
+resultados/     execucoes.jsonl, vereditos.jsonl, resultados.csv, tabelas e gráfico (gerados no Colab)
+tests/          test_core.py (ferramentas), test_agentes.py (grafos com modelo falso)
 validation/     validar_mcp.py, validar_adaptador_langgraph.py, relatorio_mcp.md/json
 ```
 
 ## Próximos passos
-1. Escrever os três sistemas no LangGraph com `qwen3:8b` (`ChatOllama(temperature=0, num_ctx=8192)`, como na aula 12), com interface comum `answer(question)` que devolve resposta, ferramentas chamadas, tokens, latência e número de chamadas:
-   - agente único;
-   - supervisor com especialistas (financeiro × governança);
-   - uma segunda arquitetura multiagente (paralelização ou gerador + verificador).
-2. Montar 20 perguntas com categoria e ferramenta esperada, incluindo:
-   - uma capciosa (ROE da Braskem, EBITDA, ano do informe CGVN);
-   - uma fora do escopo (Itaú, cotação).
-3. Escrever o juiz com modelo de fronteira e acesso somente leitura ao MCP, e fazer a verificação manual.
-4. Fazer a análise: tabela, gráfico acerto × custo, erros por pergunta e conclusão.
+1. Rodar o notebook no Colab: as 60 execuções e o juiz.
+2. Preencher a verificação manual (`resultados/verificacao_manual.csv`) e rodar a análise de novo.
+3. Escrever a discussão e a conclusão (o uso de mais de um agente se justifica?), os slides e o vídeo, com o link aqui.

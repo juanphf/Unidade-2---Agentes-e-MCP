@@ -454,6 +454,14 @@ def serie_historica(empresa: str, metrica: str, ano_inicio: int | None = None, a
 STATUS_GOV = ["Sim", "Parcialmente", "Não", "Não se Aplica", "Não informado"]
 
 
+MAX_ITENS_GOV = 15
+
+
+def _resumir(txt: str | None, n: int) -> str:
+    txt = " ".join((txt or "").split())
+    return txt if len(txt) <= n else txt[:n].rsplit(" ", 1)[0] + "..."
+
+
 def _resolver_status(status: str | None) -> str | None:
     if status is None or str(status).strip() == "":
         return None
@@ -478,7 +486,7 @@ def consultar_governanca(empresa: str, ano: int, status: str | None = None,
         it = [r for r in rows if r["id_item"] == str(id_item).strip()]
         if not it:
             raise ErroFerramenta(f"Item '{id_item}' não existe. Itens vão de {rows[0]['id_item']} a "
-                                 f"{rows[-1]['id_item']} (ex.: '1.1.1', '2.3.2'). Leia o recurso cvm://governanca/praticas.")
+                                 f"{rows[-1]['id_item']} (ex.: '1.1.1', '2.3.1'). Leia o recurso cvm://governanca/praticas.")
         r = it[0]
         return {**base, "id_item": r["id_item"], "capitulo": r["capitulo"], "principio": r["principio"],
                 "pratica_recomendada": r["pratica_recomendada"], "pratica_adotada": r["pratica_adotada"],
@@ -502,12 +510,16 @@ def consultar_governanca(empresa: str, ano: int, status: str | None = None,
     filtro = [st] if st else ["Não", "Parcialmente"]
     sel = [r for r in rows if r["pratica_adotada"] in filtro]
     base["itens_listados"] = f"status = {', '.join(filtro)}" + ("" if st else " (padrão: só não adotadas/parciais)")
+    # na lista, os textos vão resumidos para caber no contexto de um modelo local (num_ctx 8192);
+    # o texto completo de uma prática sai com id_item
     base["itens"] = [{"id_item": r["id_item"], "principio": r["principio"], "status": r["pratica_adotada"],
-                      "pratica_recomendada": r["pratica_recomendada"][:300],
-                      "explicacao": (r["explicacao"][:400] + "...") if len(r["explicacao"]) > 400 else r["explicacao"]}
-                     for r in sel[:20]]
-    if len(sel) > 20:
-        base["truncado"] = f"{len(sel)} itens; mostrando 20. Filtre por capitulo ou use id_item."
+                      "pratica_recomendada": _resumir(r["pratica_recomendada"], 150),
+                      "explicacao": _resumir(r["explicacao"], 200)}
+                     for r in sel[:MAX_ITENS_GOV]]
+    if sel:
+        base["texto_completo"] = "Textos resumidos. Para a prática e a justificativa completas, chame de novo com id_item."
+    if len(sel) > MAX_ITENS_GOV:
+        base["truncado"] = f"{len(sel)} itens; mostrando {MAX_ITENS_GOV}. Filtre por capitulo ou status, ou use id_item."
     return base
 
 

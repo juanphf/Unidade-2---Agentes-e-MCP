@@ -132,7 +132,7 @@
       "espera_erro": false,
       "is_error": false,
       "passou": true,
-      "latencia_ms": 85.1,
+      "latencia_ms": 205.0,
       "resposta": "{\"setor_filtro\":null,\"total\":14,\"empresas\":[{\"empresa\":\"Embraer\",\"razao_social\":\"EMBRAER S.A.\",\"ticker\":\"EMBJ3\",\"setor\":\"Aeroespacial\",\"cnpj\":\"07.689.002/0001-89\"},{\"empresa\":\"WEG\",\"razao_social\":\"WEG S.A.\",\"ticker\":\"WEGE3\",\"setor\":\"Bens de Capital\",\"cnpj\":\"84.429.695/0001-11\"},{\"empresa\":\"Ultrapar\",\"razao_social\":\"ULTRAPAR PARTICIPACOES S.A.\",\"ticker\":\"UGPA3\",\"setor\":\"Distribuição de Combustíveis\",\"cnpj\":\"33.256.439/0001-39\"},{\"empresa\":\"Vibra\",\"razao_social\":\"VIBRA ENERGIA S/A\",\"ticker\":\"VBBR3"
     },
     {
@@ -143,7 +143,7 @@
       "espera_erro": false,
       "is_error": false,
       "passou": true,
-      "latencia_ms": 3.3,
+      "latencia_ms": 4.0,
       "resposta": "{\"setor_filtro\":\"Mineração\",\"total\":2,\"empresas\":[{\"empresa\":\"CSN Mineração\",\"razao_social\":\"CSN MINERAÇÃO S.A.\",\"ticker\":\"CMIN3\",\"setor\":\"Mineração\",\"cnpj\":\"08.902.291/0001-15\"},{\"empresa\":\"Vale\",\"razao_social\":\"VALE S.A.\",\"ticker\":\"VALE3\",\"setor\":\"Mineração\",\"cnpj\":\"33.592.510/0001-54\"}],\"anos_cobertos\":\"2020-2025\"}"
     },
     {
@@ -156,7 +156,7 @@
       "espera_erro": false,
       "is_error": false,
       "passou": true,
-      "latencia_ms": 4.5,
+      "latencia_ms": 4.1,
       "resposta": "{\"empresa\":\"Petrobras\",\"ano\":2024,\"metrica\":\"lucro_liquido\",\"conta_cvm\":\"3.11 - Lucro/Prejuízo Consolidado do Período\",\"demonstracao\":\"DRE\",\"valor_formatado\":\"R$ 37,01 bilhões\",\"valor_r_milhoes\":37009.0,\"fonte\":\"DFP consolidada 2024, versão 1\"}"
     },
     {
@@ -169,7 +169,7 @@
       "espera_erro": false,
       "is_error": false,
       "passou": true,
-      "latencia_ms": 5.1,
+      "latencia_ms": 4.6,
       "resposta": "{\"empresa\":\"Vale\",\"ano\":2024,\"indicador\":\"divida_liquida_ebit\",\"descricao\":\"Dívida líquida / EBIT\",\"formula\":\"divida_liquida / ebit\",\"valor_formatado\":\"1,17x\",\"valor\":1.1722,\"unidade\":\"x\",\"componentes\":{\"emprestimos_cp\":\"R$ 7,22 bilhões\",\"emprestimos_lp\":\"R$ 88,79 bilhões\",\"caixa\":\"R$ 30,67 bilhões\",\"aplicacoes_financeiras\":\"R$ 331,0 milhões\",\"ebit\":\"R$ 55,46 bilhões\"}}"
     },
     {
@@ -182,7 +182,7 @@
       "espera_erro": false,
       "is_error": false,
       "passou": true,
-      "latencia_ms": 3.5,
+      "latencia_ms": 3.1,
       "resposta": "{\"empresa\":\"Braskem\",\"ano\":2024,\"indicador\":\"roe\",\"descricao\":\"Retorno sobre o patrimônio (ROE)\",\"formula\":\"lucro_liquido / patrimonio_liquido x 100\",\"valor\":null,\"valor_formatado\":\"não aplicável\",\"observacao\":\"patrimônio líquido negativo (-R$ 4,28 bilhões): roe não tem interpretação econômica (passivo a descoberto).\",\"componentes\":{\"lucro_liquido\":\"-R$ 12,05 bilhões\",\"patrimonio_liquido\":\"-R$ 4,28 bilhões\"}}"
     },
     {
@@ -211,7 +211,7 @@
       "espera_erro": false,
       "is_error": false,
       "passou": true,
-      "latencia_ms": 5.8,
+      "latencia_ms": 5.5,
       "resposta": "{\"ano\":2025,\"metrica\":\"receita_liquida\",\"ordem\":\"maiores primeiro\",\"setor_filtro\":null,\"total_avaliadas\":14,\"ranking\":[{\"posicao\":1,\"empresa\":\"Petrobras\",\"setor\":\"Petróleo e Gás\",\"valor_formatado\":\"R$ 497,55 bilhões\",\"valor_r_milhoes\":497549.0},{\"posicao\":2,\"empresa\":\"Vale\",\"setor\":\"Mineração\",\"valor_formatado\":\"R$ 213,59 bilhões\",\"valor_r_milhoes\":213595.0},{\"posicao\":3,\"empresa\":\"Vibra\",\"setor\":\"Distribuição de Combustíveis\",\"valor_formatado\":\"R$ 189,07 bilhões\",\"valor_r_milhoes\":189075.0}]}"
     },
     {
@@ -225,7 +225,7 @@
       "espera_erro": false,
       "is_error": false,
       "passou": true,
-      "latencia_ms": 7.8,
+      "latencia_ms": 7.3,
       "resposta": "{\"ano\":2024,\"criterio\":\"roe > 20,00%\",\"setor_filtro\":null,\"total\":5,\"empresas\":[{\"empresa\":\"CSN Mineração\",\"setor\":\"Mineração\",\"valor_formatado\":\"44,09%\",\"valor\":44.0906,\"unidade\":\"%\"},{\"empresa\":\"PRIO\",\"setor\":\"Petróleo e Gás\",\"valor_formatado\":\"39,74%\",\"valor\":39.7374,\"unidade\":\"%\"},{\"empresa\":\"Vibra\",\"setor\":\"Distribuição de Combustíveis\",\"valor_formatado\":\"31,23%\",\"valor\":31.2338,\"unidade\":\"%\"},{\"empresa\":\"WEG\",\"setor\":\"Bens de Capital\",\"valor_formatado\":\"27,32%\",\"valor\":27.3241,\"unidade\":\"%"
     },
     {
@@ -237,7 +237,7 @@
       "espera_erro": false,
       "is_error": false,
       "passou": true,
-      "latencia_ms": 4.9,
+      "latencia_ms": 4.1,
       "resposta": "{\"empresa\":\"Vale\",\"metrica\":\"lucro_liquido\",\"periodo\":\"2020-2025\",\"serie\":[{\"ano\":2020,\"valor_formatado\":\"R$ 24,90 bilhões\",\"valor_r_milhoes\":24902.3},{\"ano\":2021,\"valor_formatado\":\"R$ 121,34 bilhões\",\"valor_r_milhoes\":121343.0},{\"ano\":2022,\"valor_formatado\":\"R$ 96,34 bilhões\",\"valor_r_milhoes\":96337.0},{\"ano\":2023,\"valor_formatado\":\"R$ 40,55 bilhões\",\"valor_r_milhoes\":40554.0},{\"ano\":2024,\"valor_formatado\":\"R$ 30,43 bilhões\",\"valor_r_milhoes\":30431.0},{\"ano\":2025,\"valor_formatado\":\"R$ 11,81 bil"
     },
     {
@@ -249,7 +249,7 @@
       "espera_erro": false,
       "is_error": false,
       "passou": true,
-      "latencia_ms": 5.1,
+      "latencia_ms": 4.3,
       "resposta": "{\"empresa\":\"Petrobras\",\"exercicio\":2024,\"fonte\":\"Informe do Código Brasileiro de Governança (entregue em 2025-07-04)\",\"contagem\":{\"Sim\":48,\"Não\":2,\"Não se Aplica\":4},\"total_praticas\":54,\"percentual_adocao_plena\":96.0,\"itens_listados\":\"status = Não, Parcialmente (padrão: só não adotadas/parciais)\",\"itens\":[{\"id_item\":\"1.1.1\",\"principio\":\"Estrutura Acionária\",\"status\":\"Não\",\"pratica_recomendada\":\"O capital social da companhia deve ser composto apenas por ações ordinárias.\",\"explicacao\":\"A Petrobra"
     },
     {
@@ -262,7 +262,7 @@
       "espera_erro": false,
       "is_error": false,
       "passou": true,
-      "latencia_ms": 3.2,
+      "latencia_ms": 3.7,
       "resposta": "{\"empresa\":\"Petrobras\",\"exercicio\":2024,\"fonte\":\"Informe do Código Brasileiro de Governança (entregue em 2025-07-04)\",\"id_item\":\"1.1.1\",\"capitulo\":\"Acionistas\",\"principio\":\"Estrutura Acionária\",\"pratica_recomendada\":\"O capital social da companhia deve ser composto apenas por ações ordinárias.\",\"pratica_adotada\":\"Não\",\"explicacao\":\"A Petrobras é uma sociedade de economia mista regida pela Lei nº 9.478/97 (Lei do Petróleo, que revogou a Lei nº 2.004/53). Assim, o seu capital social observa o parág"
     },
     {
@@ -274,7 +274,7 @@
       "espera_erro": false,
       "is_error": false,
       "passou": true,
-      "latencia_ms": 4.6,
+      "latencia_ms": 4.5,
       "resposta": "{\"exercicio\":2024,\"setor_filtro\":\"Siderurgia\",\"criterio\":\"percentual_adocao_plena = Sim / (total - Não se Aplica) x 100\",\"ranking\":[{\"posicao\":1,\"empresa\":\"Gerdau\",\"setor\":\"Siderurgia\",\"sim\":39,\"parcialmente\":4,\"nao\":3,\"nao_se_aplica\":8,\"percentual_adocao_plena\":84.8},{\"posicao\":2,\"empresa\":\"Usiminas\",\"setor\":\"Siderurgia\",\"sim\":33,\"parcialmente\":4,\"nao\":10,\"nao_se_aplica\":7,\"percentual_adocao_plena\":70.2},{\"posicao\":3,\"empresa\":\"CSN\",\"setor\":\"Siderurgia\",\"sim\":25,\"parcialmente\":16,\"nao\":6,\"nao_s"
     },
     {
@@ -287,7 +287,7 @@
       "espera_erro": true,
       "is_error": true,
       "passou": true,
-      "latencia_ms": 9.6,
+      "latencia_ms": 13.5,
       "resposta": "ERRO: Empresa 'Itaú' não está na base. Empresas disponíveis: Embraer (EMBJ3), WEG (WEGE3), Ultrapar (UGPA3), Vibra (VBBR3), CSN Mineração (CMIN3), Vale (VALE3), Klabin (KLBN11), Suzano (SUZB3), Braskem (BRKM5), PRIO (PRIO3), Petrobras (PETR4), CSN (CSNA3), Gerdau (GGBR4), Usiminas (USIM5). Se a pergunta for sobre outra empresa, responda que ela não faz parte da base."
     },
     {
@@ -313,7 +313,7 @@
       "espera_erro": true,
       "is_error": true,
       "passou": true,
-      "latencia_ms": 2.9,
+      "latencia_ms": 3.5,
       "resposta": "ERRO: Ano 2030 fora da cobertura. Anos disponíveis: 2020 a 2025."
     },
     {
@@ -326,7 +326,7 @@
       "espera_erro": true,
       "is_error": true,
       "passou": true,
-      "latencia_ms": 2.7,
+      "latencia_ms": 2.9,
       "resposta": "ERRO: 'receita_liquida' é uma conta da DFP, não um indicador. Use consultar_conta. Indicadores: margem_bruta, margem_ebit, margem_liquida, roe, roa, liquidez_corrente, endividamento_geral, divida_bruta, divida_liquida, divida_liquida_pl, divida_liquida_ebit, crescimento_receita."
     },
     {
@@ -341,7 +341,7 @@
       "espera_erro": true,
       "is_error": true,
       "passou": true,
-      "latencia_ms": 2.4,
+      "latencia_ms": 2.5,
       "resposta": "ERRO: Informe uma lista com pelo menos 2 empresas, ex.: ['Petrobras', 'Vale']."
     },
     {
@@ -355,7 +355,7 @@
       "espera_erro": true,
       "is_error": true,
       "passou": true,
-      "latencia_ms": 2.6,
+      "latencia_ms": 2.4,
       "resposta": "ERRO: Operador 'maior que muito' inválido. Use um de: >, >=, <, <=, ==."
     },
     {
@@ -367,7 +367,7 @@
       "espera_erro": true,
       "is_error": true,
       "passou": true,
-      "latencia_ms": 1.9,
+      "latencia_ms": 4.1,
       "resposta": "1 validation error for call[consultar_conta]\nmetrica\n  Missing required argument [type=missing_argument, input_value={'empresa': 'Vale', 'ano': 2024}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing_argument"
     },
     {
@@ -380,7 +380,7 @@
       "espera_erro": true,
       "is_error": true,
       "passou": true,
-      "latencia_ms": 2.3,
+      "latencia_ms": 2.6,
       "resposta": "1 validation error for call[ranking_empresas]\nordem\n  Input should be 'desc' or 'asc' [type=literal_error, input_value='lateral', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error"
     },
     {
@@ -393,7 +393,7 @@
       "espera_erro": true,
       "is_error": true,
       "passou": true,
-      "latencia_ms": 2.1,
+      "latencia_ms": 2.5,
       "resposta": "1 validation error for call[consultar_conta]\nano\n  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='barato', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/int_parsing"
     }
   ],

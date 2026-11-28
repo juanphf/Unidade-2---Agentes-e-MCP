@@ -4,3 +4,5 @@ __pycache__/
 .pytest_cache/
 data/raw/
 servidor_libs/
+ollama.log
+resultados.zip

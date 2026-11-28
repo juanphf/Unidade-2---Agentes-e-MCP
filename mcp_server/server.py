@@ -132,7 +132,7 @@ def consultar_governanca(
     ano: Annotated[int, Field(description="Ano do EXERCÍCIO a que o informe se refere (2020 a 2025).")],
     status: Annotated[str | None, Field(description="Filtro: Sim, Parcialmente, Não, Não se Aplica. Sem filtro lista só Não/Parcialmente.")] = None,
     capitulo: Annotated[str | None, Field(description="Filtro: Acionistas, Conselho de Administração, Diretoria, Órgãos de Fiscalização e Controle, Ética e Conflito de Interesses.")] = None,
-    id_item: Annotated[str | None, Field(description="Código de uma prática (ex.: '2.3.2') para ver texto completo e justificativa.")] = None,
+    id_item: Annotated[str | None, Field(description="Código de uma prática (ex.: '2.3.1') para ver texto completo e justificativa.")] = None,
 ) -> dict:
     """Práticas do Código Brasileiro de Governança Corporativa declaradas pela empresa em um exercício:
     contagem por resposta, % de adoção e a justificativa (explicação) de práticas não adotadas."""

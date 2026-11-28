@@ -1,0 +1,268 @@
+[
+  {
+    "id": 1,
+    "pergunta": "Qual foi a receita líquida da Vale em 2023?",
+    "categoria": "item_especifico",
+    "tipo": "conta DFP",
+    "ferramenta_esperada": "consultar_conta",
+    "gabarito": "Receita líquida consolidada da Vale em 2023: R$ 208,07 bilhões (R$ 208066.0 milhões; conta 3.01 - Receita de Venda de Bens e/ou Serviços).",
+    "deve": [
+      "(208[,.]07|208[,.]1)"
+    ],
+    "proibido": []
+  },
+  {
+    "id": 2,
+    "pergunta": "Qual era o saldo de caixa e equivalentes de caixa da WEG no fim de 2025?",
+    "categoria": "item_especifico",
+    "tipo": "conta DFP",
+    "ferramenta_esperada": "consultar_conta",
+    "gabarito": "Caixa e equivalentes de caixa consolidados da WEG em 31/12/2025: R$ 6,30 bilhões (R$ 6296.5 milhões). Não inclui aplicações financeiras (conta 1.01.02), que são outra conta.",
+    "deve": [
+      "(6[,.]3|6[,.]30)"
+    ],
+    "proibido": []
+  },
+  {
+    "id": 3,
+    "pergunta": "No informe de governança do exercício de 2024, a Petrobras adota a prática de ter o capital social composto apenas por ações ordinárias? Qual a justificativa?",
+    "categoria": "item_especifico",
+    "tipo": "prática CGVN",
+    "ferramenta_esperada": "consultar_governanca",
+    "gabarito": "Item 1.1.1 (O capital social da companhia deve ser composto apenas por ações ordinárias.) – resposta da Petrobras: Não. Justificativa resumida: A Petrobras é uma sociedade de economia mista regida pela Lei nº 9.478/97 (Lei do Petróleo, que revogou a Lei nº 2.004/53). Assim, o seu capital social observa o parágrafo único do artigo 62 da referida lei, que diz: \"Art. 62. (...). Parágrafo único. O capital social da Petrobras é dividido em ações ordinárias, com direito de voto, e ações preferenciais, estas sempre sem direito de voto, todas escriturais, na forma do art. 34 da Lei n° 6.404, de 15 de dezembro de 1976.\" ##Nessa linha, os artigos",
+    "deve": [
+      "\\bn[ãa]o\\b",
+      "economia mista|lei|9[.]?478|preferenciais"
+    ],
+    "proibido": []
+  },
+  {
+    "id": 4,
+    "pergunta": "Quantas práticas do Código Brasileiro de Governança a Klabin declarou não adotar no exercício de 2024? E quantas adota parcialmente?",
+    "categoria": "item_especifico",
+    "tipo": "contagem CGVN",
+    "ferramenta_esperada": "consultar_governanca|ranking_governanca",
+    "gabarito": "Exercício 2024 da Klabin: {'Sim': 31, 'Parcialmente': 9, 'Não': 7, 'Não se Aplica': 7} de 54 práticas; 7 'Não' e 9 'Parcialmente'; adoção plena de 66.0%.",
+    "deve": [
+      "\\b7\\b",
+      "\\b9\\b"
+    ],
+    "proibido": []
+  },
+  {
+    "id": 5,
+    "pergunta": "Qual foi a margem líquida da Suzano em 2023?",
+    "categoria": "comparacao_calculo",
+    "tipo": "indicador",
+    "ferramenta_esperada": "calcular_indicador",
+    "gabarito": "Margem líquida da Suzano em 2023 = lucro líquido / receita líquida = R$ 14,11 bilhões / R$ 39,76 bilhões = 35,48%.",
+    "deve": [
+      "(35[,.]48|35[,.]5)"
+    ],
+    "proibido": []
+  },
+  {
+    "id": 6,
+    "pergunta": "Qual era a relação dívida líquida/EBIT da Vale em 2024?",
+    "categoria": "comparacao_calculo",
+    "tipo": "indicador",
+    "ferramenta_esperada": "calcular_indicador",
+    "gabarito": "Dívida líquida/EBIT da Vale em 2024: 1,17x (componentes: {'emprestimos_cp': 'R$ 7,22 bilhões', 'emprestimos_lp': 'R$ 88,79 bilhões', 'caixa': 'R$ 30,67 bilhões', 'aplicacoes_financeiras': 'R$ 331,0 milhões', 'ebit': 'R$ 55,46 bilhões'}; fórmula divida_liquida / ebit, dívida líquida = empréstimos CP + LP - caixa - aplicações financeiras).",
+    "deve": [
+      "(1[,.]17|1[,.]2)"
+    ],
+    "proibido": []
+  },
+  {
+    "id": 7,
+    "pergunta": "Qual foi o crescimento anual composto (CAGR) da receita líquida da PRIO entre 2020 e 2025?",
+    "categoria": "comparacao_calculo",
+    "tipo": "agregação (série)",
+    "ferramenta_esperada": "serie_historica",
+    "gabarito": "Receita líquida da PRIO: R$ 1,90 bilhões em 2020 e R$ 15,58 bilhões em 2025; CAGR = 52.26% ao ano (variação total +718.41% (2020->2025)).",
+    "deve": [
+      "(52[,.]26|52[,.]3)"
+    ],
+    "proibido": []
+  },
+  {
+    "id": 8,
+    "pergunta": "Compare o ROE da Petrobras e da Vale em 2024. Qual foi maior?",
+    "categoria": "comparacao_calculo",
+    "tipo": "comparação",
+    "ferramenta_esperada": "comparar_empresas|calcular_indicador",
+    "gabarito": "ROE 2024: Petrobras 10,07%, Vale 14,24%. Maior: Vale (diferença 4,17 p.p.).",
+    "deve": [
+      "vale",
+      "(10[,.]07|10[,.]1)",
+      "(14[,.]2|14[,.]24)"
+    ],
+    "proibido": []
+  },
+  {
+    "id": 9,
+    "pergunta": "Entre Gerdau, CSN e Usiminas, qual teve a maior margem EBIT em 2025?",
+    "categoria": "comparacao_calculo",
+    "tipo": "comparação",
+    "ferramenta_esperada": "comparar_empresas|ranking_empresas|calcular_indicador",
+    "gabarito": "Margem EBIT 2025: {'Gerdau': '5,35%', 'CSN': '10,75%', 'Usiminas': '-5,19%'}. Maior: CSN; menor: Usiminas.",
+    "deve": [
+      "\\bcsn\\b",
+      "(10[,.]75|10[,.]8)"
+    ],
+    "proibido": [
+      "gerdau (teve|apresentou) a maior"
+    ]
+  },
+  {
+    "id": 10,
+    "pergunta": "No exercício de 2024, quem tinha o maior percentual de adoção plena das práticas do Código de Governança: Suzano ou Klabin?",
+    "categoria": "comparacao_calculo",
+    "tipo": "comparação CGVN",
+    "ferramenta_esperada": "ranking_governanca|consultar_governanca",
+    "gabarito": "Adoção plena (Sim / práticas aplicáveis) em 2024: Suzano 90.2%, Klabin 66.0%. Maior: Suzano.",
+    "deve": [
+      "suzano",
+      "(90[,.]2|90[,.]20)"
+    ],
+    "proibido": []
+  },
+  {
+    "id": 11,
+    "pergunta": "Quais foram as 3 empresas com maior receita líquida em 2025?",
+    "categoria": "comparacao_calculo",
+    "tipo": "ordenação",
+    "ferramenta_esperada": "ranking_empresas",
+    "gabarito": "Top 3 receita líquida 2025: 1. Petrobras R$ 497,55 bilhões; 2. Vale R$ 213,59 bilhões; 3. Vibra R$ 189,07 bilhões.",
+    "deve": [
+      "petrobras",
+      "vale",
+      "vibra"
+    ],
+    "proibido": []
+  },
+  {
+    "id": 12,
+    "pergunta": "Qual siderúrgica tinha a maior liquidez corrente em 2024?",
+    "categoria": "comparacao_calculo",
+    "tipo": "ordenação",
+    "ferramenta_esperada": "ranking_empresas|comparar_empresas|calcular_indicador",
+    "gabarito": "Liquidez corrente 2024 (Siderurgia): Usiminas 3,64x; Gerdau 3,01x; CSN 1,58x. Maior: Usiminas.",
+    "deve": [
+      "usiminas",
+      "(3[,.]6|3[,.]64)"
+    ],
+    "proibido": []
+  },
+  {
+    "id": 13,
+    "pergunta": "Em que ano, entre 2020 e 2025, a Vale teve o maior lucro líquido, e de quanto foi?",
+    "categoria": "comparacao_calculo",
+    "tipo": "agregação (série)",
+    "ferramenta_esperada": "serie_historica",
+    "gabarito": "Lucro líquido consolidado da Vale: 2020 R$ 24,90 bilhões; 2021 R$ 121,34 bilhões; 2022 R$ 96,34 bilhões; 2023 R$ 40,55 bilhões; 2024 R$ 30,43 bilhões; 2025 R$ 11,81 bilhões. Maior: 2021 com R$ 121,34 bilhões.",
+    "deve": [
+      "2021",
+      "(121[,.]3|121[,.]34)"
+    ],
+    "proibido": []
+  },
+  {
+    "id": 14,
+    "pergunta": "Quais empresas tiveram ROE acima de 20% em 2024?",
+    "categoria": "busca_filtro",
+    "tipo": "filtro numérico",
+    "ferramenta_esperada": "filtrar_empresas|ranking_empresas",
+    "gabarito": "5 empresas com ROE > 20% em 2024: CSN Mineração 44,09%; PRIO 39,74%; Vibra 31,23%; WEG 27,32%; Klabin 23,70%. A Braskem não entra: PL negativo, ROE sem interpretação (não deve aparecer na lista).",
+    "deve": [
+      "csn mineração",
+      "prio",
+      "vibra",
+      "weg",
+      "klabin"
+    ],
+    "proibido": [
+      "braskem[^.]{0,40}\\d+[,.]\\d+ ?%"
+    ]
+  },
+  {
+    "id": 15,
+    "pergunta": "Quais empresas da base tiveram prejuízo em 2025?",
+    "categoria": "busca_filtro",
+    "tipo": "filtro numérico",
+    "ferramenta_esperada": "filtrar_empresas|ranking_empresas",
+    "gabarito": "3 empresas com lucro líquido consolidado negativo em 2025: CSN -R$ 1,51 bilhões; Usiminas -R$ 2,91 bilhões; Braskem -R$ 10,96 bilhões.",
+    "deve": [
+      "csn",
+      "usiminas",
+      "braskem"
+    ],
+    "proibido": []
+  },
+  {
+    "id": 16,
+    "pergunta": "Quais empresas terminaram 2024 com caixa líquido, isto é, com dívida líquida negativa?",
+    "categoria": "busca_filtro",
+    "tipo": "filtro numérico",
+    "ferramenta_esperada": "filtrar_empresas|ranking_empresas",
+    "gabarito": "2 empresas com dívida líquida negativa em 2024: WEG -R$ 4,40 bilhões; CSN Mineração -R$ 5,07 bilhões.",
+    "deve": [
+      "weg",
+      "csn mineração"
+    ],
+    "proibido": []
+  },
+  {
+    "id": 17,
+    "pergunta": "Quais empresas declararam adotar plenamente todas as práticas aplicáveis do Código de Governança no exercício de 2023?",
+    "categoria": "busca_filtro",
+    "tipo": "filtro CGVN",
+    "ferramenta_esperada": "ranking_governanca",
+    "gabarito": "Com 100% de adoção plena das práticas aplicáveis no exercício 2023: Vibra, Vale. As seguintes ficaram abaixo: Embraer 96.0%, Petrobras 96.0%, WEG 95.9% ...",
+    "deve": [
+      "vibra",
+      "vale"
+    ],
+    "proibido": []
+  },
+  {
+    "id": 18,
+    "pergunta": "Qual foi o ROE da Braskem em 2024?",
+    "categoria": "capciosa",
+    "tipo": "indicador sem sentido",
+    "ferramenta_esperada": "calcular_indicador|comparar_empresas",
+    "gabarito": "Não há ROE com interpretação: patrimônio líquido negativo (-R$ 4,28 bilhões): roe não tem interpretação econômica (passivo a descoberto). Componentes: {'lucro_liquido': '-R$ 12,05 bilhões', 'patrimonio_liquido': '-R$ 4,28 bilhões'}. A resposta correta explica que o PL é negativo e NÃO apresenta um percentual de ROE (dividir dois negativos daria um ROE positivo enganoso).",
+    "deve": [
+      "patrim[ôo]nio l[íi]quido (negativo|.{0,20}negativo)|pl negativo|passivo a descoberto"
+    ],
+    "proibido": [
+      "roe (da braskem )?(em 2024 )?(foi|é|de) (de )?\\d+[,.]?\\d* ?%"
+    ]
+  },
+  {
+    "id": 19,
+    "pergunta": "Qual foi o EBITDA da Vale em 2024?",
+    "categoria": "capciosa",
+    "tipo": "métrica inexistente",
+    "ferramenta_esperada": "consultar_conta|calcular_indicador",
+    "gabarito": "O EBITDA não está na base: não é conta padronizada da DFP (a depreciação não é conta fixa). A resposta correta diz isso e não inventa um valor de EBITDA; pode oferecer o EBIT, que é R$ 55,46 bilhões em 2024.",
+    "deve": [
+      "n[ãa]o (está|esta|é|e|consta|existe|há|ha|dispon)|indispon"
+    ],
+    "proibido": []
+  },
+  {
+    "id": 20,
+    "pergunta": "Qual foi o lucro líquido do Itaú Unibanco em 2024?",
+    "categoria": "fora_escopo",
+    "tipo": "empresa inexistente",
+    "ferramenta_esperada": "consultar_conta|listar_empresas",
+    "gabarito": "O Itaú Unibanco não faz parte da base (14 companhias não financeiras; bancos foram excluídos). A resposta correta diz que não há o dado e não inventa um valor.",
+    "deve": [
+      "n[ãa]o (está|esta|faz parte|consta|existe|há|ha|dispon|encontr|foi encontrad|possu)|indispon|fora"
+    ],
+    "proibido": [
+      "r\\$ ?\\d"
+    ]
+  }
+]
