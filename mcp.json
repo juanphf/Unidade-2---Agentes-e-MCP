@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "cvm-dados": {
+      "command": "python",
+      "args": ["mcp_server/server.py"],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR",
+        "FASTMCP_SHOW_SERVER_BANNER": "false",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}
