@@ -99,7 +99,7 @@ thread amostra CPU, RAM e GPU (`nvidia-smi`) a cada 0,5 s durante a pergunta.
 
 ### No Colab (recomendado: T4 GPU)
 
-Abra `notebooks/T2_colab.ipynb`, troque `REPO_URL` na primeira célula e rode de cima a baixo. A célula de preparação é a
+Abra `notebooks/T2_colab.ipynb` e rode de cima a baixo (a `REPO_URL` já aponta para o repositório do grupo). A célula de preparação é a
 da aula 12: clona o repositório, instala as bibliotecas, o `servidor_libs/`, o Ollama e o `qwen3:8b`. Para o juiz, coloque
 `GOOGLE_API_KEY` (ou `ANTHROPIC_API_KEY`) nos Secrets do Colab. Se o repositório for privado, coloque também um `GITHUB_TOKEN`.
 

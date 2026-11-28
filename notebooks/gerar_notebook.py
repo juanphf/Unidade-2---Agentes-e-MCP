@@ -30,7 +30,7 @@ Três sistemas no LangGraph, todos com o `qwen3:8b` no Ollama e o mesmo servidor
 | **Gerador + verificador** | Parte 2 | a resposta é um número com unidade e ano; o verificador confere contra os resultados das ferramentas e só aceita objeção com evidência |
 | **Supervisor + especialistas** | Parte 3 | duas fontes com vocabulário próprio: DFP (financeiro, 7 ferramentas) e CGVN (governança, 3 ferramentas) |
 
-**Como rodar.** Ambiente de execução → Alterar o tipo → **T4 GPU**. Troque a `REPO_URL` na primeira célula e rode de cima a baixo.
+**Como rodar.** Ambiente de execução → Alterar o tipo → **T4 GPU**. A primeira célula clona o repositório do grupo; rode de cima a baixo.
 As 60 execuções levam por volta de 1 hora. O arquivo de resultados é retomável: se o Colab cair, rode a célula de novo.
 """)
 
@@ -38,7 +38,7 @@ code(r'''
 # @title 🧰 Preparação: baixa o repositório, instala as bibliotecas, o Ollama e o modelo (só o que faltar)
 import os, shutil, subprocess, sys, time, requests
 
-REPO_URL = "https://github.com/SEU_USUARIO/t2-agentes-cvm.git"   # ← troque pela URL do repositório do grupo
+REPO_URL = "https://github.com/juanphf/Unidade-2---Agentes-e-MCP.git"
 IN_COLAB = "google.colab" in sys.modules
 PASTA = "/content/t2-agentes-cvm" if IN_COLAB else os.path.abspath("..")
 OLLAMA_URL = "http://localhost:11434"
