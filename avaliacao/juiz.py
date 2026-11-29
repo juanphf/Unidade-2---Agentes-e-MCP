@@ -120,7 +120,7 @@ async def julgar_tudo(ver: bool = True) -> Path:
         with VEREDITOS.open("a", encoding="utf-8") as f:
             f.write(json.dumps(linha, ensure_ascii=False) + "\n")
         if ver:
-            marca = {True: "✅", False: "❌", None: "⚠️"}[v["correta"]]
+            marca = {True: "certa ", False: "errada", None: "falhou"}[v["correta"]]
             print(f"  {e['sistema']:<20} {e['id']:>2}. {marca} {len(v['consultas'])} consultas · {v['justificativa'][:90]}")
     return VEREDITOS
 

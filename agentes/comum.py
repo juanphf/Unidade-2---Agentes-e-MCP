@@ -227,15 +227,15 @@ class Sistema:
 
 def mostrar(r: dict) -> None:
     """O trace de uma execução, no estilo da aula 12."""
-    print(f"👤 {r['pergunta']}\n")
+    print(f"Pergunta: {r['pergunta']}\n")
     for m in r["trace"][1:]:
         if m.get("tool_calls"):
             for c in m["tool_calls"]:
-                print(f"   🤖 pede        → {c['name']}({json.dumps(c['args'], ensure_ascii=False)})")
+                print(f"   modelo pede   → {c['name']}({json.dumps(c['args'], ensure_ascii=False)})")
         elif m["tipo"] == "tool":
-            print(f"   📡 servidor    → {m['conteudo'].replace(chr(10), ' ')[:150]}")
+            print(f"   servidor      → {m['conteudo'].replace(chr(10), ' ')[:150]}")
         elif m["nome"]:
-            print(f"   🧭 {m['nome']:<11} → {m['conteudo'].replace(chr(10), ' ')[:200]}")
-    print(f"\n💬 {r['resposta']}\n")
-    print(f"⏱ {r['chamadas_modelo']} chamadas ao modelo · {r['chamadas_ferramentas']} às ferramentas · "
-          f"{r['tokens_total']} tokens · {r['latencia_s']} s" + (f"\n⚠️ {r['erro']}" if r["erro"] else ""))
+            print(f"   {m['nome']:<13} → {m['conteudo'].replace(chr(10), ' ')[:200]}")
+    print(f"\nResposta: {r['resposta']}\n")
+    print(f"{r['chamadas_modelo']} chamadas ao modelo · {r['chamadas_ferramentas']} às ferramentas · "
+          f"{r['tokens_total']} tokens · {r['latencia_s']} s" + (f"\nErro: {r['erro']}" if r["erro"] else ""))

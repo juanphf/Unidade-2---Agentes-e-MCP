@@ -97,7 +97,7 @@ async def executar(sistemas: list[str] | None = None, ids: list[int] | None = No
     perguntas = [p for p in carregar_perguntas() if not ids or p["id"] in ids]
     todos = await montar_sistemas(await carregar_ferramentas())
     feitas = ja_feitas()
-    print(f"⏳ aquecendo o modelo (a 1ª chamada carrega o {MODEL} na GPU e não entra na medição)...")
+    print(f"Carregando o {MODEL} na GPU (esta chamada não entra na medição)...")
     await modelo(max_tokens=5).ainvoke("ok")
     for nome, sistema in todos.items():
         if sistemas and nome not in sistemas:
@@ -116,7 +116,7 @@ async def executar(sistemas: list[str] | None = None, ids: list[int] | None = No
             with EXECUCOES.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(linha, ensure_ascii=False) + "\n")
             if ver:
-                print(f"  {p['id']:>2}. traj {'✅' if linha['trajetoria_ok'] else '❌'} auto {'✅' if not falhas else '❌'} "
+                print(f"  {p['id']:>2}. traj {'ok' if linha['trajetoria_ok'] else 'X '} auto {'ok' if not falhas else 'X '} "
                       f"{r['chamadas_modelo']:>2} LLM {r['chamadas_ferramentas']:>2} tools {r['tokens_total']:>6} tok "
                       f"{r['latencia_s']:>6} s  {(r['erro'] or '; '.join(falhas))[:70]}")
     return EXECUCOES

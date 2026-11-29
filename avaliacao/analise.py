@@ -64,7 +64,7 @@ def manual(df: pd.DataFrame) -> pd.DataFrame | None:
     if not arq.exists():
         df[["sistema", "id", "categoria", "pergunta", "resposta", "juiz_correta", "juiz_justificativa"]].assign(
             manual="", observacao="").to_csv(arq, index=False, encoding="utf-8-sig")
-        print(f"📝 criado {arq.name}: preencha a coluna 'manual' (1 = correta, 0 = errada) e rode de novo")
+        print(f"Criei {arq.name}: preencha a coluna 'manual' (1 = correta, 0 = errada) e rode de novo")
         return None
     m = pd.read_csv(arq, encoding="utf-8-sig")
     m = m[pd.to_numeric(m["manual"], errors="coerce").notna()]
@@ -113,7 +113,7 @@ def main() -> None:
     cat.round(1).to_csv(RES / "acerto_por_categoria.csv", encoding="utf-8-sig")
 
     # erros por pergunta
-    marca = lambda v: "✅" if v == 1 else "❌" if v == 0 else "–"
+    marca = lambda v: "certa" if v == 1 else "errada" if v == 0 else "–"
     piv = df.pivot_table(index=["id", "categoria"], columns="sistema", values=alvo, aggfunc="first", observed=True)
     linhas = ["# Erros por pergunta", "", f"Critério: {'veredito do juiz' if tem_juiz else 'checagem automática (sem juiz ainda)'}.", "",
               "| # | categoria | " + " | ".join(ROTULO[s] for s in piv.columns) + " |", "|---|---|" + "---|" * len(piv.columns)]
@@ -167,7 +167,7 @@ def main() -> None:
     fig.suptitle("Acerto × custo, 20 perguntas por sistema")
     fig.tight_layout()
     fig.savefig(RES / "grafico_acerto_custo.png", dpi=150)
-    print(f"\n✅ análise gravada em {RES}")
+    print(f"\nAnálise gravada em {RES}")
 
 
 if __name__ == "__main__":

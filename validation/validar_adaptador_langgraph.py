@@ -49,11 +49,11 @@ async def main() -> int:
         erro = m.status == "error" or "ERRO" in txt
         ok = erro == espera_erro
         falhas += not ok
-        print(f"{'✅' if ok else '❌'} {m.name}: status={m.status} → {txt[:160]}")
+        print(f"{'ok   ' if ok else 'FALHA'} {m.name}: status={m.status} → {txt[:160]}")
     print(json.dumps({"ferramentas": len(tools), "chamadas": 3, "falhas": falhas}))
     return 1 if falhas or len(tools) != 9 else 0
 
 
 if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8")              # console do Windows (cp1252) não imprime ✅/❌
+    sys.stdout.reconfigure(encoding="utf-8")              # console do Windows (cp1252) não imprime alguns caracteres
     sys.exit(asyncio.run(main()))

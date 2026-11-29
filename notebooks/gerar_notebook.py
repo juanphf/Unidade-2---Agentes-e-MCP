@@ -18,24 +18,29 @@ def code(s):
 
 
 md("""
-# Trabalho 2 · Agentes, MCP e sistemas multiagente · dados da CVM
+# Trabalho 2: agentes, MCP e sistemas multiagente com dados da CVM
 
-**DCA0305 · UFRN · 2026.2**
+**DCA0305, UFRN, 2026.2**
 
-Três sistemas no LangGraph, todos com o `qwen3:8b` no Ollama e o mesmo servidor MCP `cvm-dados`:
+Comparamos três sistemas feitos no LangGraph. Os três usam o mesmo modelo (`qwen3:8b` no Ollama) e o mesmo servidor MCP (`cvm-dados`):
 
-| Sistema | Padrão da aula 12 | Por que neste problema |
+| Sistema | Padrão da aula 12 | Por que usamos aqui |
 |---|---|---|
-| **Agente único** | o grafo modelo ⇄ ferramentas (Parte 1) | linha de base, com as 9 ferramentas |
-| **Gerador + verificador** | Parte 2 | a resposta é um número com unidade e ano; o verificador confere contra os resultados das ferramentas e só aceita objeção com evidência |
-| **Supervisor + especialistas** | Parte 3 | duas fontes com vocabulário próprio: DFP (financeiro, 7 ferramentas) e CGVN (governança, 3 ferramentas) |
+| Agente único | modelo e ferramentas em laço (Parte 1) | É a linha de base, com as 9 ferramentas. |
+| Gerador + verificador | Parte 2 | A resposta é um número com unidade e ano. O verificador confere esse número com o que as ferramentas devolveram e só aceita uma objeção se houver evidência. |
+| Supervisor + especialistas | Parte 3 | Temos duas fontes com vocabulário próprio: a DFP (especialista financeiro, 7 ferramentas) e o CGVN (especialista em governança, 3 ferramentas). |
 
-**Como rodar.** Ambiente de execução → Alterar o tipo → **T4 GPU**. A primeira célula clona o repositório do grupo; rode de cima a baixo.
-As 60 execuções levam por volta de 1 hora. O arquivo de resultados é retomável: se o Colab cair, rode a célula de novo.
+**Antes de rodar**
+
+1. Ambiente de execução > Alterar o tipo de ambiente de execução > **T4 GPU**.
+2. Para o juiz, coloque a chave `GOOGLE_API_KEY` nos Secrets (ícone de chave na barra lateral) e ligue o acesso ao notebook. Sem a chave, o notebook roda tudo e só pula o juiz.
+3. Rode a preparação e a célula do Drive. Depois clique na seção 1 e use Ambiente de execução > Executar após.
+
+As 60 execuções levam cerca de uma hora. Se o Colab cair, rode de novo: o que já foi feito não é refeito.
 """)
 
 code(r'''
-# @title 🧰 Preparação: baixa o repositório, instala as bibliotecas, o Ollama e o modelo (só o que faltar)
+# @title Preparação: baixa o repositório e instala as bibliotecas, o Ollama e o modelo
 import os, shutil, subprocess, sys, time, requests
 
 REPO_URL = "https://github.com/juanphf/Unidade-2---Agentes-e-MCP.git"
@@ -47,85 +52,114 @@ sh = get_ipython().system
 os.environ["PATH"] = os.path.dirname(sys.executable) + os.pathsep + os.environ["PATH"]
 NOTEBOOK_LIBS = ("langgraph==1.2.20 langchain-ollama==1.1.0 langchain-mcp-adapters==0.3.2 "
                  "langchain-google-genai==4.5.3 langchain-anthropic==1.7.13 psutil")
-RESTART = ("o pip atualizou bibliotecas que esta sessão já tinha carregado. Reinicie a sessão "
-           "(Ambiente de execução → Reiniciar sessão) e rode esta célula de novo.")
+REINICIAR = ("O pip atualizou bibliotecas que já estavam carregadas. Reinicie a sessão "
+             "(Ambiente de execução > Reiniciar sessão) e rode esta célula de novo.")
 
-# 1 · O repositório (código, banco processado e perguntas) está aqui?
+# 1. Código, banco de dados e perguntas
 if IN_COLAB and not os.path.exists(os.path.join(PASTA, "mcp_server")):
     url = REPO_URL
-    try:                                                      # repositório privado: token nos Secrets do Colab
+    try:                                                      # só para repositório privado
         from google.colab import userdata
         url = REPO_URL.replace("https://", "https://" + userdata.get("GITHUB_TOKEN") + "@")
     except Exception:
         pass
     sh(f"git clone -q {url} {PASTA}")
+elif IN_COLAB:
+    sh(f"git -C {PASTA} pull -q")                             # traz as correções mais recentes
 os.chdir(PASTA)
 sys.path.insert(0, PASTA)
-print(f"✅ repositório em {PASTA}")
+print(f"Repositório em {PASTA}")
 
-# 2 · As bibliotecas do notebook (LangGraph, adaptador MCP, clientes do juiz)
+# 2. Bibliotecas dos agentes e do juiz
 try:
     import langgraph, langchain_mcp_adapters, langchain_ollama, psutil
-    print("✅ LangGraph já instalado")
+    print("LangGraph já estava instalado")
 except ImportError:
-    print("⏳ instalando LangGraph, o adaptador MCP e os clientes do juiz (cerca de 2 minutos)...")
+    print("Instalando LangGraph, o adaptador MCP e os clientes do juiz (uns 2 minutos)...")
     sh(f"pip -q install --disable-pip-version-check {NOTEBOOK_LIBS}")
 try:
     from langgraph.graph import StateGraph
     from langchain_mcp_adapters.client import MultiServerMCPClient
 except ImportError as e:
-    raise RuntimeError(RESTART) from e
+    raise RuntimeError(REINICIAR) from e
 
-# 3 · O servidor tem as bibliotecas dele, numa pasta separada (mcp 2.x), como na aula 12
+# 3. Bibliotecas do servidor, numa pasta separada (mcp 2.x), como na aula 12
 if os.path.exists("servidor_libs/fastmcp"):
-    print("✅ bibliotecas do servidor já estão em servidor_libs/")
+    print("Bibliotecas do servidor já estavam em servidor_libs/")
 else:
-    print("⏳ instalando o FastMCP 4.1.4 só para o servidor, em servidor_libs/ ...")
+    print("Instalando o FastMCP 4.1.4 em servidor_libs/...")
     sh("pip -q install --disable-pip-version-check --target servidor_libs fastmcp==4.1.4 > /dev/null 2>&1")
     if not os.path.exists("servidor_libs/fastmcp"):
-        raise RuntimeError("a instalação do FastMCP falhou. Rode a célula de novo.")
-    print("✅ bibliotecas do servidor instaladas")
+        raise RuntimeError("A instalação do FastMCP falhou. Rode a célula de novo.")
+    print("Bibliotecas do servidor instaladas")
 
 
-def server_is_up() -> bool:
+def ollama_no_ar() -> bool:
     try:
         return requests.get(f"{OLLAMA_URL}/api/version", timeout=2).ok
     except requests.RequestException:
         return False
 
 
-# 4 · Ollama instalado e de pé
+# 4. Ollama
 if not shutil.which("ollama"):
     if not IN_COLAB:
         raise RuntimeError("Ollama não encontrado. Instale em https://ollama.com/download")
-    print("⏳ instalando o Ollama (cerca de 1 minuto)...")
+    print("Instalando o Ollama (cerca de 1 minuto)...")
     sh("apt-get install -y -qq zstd > /dev/null 2>&1 || "
        "(apt-get update -qq > /dev/null 2>&1 && apt-get install -y -qq zstd > /dev/null 2>&1)")
     sh("curl -fsSL https://ollama.com/install.sh | sh 2>&1 | tail -n 2")
-if not server_is_up():
+if not ollama_no_ar():
     subprocess.Popen(["ollama", "serve"], stdout=open("ollama.log", "w"), stderr=subprocess.STDOUT,
                      start_new_session=True)
     for _ in range(30):
-        if server_is_up():
+        if ollama_no_ar():
             break
         time.sleep(1)
-    if not server_is_up():
-        raise RuntimeError("o servidor do Ollama não respondeu. Veja ollama.log")
-print("✅ servidor do Ollama de pé")
+    if not ollama_no_ar():
+        raise RuntimeError("O Ollama não respondeu. Veja o arquivo ollama.log")
+print("Ollama no ar")
 
-# 5 · O modelo
-installed = [m["name"] for m in requests.get(f"{OLLAMA_URL}/api/tags").json()["models"]]
-if MODEL not in installed:
-    print(f"⏳ baixando {MODEL} (~5 GB)...")
+# 5. Modelo
+instalados = [m["name"] for m in requests.get(f"{OLLAMA_URL}/api/tags").json()["models"]]
+if MODEL not in instalados:
+    print(f"Baixando o {MODEL} (cerca de 5 GB)...")
     sh(f"ollama pull {MODEL}")
 versao = requests.get(f"{OLLAMA_URL}/api/version").json()["version"]
-print(f"\n🚀 pronto · Ollama {versao} · {MODEL} · {'Colab' if IN_COLAB else 'máquina local'}")
+print(f"\nTudo pronto: Ollama {versao}, {MODEL}, {'Colab' if IN_COLAB else 'máquina local'}")
+''')
+
+code(r'''
+# @title Resultados no Google Drive (opcional, mas recomendado)
+# Cada execução é gravada no Drive na hora. Se o Colab cair, nada se perde.
+# O Colab pede autorização uma vez. Se a sua conta não permitir, a célula avisa e o resto segue normalmente.
+SALVAR_NO_DRIVE = True
+
+if IN_COLAB and SALVAR_NO_DRIVE:
+    try:
+        from google.colab import drive
+        drive.mount("/content/drive")
+        NO_DRIVE = "/content/drive/MyDrive/T2-agentes-cvm/resultados"
+        os.makedirs(NO_DRIVE, exist_ok=True)
+        local = os.path.join(PASTA, "resultados")
+        if not os.path.islink(local):
+            if os.path.isdir(local):                          # o que já foi gravado nesta sessão vai junto
+                for nome in os.listdir(local):
+                    if not os.path.exists(os.path.join(NO_DRIVE, nome)):
+                        shutil.move(os.path.join(local, nome), NO_DRIVE)
+                shutil.rmtree(local)
+            os.symlink(NO_DRIVE, local)
+        feitas = os.path.join(NO_DRIVE, "execucoes.jsonl")
+        n = sum(1 for _ in open(feitas, encoding="utf-8")) if os.path.exists(feitas) else 0
+        print(f"Os resultados vão para Meu Drive/T2-agentes-cvm/resultados. Já há {n} execuções gravadas lá.")
+    except Exception as e:
+        print(f"Não consegui usar o Drive ({type(e).__name__}). Os resultados ficam no Colab e são baixados pelo navegador.")
 ''')
 
 md("""
-## 1 · Validação sem LLM
+## 1. Validação sem LLM
 
-Os testes das ferramentas e dos três grafos (com um modelo falso no lugar do qwen3) e o adaptador do LangGraph falando com o servidor, como na aula 12.
+Testes das ferramentas e dos três grafos (com um modelo falso no lugar do qwen3) e o adaptador do LangGraph conversando com o servidor, como na aula 12. O esperado é `48 passed` e `"falhas": 0`.
 """)
 code(r'''
 sh("python -m pytest -q")
@@ -133,14 +167,16 @@ sh("python validation/validar_adaptador_langgraph.py")
 ''')
 
 md("""
-## 2 · Os três sistemas, uma pergunta cada
+## 2. Uma pergunta em cada sistema
 
-Todos expõem a mesma interface: `await sistema.answer(pergunta)` devolve a resposta, a trajetória, as chamadas ao modelo e às ferramentas, os tokens, a latência e o uso de CPU, RAM e GPU.
+Os três têm a mesma interface: `await sistema.answer(pergunta)`. A resposta vem junto com a trajetória, as chamadas ao modelo e às ferramentas, os tokens, o tempo e o uso de CPU, RAM e GPU.
+
+A primeira pergunta demora mais porque carrega o modelo na GPU. A resposta certa é 35,48%.
 """)
 code(r'''
 from agentes import montar_sistemas, mostrar
 SISTEMAS = await montar_sistemas()
-r = await SISTEMAS["agente_unico"].answer("Qual foi a margem líquida da Suzano em 2023?")   # a 1ª chamada carrega o modelo
+r = await SISTEMAS["agente_unico"].answer("Qual foi a margem líquida da Suzano em 2023?")
 mostrar(r)
 ''')
 code(r'''
@@ -154,40 +190,57 @@ mostrar(r)
 ''')
 
 md("""
-## 3 · As 60 execuções
+## 3. As 60 execuções
 
-20 perguntas (`avaliacao/perguntas.json`, com categoria, ferramenta esperada e gabarito calculado dos dados) × 3 sistemas.
-Grava `resultados/execucoes.jsonl` linha a linha; se a sessão cair, rode de novo e ele continua de onde parou.
+São 20 perguntas (`avaliacao/perguntas.json`) para cada um dos três sistemas. Cada execução é gravada em `resultados/execucoes.jsonl` assim que termina.
+
+Ao fim de cada sistema, o navegador baixa uma cópia do arquivo. Na primeira vez, o Chrome pode perguntar se o site pode baixar vários arquivos: clique em Permitir. A cópia mais recente na pasta Downloads é a mais completa.
 """)
 code(r'''
 from avaliacao.executar import executar
-await executar()
+
+for nome in ["agente_unico", "gerador_verificador", "supervisor"]:
+    await executar(sistemas=[nome])
+    if IN_COLAB:
+        try:
+            from google.colab import files
+            files.download("resultados/execucoes.jsonl")
+        except Exception as e:
+            print(f"Não consegui baixar a cópia ({type(e).__name__}); o arquivo continua em resultados/.")
 ''')
 
 md("""
-## 4 · O juiz
+## 4. O juiz
 
-Modelo de fronteira com acesso **somente leitura** ao mesmo servidor MCP: recebe pergunta, gabarito e resposta, pode consultar o servidor e registra veredito, justificativa e consultas em `resultados/vereditos.jsonl`.
+Um modelo de fronteira julga cada resposta. Ele recebe a pergunta, o gabarito e a resposta, e pode consultar o mesmo servidor MCP, só para leitura. O veredito, a justificativa e as consultas ficam em `resultados/vereditos.jsonl`.
 
-Coloque a chave nos **Secrets** do Colab (ícone de chave na barra lateral): `GOOGLE_API_KEY` (Gemini, padrão) ou `ANTHROPIC_API_KEY` (Claude, com `JUIZ_PROVEDOR = "anthropic"`).
+A chave vai nos Secrets: `GOOGLE_API_KEY` para o Gemini (padrão) ou `ANTHROPIC_API_KEY` para o Claude (troque `JUIZ_PROVEDOR` para `"anthropic"`). Sem chave, esta célula avisa e não faz nada; dá para rodar o juiz depois.
 """)
 code(r'''
-from google.colab import userdata
-JUIZ_PROVEDOR = "google"                 # ou "anthropic"
-os.environ["JUIZ_PROVEDOR"] = JUIZ_PROVEDOR
-# os.environ["JUIZ_MODELO"] = "gemini-2.5-pro"   # opcional: outro modelo do provedor
-chave = {"google": "GOOGLE_API_KEY", "anthropic": "ANTHROPIC_API_KEY"}[JUIZ_PROVEDOR]
-os.environ[chave] = userdata.get(chave)
+JUIZ_PROVEDOR = "google"                    # ou "anthropic"
+# os.environ["JUIZ_MODELO"] = "gemini-2.5-pro"   # se quiser outro modelo do mesmo provedor
 
-from avaliacao.juiz import julgar_tudo
-await julgar_tudo()
+chave = {"google": "GOOGLE_API_KEY", "anthropic": "ANTHROPIC_API_KEY"}[JUIZ_PROVEDOR]
+try:
+    from google.colab import userdata
+    os.environ[chave] = userdata.get(chave)
+except Exception:
+    pass
+
+if os.environ.get(chave):
+    os.environ["JUIZ_PROVEDOR"] = JUIZ_PROVEDOR
+    from avaliacao.juiz import julgar_tudo
+    await julgar_tudo()
+else:
+    print(f"Sem {chave} nos Secrets. Pulei o juiz; a análise abaixo usa só a checagem automática.")
 ''')
 
 md("""
-## 5 · Análise
+## 5. Análise
 
-Tabela comparativa, acerto por categoria, erros por pergunta, concordância do juiz e o gráfico acerto × custo.
-Na primeira vez, cria `resultados/verificacao_manual.csv`: o grupo preenche a coluna `manual` (1 = correta, 0 = errada) e roda esta célula de novo para obter a concordância juiz × verificação manual.
+Gera a tabela comparativa, o acerto por categoria, os erros por pergunta, a concordância do juiz e o gráfico de acerto por custo.
+
+Na primeira vez, também cria `resultados/verificacao_manual.csv`. Preencha a coluna `manual` com 1 (correta) ou 0 (errada) e rode esta célula de novo para ver a concordância entre o juiz e a verificação manual.
 """)
 code(r'''
 import pandas as pd
@@ -200,9 +253,9 @@ display(Markdown(open("resultados/erros_por_pergunta.md", encoding="utf-8").read
 ''')
 
 md("""
-## 6 · Levar os resultados para o repositório
+## 6. Baixar tudo
 
-Baixe o zip e copie a pasta `resultados/` para o repositório.
+Baixa a pasta `resultados/` inteira num zip, para colocar no repositório. Se você usou o Drive, os arquivos já estão lá também.
 """)
 code(r'''
 sh("zip -qr resultados.zip resultados")
