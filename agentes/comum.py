@@ -37,6 +37,23 @@ SERVIDOR = {"cvm": {"transport": "stdio", "command": sys.executable,
                     "env": {"FASTMCP_LOG_LEVEL": "ERROR", "FASTMCP_SHOW_SERVER_BANNER": "false",
                             "PYTHONIOENCODING": "utf-8"}}}
 
+
+def _stderr_do_servidor_em_arquivo() -> None:
+    """No Colab (ipykernel recente), o sys.stderr do notebook não tem fileno(), e o stdio_client do MCP,
+    que entrega esse stderr ao subprocesso do servidor, falha com UnsupportedOperation: fileno.
+    Nesse caso, o stderr do servidor vai para servidor_mcp.log."""
+    try:
+        sys.stderr.fileno()
+        return
+    except Exception:
+        pass
+    import mcp.client.stdio as stdio
+    log = open(RAIZ / "servidor_mcp.log", "a", encoding="utf-8")
+    stdio.stdio_client.__wrapped__.__defaults__ = (log,)      # o adaptador chama stdio_client(params) sem errlog
+
+
+_stderr_do_servidor_em_arquivo()
+
 SYSTEM = """You are a financial analysis assistant for Brazilian listed companies. Always answer in Brazilian Portuguese.
 The tools query a read-only database with the consolidated financial statements (DFP, fiscal years 2020-2025)
 and the Brazilian Corporate Governance Code report (CGVN) of 11 non-financial companies.
