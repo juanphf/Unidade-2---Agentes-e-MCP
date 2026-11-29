@@ -21,8 +21,7 @@ EMPRESAS = [
     ("16.404.287/0001-55", "Suzano", ["SUZB3"], "Papel e Celulose"),
     ("89.637.490/0001-45", "Klabin", ["KLBN11", "KLBN4"], "Papel e Celulose"),
 ]
-# Braskem (Petroquímica), WEG (Bens de Capital) e Embraer (Aeroespacial) saíram: ficariam sozinhas no setor,
-# e todo setor da base precisa de ao menos duas empresas para os filtros e comparações por setor fazerem sentido.
+# Todo setor da base tem ao menos duas empresas, para os filtros e comparações por setor fazerem sentido.
 
 # Contas fixas (ST_CONTA_FIXA = S) das demonstrações consolidadas.
 # metrica -> (demonstração, código CVM, descrição amigável)

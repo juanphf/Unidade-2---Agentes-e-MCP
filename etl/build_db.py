@@ -96,7 +96,7 @@ def carregar_cgvn(raw: Path) -> pd.DataFrame:
     g = g[g.ano_exercicio.isin(ANOS)]
     g = g.drop_duplicates(["CNPJ_Companhia", "ano_exercicio", "ID_Item"], keep="last")
     g["Explicacao"] = g.Explicacao.fillna("").str.strip()
-    # alguns informes chegam sem resposta na fonte (ex.: WEG, exercício 2025, antes de sair da base)
+    # alguns informes chegam sem resposta na fonte; ficam como 'Não informado'
     g["Pratica_Adotada"] = g.Pratica_Adotada.fillna("Não informado").str.strip()
     return g.rename(columns={
         "CNPJ_Companhia": "cnpj", "ID_Documento": "id_documento", "Versao": "versao",

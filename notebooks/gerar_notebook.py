@@ -223,7 +223,7 @@ A chave vai nos Secrets: `GOOGLE_API_KEY` para o Gemini (padrão) ou `ANTHROPIC_
 """)
 code(r'''
 JUIZ_PROVEDOR = "google"                    # ou "anthropic"
-# os.environ["JUIZ_MODELO"] = "gemini-2.5-pro"   # se quiser outro modelo do mesmo provedor
+# os.environ["JUIZ_MODELO"] = "gemini-3.1-flash-lite"   # se quiser outro modelo do mesmo provedor
 
 chave = {"google": "GOOGLE_API_KEY", "anthropic": "ANTHROPIC_API_KEY"}[JUIZ_PROVEDOR]
 try:

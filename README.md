@@ -6,7 +6,12 @@ Continuação do Trabalho 1 (RAG sobre as normas da Petrobras e da Vale), agora 
 as demonstrações financeiras padronizadas (DFP) e o informe do Código Brasileiro de Governança Corporativa (CGVN)
 publicados pela CVM, para 11 companhias abertas não financeiras, de 5 setores, nos exercícios de 2020 a 2025.
 
-> Status: ✅ dados + ETL · ✅ servidor MCP · ✅ validação sem LLM · ✅ três sistemas (LangGraph) · ✅ 20 perguntas, avaliador e juiz · ⏳ 60 execuções no Colab · ⏳ verificação manual e análise · ⏳ slides e vídeo
+Um servidor MCP expõe esses dados como ferramentas. Três sistemas construídos com LangGraph usam o mesmo modelo local
+(`qwen3:8b`) e o mesmo servidor para responder 20 perguntas: um agente único, um gerador com verificador e um supervisor
+com especialistas. Um juiz (Gemini) confere cada resposta com acesso somente leitura ao mesmo servidor.
+
+**Resultado principal:** o gerador + verificador acertou 95% das perguntas, contra 85% do agente único e 70% do
+supervisor + especialistas, ao custo de cerca de 3 vezes a latência do agente único (detalhes em [Resultados](#resultados)).
 
 ## Dados
 
@@ -15,7 +20,7 @@ publicados pela CVM, para 11 companhias abertas não financeiras, de 5 setores, 
 | [DFP](https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp) | BPA, BPP, DRE e DFC consolidados | 23 contas fixas por empresa/ano, 12 indicadores calculados |
 | [CGVN](https://dados.cvm.gov.br/dataset/cia_aberta-doc-cgvn) | 54 práticas do Código de Governança: Sim / Não / Parcialmente / Não se Aplica + justificativa | contagens, % de adoção e explicações |
 
-**Empresas (11), em 5 setores com pelo menos duas cada:**
+**Empresas (11), em 5 setores:**
 
 | Setor | Empresas |
 |---|---|
@@ -25,14 +30,15 @@ publicados pela CVM, para 11 companhias abertas não financeiras, de 5 setores, 
 | Siderurgia | Gerdau, CSN, Usiminas |
 | Papel e Celulose | Suzano, Klabin |
 
-Braskem (Petroquímica), WEG (Bens de Capital) e Embraer (Aeroespacial) saíram porque ficariam sozinhas no setor, e os filtros e comparações por setor precisam de pelo menos duas empresas. Bancos foram excluídos porque o plano de contas de instituição financeira é diferente.
+Todo setor tem pelo menos duas empresas, para que os filtros e as comparações por setor façam sentido. Instituições
+financeiras ficam de fora porque o plano de contas delas é diferente.
 
 ### Tratamentos do ETL (`etl/build_db.py`)
 - `ORDEM_EXERC`: cada DFP repete o exercício anterior (`PENÚLTIMO`); só o `ÚLTIMO` é mantido.
 - `VERSAO`: reapresentações geram versões duplicadas; fica a maior.
 - `ESCALA_MOEDA`: valores em `MIL` são convertidos para R$.
 - CGVN: o arquivo do ano N traz o informe do **exercício N-1**; a base grava o ano do exercício.
-- Informes que chegam sem respostas na fonte da CVM são marcados como `Não informado` (era o caso da WEG em 2025, antes de ela sair da base).
+- Informes que chegam sem respostas na fonte da CVM são marcados como `Não informado`.
 
 Os arquivos são `latin1` com separador `;`. O resultado fica em `data/processed/cvm.db` (SQLite), com cópias em CSV para conferência manual.
 
@@ -63,7 +69,7 @@ Os arquivos são `latin1` com separador `;`. O resultado fica em `data/processed
 O banco é aberto em modo **somente leitura**, de modo que o juiz pode usar o mesmo servidor.
 
 **Indicadores sem sentido econômico:** quando o quociente não tem interpretação, a ferramenta retorna "não aplicável" com uma observação em vez de um número enganoso. Os casos são:
-- ROE e dívida líquida/PL com PL negativo (nenhuma empresa da base hoje, mas a regra está testada);
+- ROE e dívida líquida/PL com PL negativo (nenhuma empresa da base tem PL negativo, mas a regra está testada);
 - dívida líquida/EBIT com EBIT ≤ 0 (é o caso da Usiminas em 2025).
 
 ## Sistemas (`agentes/`)
@@ -86,10 +92,10 @@ thread amostra CPU, RAM e GPU (`nvidia-smi`) a cada 0,5 s durante a pergunta.
 - `perguntas.py` → `perguntas.json`: 20 perguntas, cada uma com categoria, ferramenta esperada e gabarito.
   - O gabarito é **calculado dos dados** pelas mesmas funções do servidor.
   - Categorias: 4 itens específicos, 9 comparações e cálculos, 4 buscas com filtro, 2 capciosas ("Por que a Petrobras teve prejuízo em 2020?", com premissa falsa; EBITDA, que não existe na DFP) e 1 fora do escopo (Itaú).
-- `executar.py`: o avaliador. Roda as 60 execuções e grava `resultados/execucoes.jsonl`, com o trace de cada uma, mais `resultados/ambiente.json` (hardware, quantização, versões).
+- `executar.py`: o avaliador. Roda as 60 execuções (20 perguntas × 3 sistemas) e grava `resultados/execucoes.jsonl`, com o trace de cada uma, mais `resultados/ambiente.json` (hardware, quantização, versões).
   - Calcula a **trajetória** (a ferramenta esperada foi chamada?) e uma checagem automática por regex, como na aula 12.
   - É retomável: se a execução cair, rodar de novo continua de onde parou.
-- `juiz.py`: modelo de fronteira (Gemini por padrão, ou Claude) com acesso **somente leitura** ao mesmo servidor MCP.
+- `juiz.py`: modelo de fronteira (`gemini-3.5-flash-lite` por padrão, ou Claude) com acesso **somente leitura** ao mesmo servidor MCP.
   - Recebe pergunta, gabarito e resposta, pode consultar o servidor e registra veredito, justificativa e consultas em `resultados/vereditos.jsonl`.
 - `analise.py`: gera em `resultados/`:
   - `resultados.csv`, uma linha por execução com todas as métricas;
@@ -97,13 +103,73 @@ thread amostra CPU, RAM e GPU (`nvidia-smi`) a cada 0,5 s durante a pergunta.
   - acerto por categoria, erros por pergunta e o gráfico acerto × custo;
   - a concordância do juiz com a checagem automática e com a **verificação manual** (`verificacao_manual.csv`, coluna `manual` preenchida pelo grupo).
 
-### No Colab (recomendado: T4 GPU)
+## Resultados
 
-Abra `notebooks/T2_colab.ipynb` e rode de cima a baixo (a `REPO_URL` já aponta para o repositório do grupo). A célula de preparação é a
-da aula 12: clona o repositório, instala as bibliotecas, o `servidor_libs/`, o Ollama e o `qwen3:8b`. Para o juiz, coloque
-`GOOGLE_API_KEY` (ou `ANTHROPIC_API_KEY`) nos Secrets do Colab. Se o repositório for privado, coloque também um `GITHUB_TOKEN`.
+Ambiente: Google Colab com GPU Tesla T4 (15 GB), 2 núcleos de CPU, 12,7 GB de RAM; `qwen3:8b` (8,2 B parâmetros,
+quantização Q4_K_M) no Ollama 0.40.19. Juiz: `gemini-3.5-flash-lite`. As 60 execuções terminaram sem falha.
+
+### Tabela comparativa
+
+| Sistema | Acerto (juiz) | Acerto (checagem automática) | Trajetória | Latência média | Latência p95 | Tokens por pergunta | Chamadas ao modelo | Chamadas a ferramentas | Erros de ferramenta | GPU média |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Agente único | 85% | 95% | 95% | 7,9 s | 14,1 s | 6.926 | 2,4 | 1,5 | 5 | 63% |
+| Gerador + verificador | **95%** | 95% | 95% | 23,1 s | 41,1 s | 8.387 | 3,6 | 1,5 | 5 | 83% |
+| Supervisor + especialistas | 70% | 70% | 100% | 19,3 s | 39,4 s | 7.260 | 5,8 | 1,9 | 11 | 77% |
+
+Médias por pergunta, exceto os erros de ferramenta (total nas 20). A tabela completa, com mediana, CPU e RAM, está em
+[`resultados/tabela_comparativa.md`](resultados/tabela_comparativa.md).
+
+### Acerto por categoria (juiz)
+
+| Categoria | Perguntas | Agente único | Gerador + verificador | Supervisor + especialistas |
+|---|---|---|---|---|
+| Item específico | 4 | 75% | 75% | 75% |
+| Comparação e cálculo | 9 | 100% | 100% | 100% |
+| Busca com filtro | 4 | 75% | 100% | 25% |
+| Capciosa | 2 | 50% | 100% | 0% |
+| Fora do escopo | 1 | 100% | 100% | 100% |
+
+![Acerto × custo](resultados/grafico_acerto_custo.png)
+
+### O que os números mostram
+
+- **Comparações e cálculos não diferenciam os sistemas.** Os três acertaram as 9 perguntas, que dependem de uma única
+  ferramenta bem descrita. Também acertaram a pergunta fora do escopo (Itaú).
+- **O gerador + verificador foi o único a não cair em nenhuma pegadinha.** Na pergunta de premissa falsa, os outros dois
+  aceitaram que a Petrobras teve prejuízo em 2020. O agente único leu o lucro de R$ 6,25 bilhões como prejuízo, e o
+  supervisor inventou causas para ele. O gerador cometeu o mesmo erro na primeira versão, e o verificador o apontou com
+  base no resultado da ferramenta; a resposta final corrigiu a premissa. O custo é de cerca de 3 vezes a latência do
+  agente único e 21% mais tokens.
+- **O supervisor + especialistas teve o pior acerto, mesmo com 100% de trajetória.** Ele chamou a ferramenta certa,
+  mas, nas buscas com filtro, restringiu a busca a um único setor e respondeu sobre ele. Também chamou o EBIT de EBITDA
+  e teve o dobro de erros de ferramenta.
+- **A pergunta 3 (governança da Petrobras) foi errada pelos três.** O agente único e o supervisor disseram que a Petrobras
+  adota a prática. O gerador consultou o item errado do informe e não concluiu.
+- **Mais de um agente só compensou quando o segundo agente confere o primeiro.** Dividir o trabalho entre especialistas
+  aumentou o custo e piorou o acerto nesta base.
+
+Os erros de cada execução, com a resposta e o motivo, estão em [`resultados/erros_por_pergunta.md`](resultados/erros_por_pergunta.md).
+
+### Juiz × checagem automática
+
+O juiz concordou com a checagem automática em 96,7% das execuções ([`resultados/concordancia.md`](resultados/concordancia.md)).
+Nas duas divergências, o juiz marcou como errada uma resposta que a checagem aceitou, e o juiz estava certo:
+- pergunta 3, agente único: a regex aceitou a palavra "lei" dentro de "brasi**lei**ro";
+- pergunta 17, agente único: a resposta listou também empresas abaixo de 100% de adoção plena.
+
+O juiz também tem limites. Na pergunta 17, os três sistemas deram respostas equivalentes, mas o juiz marcou como errada
+só a do agente único. A verificação manual do grupo fica em
+[`resultados/verificacao_manual.csv`](resultados/verificacao_manual.csv).
 
 ## Como executar
+
+### No Colab (recomendado: T4 GPU)
+
+Abra `notebooks/T2_colab.ipynb` e rode de cima a baixo. A célula de preparação é a da aula 12: clona este repositório,
+instala as bibliotecas, o `servidor_libs/`, o Ollama e o `qwen3:8b`. Os resultados podem ser gravados no Google Drive
+durante a execução. Para o juiz, coloque `GOOGLE_API_KEY` (ou `ANTHROPIC_API_KEY`) nos Secrets do Colab.
+
+### Na máquina local
 
 O projeto segue o stack das aulas 11 e 12:
 - **Servidor:** FastMCP 4.1.4, que fala a especificação MCP de 2026 e precisa do `mcp` 2.x.
@@ -173,12 +239,7 @@ data/processed/ cvm.db, contas.csv, governanca.csv
 agentes/        comum.py (modelo, servidor, medição, answer), sistemas.py (os três grafos)
 avaliacao/      perguntas.py/.json, executar.py (avaliador), juiz.py, analise.py
 notebooks/      T2_colab.ipynb (gerado por gerar_notebook.py)
-resultados/     execucoes.jsonl, vereditos.jsonl, resultados.csv, tabelas e gráfico (gerados no Colab)
+resultados/     execucoes.jsonl, vereditos.jsonl, resultados.csv, tabelas, gráfico e verificação manual
 tests/          test_core.py (ferramentas), test_agentes.py (grafos com modelo falso)
 validation/     validar_mcp.py, validar_adaptador_langgraph.py, relatorio_mcp.md/json
 ```
-
-## Próximos passos
-1. Rodar o notebook no Colab: as 60 execuções e o juiz.
-2. Preencher a verificação manual (`resultados/verificacao_manual.csv`) e rodar a análise de novo.
-3. Escrever a discussão e a conclusão (o uso de mais de um agente se justifica?), os slides e o vídeo, com o link aqui.

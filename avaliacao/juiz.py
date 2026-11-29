@@ -8,7 +8,7 @@ Somente leitura: o servidor só tem ferramentas de consulta e abre o banco com `
 que uma escrita é recusada).
 
 Provedor (variáveis de ambiente):
-    JUIZ_PROVEDOR=google     + GOOGLE_API_KEY     (padrão; modelo em JUIZ_MODELO, padrão gemini-2.5-flash)
+    JUIZ_PROVEDOR=google     + GOOGLE_API_KEY     (padrão; modelo em JUIZ_MODELO, padrão gemini-3.5-flash-lite)
     JUIZ_PROVEDOR=anthropic  + ANTHROPIC_API_KEY  (modelo padrão claude-sonnet-5-5)
 
     python avaliacao/juiz.py
@@ -31,7 +31,7 @@ from agentes.comum import Medidor, agente, carregar_ferramentas, texto  # noqa: 
 
 EXECUCOES = RAIZ / "resultados" / "execucoes.jsonl"
 VEREDITOS = RAIZ / "resultados" / "vereditos.jsonl"
-MODELOS_PADRAO = {"google": "gemini-2.5-flash", "anthropic": "claude-sonnet-5-5"}
+MODELOS_PADRAO = {"google": "gemini-3.5-flash-lite", "anthropic": "claude-sonnet-5-5"}
 
 JUIZ = """You grade the answers of financial assistants about Brazilian listed companies in an experiment.
 You get the QUESTION, a REFERENCE computed from the database, and the system's ANSWER.
