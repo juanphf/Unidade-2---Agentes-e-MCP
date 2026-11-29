@@ -101,14 +101,19 @@ def ollama_no_ar() -> bool:
         return False
 
 
-# 4. Ollama
-if not shutil.which("ollama"):
+# 4. Ollama (o llama-server é a parte que roda o modelo; se faltar, a instalação ficou incompleta)
+import glob
+ollama_completo = shutil.which("ollama") and (not IN_COLAB or glob.glob("/usr/local/lib/ollama/**/llama-server", recursive=True))
+if not ollama_completo:
     if not IN_COLAB:
         raise RuntimeError("Ollama não encontrado. Instale em https://ollama.com/download")
     print("Instalando o Ollama (cerca de 1 minuto)...")
+    sh("pkill -f 'ollama serve' || true")
     sh("apt-get install -y -qq zstd > /dev/null 2>&1 || "
        "(apt-get update -qq > /dev/null 2>&1 && apt-get install -y -qq zstd > /dev/null 2>&1)")
-    sh("curl -fsSL https://ollama.com/install.sh | sh 2>&1 | tail -n 2")
+    sh("curl -fsSL https://ollama.com/install.sh | sh 2>&1 | grep -v '^#' | tail -n 8")
+    if not glob.glob("/usr/local/lib/ollama/**/llama-server", recursive=True):
+        raise RuntimeError("A instalação do Ollama ficou incompleta (sem llama-server). Rode a célula de novo.")
 if not ollama_no_ar():
     subprocess.Popen(["ollama", "serve"], stdout=open("ollama.log", "w"), stderr=subprocess.STDOUT,
                      start_new_session=True)
