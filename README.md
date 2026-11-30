@@ -150,16 +150,28 @@ Médias por pergunta, exceto os erros de ferramenta (total nas 20). A tabela com
 
 Os erros de cada execução, com a resposta e o motivo, estão em [`resultados/erros_por_pergunta.md`](resultados/erros_por_pergunta.md).
 
-### Juiz × checagem automática
+### Juiz × checagem automática × verificação manual
 
-O juiz concordou com a checagem automática em 96,7% das execuções ([`resultados/concordancia.md`](resultados/concordancia.md)).
-Nas duas divergências, o juiz marcou como errada uma resposta que a checagem aceitou, e o juiz estava certo:
-- pergunta 3, agente único: a regex aceitou a palavra "lei" dentro de "brasi**lei**ro";
-- pergunta 17, agente único: a resposta listou também empresas abaixo de 100% de adoção plena.
+As 60 respostas também foram conferidas à mão contra o gabarito e o banco
+([`resultados/verificacao_manual.csv`](resultados/verificacao_manual.csv), com o motivo de cada erro).
+O juiz concordou com a checagem automática em 96,7% das execuções e com a verificação manual também em 96,7%
+([`resultados/concordancia.md`](resultados/concordancia.md)).
 
-O juiz também tem limites. Na pergunta 17, os três sistemas deram respostas equivalentes, mas o juiz marcou como errada
-só a do agente único. A verificação manual do grupo fica em
-[`resultados/verificacao_manual.csv`](resultados/verificacao_manual.csv).
+| Sistema | Acerto (juiz) | Acerto (manual) |
+|---|---|---|
+| Agente único | 85% | 85% |
+| Gerador + verificador | 95% | 90% |
+| Supervisor + especialistas | 70% | 65% |
+
+- **Juiz × checagem automática:** nas duas divergências, o juiz marcou como errada uma resposta que a checagem aceitou,
+  e o juiz estava certo.
+  - Pergunta 3, agente único: a regex aceitou a palavra "lei" dentro de "brasi**lei**ro".
+  - Pergunta 17, agente único: a resposta listou também empresas abaixo de 100% de adoção plena.
+- **Juiz × verificação manual:** as duas divergências são da pergunta 17. Os três sistemas deram a mesma resposta,
+  incluindo Petrobras (96%), Ultrapar (92%) e Suzano (90,2%) entre as que adotam todas as práticas. O juiz marcou
+  como errada só a do agente único; na verificação manual, as três estão erradas.
+
+A ordem dos sistemas é a mesma nos dois critérios.
 
 ## Como executar
 

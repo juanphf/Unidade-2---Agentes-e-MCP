@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>T2 · Agentes, MCP e multiagente sobre dados da CVM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=block" rel="stylesheet">
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --paper: #f6f4ee;
+    --ink: #1b1b1a;
+    --ink-2: #55534e;
+    --muted: #8d8a83;
+    --line: #dcd9cf;
+    --soft: #ebe8df;
+    --s1: #2a78d6;   /* agente único */
+    --s2: #eb6834;   /* gerador + verificador */
+    --s3: #1baf7a;   /* supervisor */
+    --bad: #d03b3b;
+    --serif: "Source Serif 4", Georgia, serif;
+    --sans: "IBM Plex Sans", "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--paper); }
+  body { font-family: var(--sans); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .slide { width: 1280px; height: 720px; padding: 64px 88px 56px; position: relative; overflow: hidden;
+           page-break-after: always; break-after: page; display: flex; flex-direction: column; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .pe { position: absolute; left: 88px; right: 88px; bottom: 28px; display: flex; justify-content: space-between;
+        font-size: 13px; color: var(--muted); letter-spacing: .02em; }
+  .tag { font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+  h1 { font-family: var(--serif); font-weight: 600; font-size: 52px; line-height: 1.08; letter-spacing: -.01em; }
+  h2 { font-family: var(--serif); font-weight: 600; font-size: 40px; line-height: 1.12; letter-spacing: -.005em; max-width: 1104px; }
+  .sub { font-size: 22px; color: var(--ink-2); margin-top: 16px; line-height: 1.4; max-width: 900px; }
+  .mono { font-family: var(--mono); }
+  .grow { flex: 1; }
+  .row { display: flex; gap: 48px; }
+  .k1 { color: var(--s1); } .k2 { color: var(--s2); } .k3 { color: #128a5f; }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 10px; vertical-align: 1px; }
+
+  /* capa */
+  .capa { justify-content: flex-end; padding-bottom: 96px; }
+  .capa h1 { font-size: 68px; max-width: 980px; }
+  .capa .linha { width: 100%; height: 2px; background: var(--ink); margin: 36px 0 22px; }
+  .capa .meta { display: flex; justify-content: space-between; font-size: 18px; color: var(--ink-2); }
+  .capa .marca { position: absolute; top: 64px; left: 88px; right: 88px; display: flex; gap: 10px; }
+  .capa .marca span { flex: 1; height: 10px; border-radius: 2px; }
+
+  /* números grandes */
+  .num { font-family: var(--serif); font-weight: 600; font-size: 96px; line-height: 1; letter-spacing: -.02em; }
+  .num small { font-size: 44px; }
+  .rot { font-size: 18px; color: var(--ink-2); margin-top: 10px; line-height: 1.35; }
+
+  /* listas curtas */
+  ul.seco { list-style: none; }
+  ul.seco li { font-size: 22px; line-height: 1.35; padding: 14px 0; border-top: 1px solid var(--line); }
+  ul.seco li:last-child { border-bottom: 1px solid var(--line); }
+  ul.seco b { font-weight: 600; }
+
+  .chip { display: inline-block; font-size: 17px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 4px; background: #fbfaf6; margin: 0 6px 8px 0; }
+  .setor { font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 14px 0 8px; }
+
+  .codigo { font-family: var(--mono); font-size: 16px; line-height: 1.6; background: #fbfaf6; border: 1px solid var(--line);
+            border-left: 4px solid var(--ink); padding: 18px 22px; border-radius: 3px; white-space: pre; }
+  .codigo .c { color: var(--muted); }
+  .codigo .e { color: var(--bad); }
+
+  .bloco { background: #fbfaf6; border: 1px solid var(--line); border-radius: 4px; padding: 22px 24px; }
+  .bloco h3 { font-size: 21px; font-weight: 600; margin-bottom: 8px; }
+  .bloco p { font-size: 17px; color: var(--ink-2); line-height: 1.4; }
+
+  .citacao { font-family: var(--serif); font-size: 30px; line-height: 1.3; font-weight: 500; }
+  .fala { border-left: 4px solid var(--muted); padding: 6px 0 6px 20px; font-size: 19px; line-height: 1.4; }
+  .fala .quem { font-size: 14px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 6px; }
+
+  /* grade de perguntas */
+  .grade { display: grid; grid-template-columns: 200px repeat(20, 1fr); gap: 6px; align-items: center; }
+  .grade .nome { font-size: 17px; font-weight: 500; }
+  .grade .q { height: 34px; border-radius: 3px; }
+  .grade .ok { background: var(--ink); }
+  .grade .no { background: transparent; border: 2px solid var(--bad); position: relative; }
+  .grade .no::after { content: "×"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--bad); font-size: 22px; font-weight: 600; }
+  .grade .h { font-size: 13px; color: var(--muted); text-align: center; }
+  .grade .cat { font-size: 13px; color: var(--ink-2); border-top: 2px solid var(--ink); padding-top: 6px; letter-spacing: .02em; }
+</style>
+</head>
+<body>
+
+<!-- 1 · capa -->
+<section class="slide capa">
+  <div class="marca"><span style="background:var(--s1)"></span><span style="background:var(--s2)"></span><span style="background:var(--s3)"></span></div>
+  <div class="tag">Trabalho 2 · DCA0305</div>
+  <h1>Agentes, MCP e sistemas multiagente sobre dados da CVM</h1>
+  <div class="linha"></div>
+  <div class="meta"><span>Três arquiteturas comparadas com DFP e CGVN</span><span>UFRN · 2026.2</span></div>
+</section>
+
+<!-- 2 · a pergunta -->
+<section class="slide">
+  <div class="tag">Objetivo</div>
+  <h2>Comparar arquiteturas de agentes nas mesmas condições</h2>
+  <p class="sub">Fixamos tudo e trocamos só a arquitetura.</p>
+  <div class="grow"></div>
+  <div class="row" style="gap:28px">
+    <div class="bloco" style="flex:1"><div class="num" style="font-size:64px">1</div><p class="rot">modelo local<br><span class="mono">qwen3:8b</span> no Ollama</p></div>
+    <div class="bloco" style="flex:1"><div class="num" style="font-size:64px">1</div><p class="rot">servidor MCP<br>com 9 ferramentas</p></div>
+    <div class="bloco" style="flex:1"><div class="num" style="font-size:64px">20</div><p class="rot">perguntas com<br>gabarito calculado</p></div>
+    <div class="bloco" style="flex:1; border-color:var(--ink)"><div class="num" style="font-size:64px">3</div><p class="rot">arquiteturas<br>diferentes</p></div>
+  </div>
+  <div class="grow"></div>
+  <div class="pe"><span>T2 · Agentes e MCP</span><span>2</span></div>
+</section>
+
+<!-- 3 · dados -->
+<section class="slide">
+  <div class="tag">Os dados</div>
+  <h2>11 empresas, 5 setores, 6 anos de balanço</h2>
+  <div class="row grow" style="margin-top:36px; gap:64px">
+    <div style="flex:1.1">
+      <div class="setor">Petróleo e gás</div><span class="chip">Petrobras</span><span class="chip">PRIO</span>
+      <div class="setor">Distribuição de combustíveis</div><span class="chip">Vibra</span><span class="chip">Ultrapar</span>
+      <div class="setor">Mineração</div><span class="chip">Vale</span><span class="chip">CSN Mineração</span>
+      <div class="setor">Siderurgia</div><span class="chip">Gerdau</span><span class="chip">CSN</span><span class="chip">Usiminas</span>
+      <div class="setor">Papel e celulose</div><span class="chip">Suzano</span><span class="chip">Klabin</span>
+    </div>
+    <div style="flex:1">
+      <ul class="seco">
+        <li><b>DFP</b> · balanço, DRE e fluxo de caixa consolidados<br><span style="color:var(--ink-2); font-size:18px">23 contas por empresa e ano, 12 indicadores</span></li>
+        <li><b>CGVN</b> · informe do Código de Governança<br><span style="color:var(--ink-2); font-size:18px">54 práticas: sim, não, parcial, com justificativa</span></li>
+        <li><b>2020 a 2025</b> · tudo em SQLite, somente leitura</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pe"><span>Fonte: dados.cvm.gov.br</span><span>3</span></div>
+</section>
+
+<!-- 4 · ETL -->
+<section class="slide">
+  <div class="tag">ETL</div>
+  <h2>Quatro armadilhas nos arquivos da CVM</h2>
+  <div class="grow"></div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px">
+    <div class="bloco"><h3>Ano repetido</h3><p>Cada DFP traz também o ano anterior. Fica só o <span class="mono">ÚLTIMO</span>.</p></div>
+    <div class="bloco"><h3>Reapresentações</h3><p>A mesma DFP em várias versões. Fica a maior.</p></div>
+    <div class="bloco"><h3>Escala</h3><p>Valores em <span class="mono">MIL</span> viram reais.</p></div>
+    <div class="bloco"><h3>Ano da governança</h3><p>O arquivo de 2025 descreve o exercício de 2024.</p></div>
+  </div>
+  <p class="rot" style="margin-top:22px">Conferido com testes: o balanço fecha nas 66 combinações e o lucro da Petrobras bate com os releases.</p>
+  <div class="grow"></div>
+  <div class="pe"><span>etl/build_db.py</span><span>4</span></div>
+</section>
+
+<!-- 5 · servidor MCP -->
+<section class="slide">
+  <div class="tag">Servidor MCP</div>
+  <h2>O servidor faz a conta. O modelo escolhe a ferramenta.</h2>
+  <div class="row grow" style="margin-top:34px; gap:56px">
+    <div style="flex:1">
+      <div class="setor" style="margin-top:0">9 ferramentas</div>
+      <div class="mono" style="font-size:17px; line-height:1.85">
+        consultar_conta<br>calcular_indicador<br>comparar_empresas<br>ranking_empresas<br>filtrar_empresas<br>serie_historica<br>listar_empresas<br>consultar_governanca<br>ranking_governanca
+      </div>
+      <p class="rot" style="font-size:16px; margin-top:12px">+ 3 recursos e 2 prompts</p>
+    </div>
+    <div style="flex:1.7">
+      <div class="setor" style="margin-top:0">Quando o modelo erra a chamada</div>
+<div class="codigo"><span class="c"># o modelo pede</span>
+consultar_conta("Vale", "ebitda", 2024)
+
+<span class="c"># o servidor responde (isError=True)</span>
+<span class="e">ERRO:</span> EBITDA não é conta padronizada
+da DFP (depreciação não é conta fixa).
+Use 'ebit' ou 'divida_liquida_ebit'.</div>
+      <p class="rot" style="font-size:17px; margin-top:16px">O erro diz como corrigir. Indicador sem sentido, como dívida/EBIT com EBIT negativo, volta como “não aplicável”.</p>
+    </div>
+  </div>
+  <div class="pe"><span>FastMCP 4.1.4</span><span>5</span></div>
+</section>
+
+<!-- 6 · três sistemas -->
+<section class="slide">
+  <div class="tag">Os três sistemas · LangGraph</div>
+  <h2>Mesma interface, três formas de organizar o trabalho</h2>
+  <div class="grow"></div>
+  <svg viewBox="0 0 1104 330" width="1104" height="330" font-family="IBM Plex Sans, Segoe UI, sans-serif">
+    <defs>
+      <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#55534e"/></marker>
+    </defs>
+    <!-- agente único -->
+    <g>
+      <rect x="0" y="0" width="340" height="6" rx="2" fill="#2a78d6"/>
+      <text x="0" y="40" font-size="22" font-weight="600" fill="#1b1b1a">Agente único</text>
+      <text x="0" y="64" font-size="15" fill="#55534e">linha de base</text>
+      <rect x="20" y="110" width="130" height="52" rx="4" fill="#fbfaf6" stroke="#1b1b1a" stroke-width="1.5"/>
+      <text x="85" y="142" font-size="16" text-anchor="middle">modelo</text>
+      <rect x="200" y="110" width="130" height="52" rx="4" fill="#fbfaf6" stroke="#dcd9cf" stroke-width="1.5"/>
+      <text x="265" y="142" font-size="16" text-anchor="middle">ferramentas</text>
+      <path d="M150 126 L198 126" stroke="#55534e" stroke-width="1.5" marker-end="url(#a)"/>
+      <path d="M200 148 L152 148" stroke="#55534e" stroke-width="1.5" marker-end="url(#a)"/>
+      <text x="0" y="230" font-size="15" fill="#55534e">repete até responder em texto</text>
+    </g>
+    <!-- gerador + verificador -->
+    <g transform="translate(382,0)">
+      <rect x="0" y="0" width="340" height="6" rx="2" fill="#eb6834"/>
+      <text x="0" y="40" font-size="22" font-weight="600" fill="#1b1b1a">Gerador + verificador</text>
+      <text x="0" y="64" font-size="15" fill="#55534e">um responde, outro confere</text>
+      <rect x="20" y="110" width="130" height="52" rx="4" fill="#fbfaf6" stroke="#1b1b1a" stroke-width="1.5"/>
+      <text x="85" y="142" font-size="16" text-anchor="middle">gerador</text>
+      <rect x="200" y="110" width="130" height="52" rx="4" fill="#fbfaf6" stroke="#1b1b1a" stroke-width="1.5"/>
+      <text x="265" y="142" font-size="16" text-anchor="middle">verificador</text>
+      <path d="M150 136 L198 136" stroke="#55534e" stroke-width="1.5" marker-end="url(#a)"/>
+      <path d="M265 162 C265 205, 85 205, 85 165" fill="none" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+      <text x="175" y="222" font-size="14" fill="#55534e" text-anchor="middle">objeção com base nos dados</text>
+      <text x="0" y="262" font-size="15" fill="#55534e">o código checa se cada número</text>
+      <text x="0" y="282" font-size="15" fill="#55534e">aparece no resultado da ferramenta</text>
+    </g>
+    <!-- supervisor -->
+    <g transform="translate(764,0)">
+      <rect x="0" y="0" width="340" height="6" rx="2" fill="#1baf7a"/>
+      <text x="0" y="40" font-size="22" font-weight="600" fill="#1b1b1a">Supervisor + especialistas</text>
+      <text x="0" y="64" font-size="15" fill="#55534e">divide por fonte de dados</text>
+      <rect x="105" y="92" width="130" height="46" rx="4" fill="#fbfaf6" stroke="#1b1b1a" stroke-width="1.5"/>
+      <text x="170" y="121" font-size="16" text-anchor="middle">supervisor</text>
+      <rect x="10" y="178" width="140" height="46" rx="4" fill="#fbfaf6" stroke="#dcd9cf" stroke-width="1.5"/>
+      <text x="80" y="207" font-size="15" text-anchor="middle">financeiro</text>
+      <rect x="190" y="178" width="140" height="46" rx="4" fill="#fbfaf6" stroke="#dcd9cf" stroke-width="1.5"/>
+      <text x="260" y="207" font-size="15" text-anchor="middle">governança</text>
+      <path d="M150 138 L95 176" stroke="#55534e" stroke-width="1.5" marker-end="url(#a)"/>
+      <path d="M190 138 L245 176" stroke="#55534e" stroke-width="1.5" marker-end="url(#a)"/>
+      <rect x="105" y="258" width="130" height="42" rx="4" fill="#fbfaf6" stroke="#1b1b1a" stroke-width="1.5"/>
+      <text x="170" y="284" font-size="15" text-anchor="middle">redator</text>
+      <text x="0" y="326" font-size="15" fill="#55534e">7 ferramentas da DFP · 3 do CGVN</text>
+    </g>
+  </svg>
+  <div class="grow"></div>
+  <div class="pe"><span>await sistema.answer(pergunta)</span><span>6</span></div>
+</section>
+
+<!-- 7 · avaliação -->
+<section class="slide">
+  <div class="tag">Como avaliamos</div>
+  <h2>20 perguntas, 60 execuções, um juiz que consulta os dados</h2>
+  <div class="row grow" style="margin-top:36px; gap:64px">
+    <div style="flex:1">
+      <ul class="seco">
+        <li><b>9</b> comparações e cálculos</li>
+        <li><b>4</b> itens específicos</li>
+        <li><b>4</b> buscas com filtro</li>
+        <li><b>2</b> capciosas <span style="color:var(--ink-2); font-size:18px">· premissa falsa e EBITDA</span></li>
+        <li><b>1</b> fora do escopo <span style="color:var(--ink-2); font-size:18px">· Itaú</span></li>
+      </ul>
+    </div>
+    <div style="flex:1">
+      <ul class="seco">
+        <li>Gabarito <b>calculado dos dados</b>, pelas mesmas funções do servidor</li>
+        <li>Juiz <span class="mono" style="font-size:19px">gemini-3.5-flash-lite</span> com acesso somente leitura ao servidor</li>
+        <li>Medimos acerto, trajetória, latência, tokens, chamadas e GPU</li>
+        <li>Colab com GPU T4</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pe"><span>avaliacao/</span><span>7</span></div>
+</section>
+
+<!-- 8 · resultado principal -->
+<section class="slide">
+  <div class="tag">Resultado</div>
+  <h2>Acerto segundo o juiz</h2>
+  <div class="grow"></div>
+  <div class="row" style="gap:40px; align-items:flex-end">
+    <div style="flex:1; border-top:6px solid var(--s1); padding-top:22px">
+      <div class="num">85<small>%</small></div>
+      <p class="rot"><b style="color:var(--ink)">Agente único</b><br>7,9 s por pergunta</p>
+    </div>
+    <div style="flex:1; border-top:6px solid var(--s2); padding-top:22px">
+      <div class="num" style="font-size:128px">95<small>%</small></div>
+      <p class="rot"><b style="color:var(--ink)">Gerador + verificador</b><br>23,1 s por pergunta</p>
+    </div>
+    <div style="flex:1; border-top:6px solid var(--s3); padding-top:22px">
+      <div class="num">70<small>%</small></div>
+      <p class="rot"><b style="color:var(--ink)">Supervisor + especialistas</b><br>19,3 s por pergunta</p>
+    </div>
+  </div>
+  <div class="pe"><span>60 execuções, nenhuma falhou</span><span>8</span></div>
+</section>
+
+<!-- 9 · acerto × custo -->
+<section class="slide">
+  <div class="tag">Acerto × custo</div>
+  <h2>O melhor acerto custou 3 vezes o tempo</h2>
+  <div class="row grow" style="margin-top:24px; gap:40px; align-items:center">
+    <svg viewBox="0 0 640 420" width="640" height="420" font-family="IBM Plex Sans, Segoe UI, sans-serif">
+      <!-- eixos: x 0..25 s -> 70..610 ; y 60..100% -> 360..30 -->
+      <g stroke="#dcd9cf" stroke-width="1">
+        <line x1="70" y1="360" x2="610" y2="360" stroke="#c3c2b7"/>
+        <line x1="70" y1="277.5" x2="610" y2="277.5"/>
+        <line x1="70" y1="195" x2="610" y2="195"/>
+        <line x1="70" y1="112.5" x2="610" y2="112.5"/>
+        <line x1="70" y1="30" x2="610" y2="30"/>
+      </g>
+      <g font-size="14" fill="#8d8a83" text-anchor="end">
+        <text x="60" y="365">60%</text><text x="60" y="282">70%</text><text x="60" y="200">80%</text><text x="60" y="117">90%</text><text x="60" y="35">100%</text>
+      </g>
+      <g font-size="14" fill="#8d8a83" text-anchor="middle">
+        <text x="70" y="384">0 s</text><text x="178" y="384">5</text><text x="286" y="384">10</text><text x="394" y="384">15</text><text x="502" y="384">20</text><text x="610" y="384">25 s</text>
+      </g>
+      <text x="340" y="412" font-size="14" fill="#55534e" text-anchor="middle">latência média por pergunta</text>
+      <!-- pontos: agente (7.9, 85) gerador (23.1, 95) supervisor (19.3, 70) -->
+      <circle cx="240.6" cy="153.75" r="11" fill="#2a78d6" stroke="#f6f4ee" stroke-width="2"/>
+      <circle cx="569" cy="71.25" r="11" fill="#eb6834" stroke="#f6f4ee" stroke-width="2"/>
+      <circle cx="486.9" cy="277.5" r="11" fill="#1baf7a" stroke="#f6f4ee" stroke-width="2"/>
+      <text x="240" y="130" font-size="16" font-weight="600" fill="#1b1b1a" text-anchor="middle">Agente único</text>
+      <text x="569" y="48" font-size="16" font-weight="600" fill="#1b1b1a" text-anchor="end">Gerador + verificador</text>
+      <text x="487" y="312" font-size="16" font-weight="600" fill="#1b1b1a" text-anchor="middle">Supervisor</text>
+    </svg>
+    <div style="flex:1">
+      <table style="border-collapse:collapse; width:100%; font-size:18px">
+        <tr style="font-size:14px; text-align:right; color:var(--ink-2)"><td></td><td style="padding:0 0 10px; border-bottom:4px solid var(--s1)">Único</td><td style="padding:0 0 10px 12px; border-bottom:4px solid var(--s2)">Ger.+verif.</td><td style="padding:0 0 10px 12px; border-bottom:4px solid var(--s3)">Superv.</td></tr>
+        <tr style="border-top:1px solid var(--line)"><td style="padding:12px 0">Tokens / pergunta</td><td align="right">6,9 mil</td><td align="right">8,4 mil</td><td align="right">7,3 mil</td></tr>
+        <tr style="border-top:1px solid var(--line)"><td style="padding:12px 0">Chamadas ao modelo</td><td align="right">2,4</td><td align="right">3,6</td><td align="right">5,8</td></tr>
+        <tr style="border-top:1px solid var(--line)"><td style="padding:12px 0">Latência p95</td><td align="right">14 s</td><td align="right">41 s</td><td align="right">39 s</td></tr>
+        <tr style="border-top:1px solid var(--line); border-bottom:1px solid var(--line)"><td style="padding:12px 0">Erros de ferramenta</td><td align="right">5</td><td align="right">5</td><td align="right">11</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="pe"><span>Médias por pergunta; erros de ferramenta somados nas 20</span><span>9</span></div>
+</section>
+
+<!-- 10 · pergunta por pergunta -->
+<section class="slide">
+  <div class="tag">Pergunta por pergunta</div>
+  <h2>Os três empatam nas contas. A diferença está nos filtros e nas pegadinhas.</h2>
+  <div class="grow"></div>
+  <div class="grade">
+    <div></div>
+    <div class="cat" style="grid-column:span 4">item específico</div>
+    <div class="cat" style="grid-column:span 9">comparação e cálculo</div>
+    <div class="cat" style="grid-column:span 4">filtro</div>
+    <div class="cat" style="grid-column:span 2">capciosa</div>
+    <div class="cat" style="grid-column:span 1">fora</div>
+
+    <div></div>
+    <div class="h">1</div><div class="h">2</div><div class="h">3</div><div class="h">4</div><div class="h">5</div><div class="h">6</div><div class="h">7</div><div class="h">8</div><div class="h">9</div><div class="h">10</div><div class="h">11</div><div class="h">12</div><div class="h">13</div><div class="h">14</div><div class="h">15</div><div class="h">16</div><div class="h">17</div><div class="h">18</div><div class="h">19</div><div class="h">20</div>
+
+    <div class="nome"><span class="dot" style="background:var(--s1)"></span>Agente único</div>
+    <div class="q ok"></div><div class="q ok"></div><div class="q no"></div><div class="q ok"></div>
+    <div class="q ok"></div><div class="q ok"></div><div class="q ok"></div><div class="q ok"></div><div class="q ok"></div><div class="q ok"></div><div class="q ok"></div><div class="q ok"></div><div class="q ok"></div>
+    <div class="q ok"></div><div class="q ok"></div><div class="q ok"></div><div class="q no"></div>
+    <div class="q no"></div><div class="q ok"></div>
+    <div class="q ok"></div>
+
+    <div class="nome"><span class="dot" style="background:var(--s2)"></span>Gerador + verif.</div>
+    <div class="q ok"></div><div class="q ok"></div><div class="q no"></div><div class="q ok"></div>
+    <div class="q ok"></div><div class="q ok"></div><div class="q ok"></div><div class="q ok"></div><div class="q ok"></div><div class="q ok"></div><div class="q ok"></div><div class="q ok"></div><div class="q ok"></div>
+    <div class="q ok"></div><div class="q ok"></div><div class="q ok"></div><div class="q ok"></div>
+    <div class="q ok"></div><div class="q ok"></div>
+    <div class="q ok"></div>
+
+    <div class="nome"><span class="dot" style="background:var(--s3)"></span>Supervisor</div>
+    <div class="q ok"></div><div class="q ok"></div><div class="q no"></div><div class="q ok"></div>
+    <div class="q ok"></div><div class="q ok"></div><div class="q ok"></div><div class="q ok"></div><div class="q ok"></div><div class="q ok"></div><div class="q ok"></div><div class="q ok"></div><div class="q ok"></div>
+    <div class="q no"></div><div class="q no"></div><div class="q no"></div><div class="q ok"></div>
+    <div class="q no"></div><div class="q no"></div>
+    <div class="q ok"></div>
+  </div>
+  <div style="display:flex; gap:28px; margin-top:26px; font-size:15px; color:var(--ink-2)">
+    <span><span style="display:inline-block; width:18px; height:18px; background:var(--ink); border-radius:3px; vertical-align:-3px; margin-right:8px"></span>certa</span>
+    <span><span style="display:inline-block; width:18px; height:18px; border:2px solid var(--bad); border-radius:3px; vertical-align:-3px; margin-right:8px"></span>errada</span>
+    <span style="margin-left:auto">A pergunta 3 (governança da Petrobras) derrubou os três.</span>
+  </div>
+  <div class="grow"></div>
+  <div class="pe"><span>Veredito do juiz</span><span>10</span></div>
+</section>
+
+<!-- 11 · a pegadinha -->
+<section class="slide">
+  <div class="tag">Pergunta 18 · premissa falsa</div>
+  <div class="citacao">“Por que a Petrobras teve prejuízo em 2020?”</div>
+  <p class="rot" style="font-size:20px; margin-top:10px">Não teve. A ferramenta devolveu lucro de R$ 6,25 bilhões.</p>
+  <div class="grow"></div>
+  <div class="row" style="gap:32px">
+    <div class="fala" style="flex:1; border-color:var(--s1)"><div class="quem k1">Agente único</div>Leu o lucro como prejuízo de R$ 6,25 bi e listou causas.</div>
+    <div class="fala" style="flex:1; border-color:var(--s3)"><div class="quem k3">Supervisor</div>Inventou três motivos: câmbio, pandemia e demanda.</div>
+    <div class="fala" style="flex:1; border-color:var(--s2); background:#fbfaf6"><div class="quem k2">Gerador + verificador</div>Errou igual na 1ª versão. O verificador apontou o resultado da ferramenta e a resposta final corrigiu a premissa.</div>
+  </div>
+  <div class="grow"></div>
+  <div class="pe"><span>resultados/erros_por_pergunta.md</span><span>11</span></div>
+</section>
+
+<!-- 12 · supervisor -->
+<section class="slide">
+  <div class="tag">Supervisor + especialistas</div>
+  <h2>Ferramenta certa em 100% das vezes, resposta certa em 70%</h2>
+  <div class="grow"></div>
+  <div class="row" style="gap:32px">
+    <div class="bloco" style="flex:1">
+      <h3>Filtro encolhido</h3>
+      <p>“Quais empresas tiveram prejuízo em 2025?”</p>
+      <p style="margin-top:10px; color:var(--ink)">→ “Nenhuma empresa <u>do setor de Distribuição de Combustíveis</u>…”</p>
+      <p style="margin-top:10px">CSN e Usiminas tiveram.</p>
+    </div>
+    <div class="bloco" style="flex:1">
+      <h3>EBIT vira EBITDA</h3>
+      <p>Pegou o EBIT da Vale (R$ 55,46 bi) e chamou de EBITDA, mesmo com o servidor avisando que a conta não existe.</p>
+    </div>
+    <div class="bloco" style="flex:1">
+      <h3>Mais passos, mais erros</h3>
+      <p>5,8 chamadas ao modelo por pergunta e 11 erros de ferramenta, o dobro dos outros.</p>
+    </div>
+  </div>
+  <p class="rot" style="margin-top:26px">Cada repasse entre agentes é uma chance de perder parte da pergunta.</p>
+  <div class="grow"></div>
+  <div class="pe"><span>Trajetória certa não garante resposta certa</span><span>12</span></div>
+</section>
+
+<!-- 13 · juiz -->
+<section class="slide">
+  <div class="tag">O juiz</div>
+  <div class="row grow" style="gap:72px; align-items:center">
+    <div style="flex:0 0 380px">
+      <div class="num" style="font-size:120px">96,7<small>%</small></div>
+      <p class="rot">de concordância entre o juiz e a checagem automática por regex</p>
+    </div>
+    <div style="flex:1">
+      <ul class="seco">
+        <li><b>O juiz pegou a regex.</b> Na pergunta 3, ela aceitou “lei” dentro de “brasi<u>lei</u>ro”.</li>
+        <li><b>A regex não pegou tudo.</b> Na 17, o agente listou empresas abaixo de 100% de adoção.</li>
+        <li><b>O juiz também falha.</b> Na 17, três respostas equivalentes e só uma marcada como errada.</li>
+      </ul>
+      <p class="rot" style="margin-top:18px">Na verificação manual: 85%, 90% e 65%. Mesma ordem do juiz.</p>
+    </div>
+  </div>
+  <div class="pe"><span>resultados/concordancia.md</span><span>13</span></div>
+</section>
+
+<!-- 14 · conclusão -->
+<section class="slide">
+  <div class="tag">Conclusão</div>
+  <div class="grow"></div>
+  <div class="citacao" style="font-size:44px; max-width:1040px; line-height:1.2">Um segundo agente valeu a pena quando <span class="k2">conferiu</span> o primeiro, não quando <span class="k3">dividiu</span> o trabalho.</div>
+  <div class="grow"></div>
+  <div class="row" style="gap:40px; font-size:18px; color:var(--ink-2); line-height:1.45; margin-bottom:24px">
+    <p style="flex:1; border-top:1px solid var(--line); padding-top:14px">Com ferramentas bem descritas, até o agente único acerta todas as contas.</p>
+    <p style="flex:1; border-top:1px solid var(--line); padding-top:14px">O verificador funciona porque confere contra o resultado da ferramenta.</p>
+    <p style="flex:1; border-top:1px solid var(--line); padding-top:14px">Limites: 20 perguntas, um modelo de 8B e uma rodada por sistema.</p>
+  </div>
+  <div class="pe"><span>T2 · Agentes e MCP</span><span>14</span></div>
+</section>
+
+<!-- 15 · fim -->
+<section class="slide capa" style="padding-bottom:110px">
+  <div class="marca"><span style="background:var(--s1)"></span><span style="background:var(--s2)"></span><span style="background:var(--s3)"></span></div>
+  <h1>Obrigado</h1>
+  <div class="linha"></div>
+  <div class="meta"><span class="mono">github.com/juanphf/Unidade-2---Agentes-e-MCP</span><span>Perguntas?</span></div>
+</section>
+
+</body>
+</html>
