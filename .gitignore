@@ -7,3 +7,5 @@ servidor_libs/
 ollama.log
 resultados.zip
 servidor_mcp.log
+
+apresentacao/*.html
