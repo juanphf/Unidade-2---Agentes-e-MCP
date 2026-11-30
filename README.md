@@ -13,6 +13,9 @@ com especialistas. Um juiz (Gemini) confere cada resposta com acesso somente lei
 **Resultado principal:** o gerador + verificador acertou 95% das perguntas, contra 85% do agente único e 70% do
 supervisor + especialistas, ao custo de cerca de 3 vezes a latência do agente único (detalhes em [Resultados](#resultados)).
 
+**Vídeo da apresentação:** [Google Drive](https://drive.google.com/file/d/1VeNB6MR2XGGa9J31rw_AZxs-jUARSf3O/view?usp=sharing) ·
+**Slides:** [`apresentacao/T2_apresentacao.pdf`](apresentacao/T2_apresentacao.pdf)
+
 ## Dados
 
 | Fonte | Conteúdo | Uso |
